@@ -1,0 +1,97 @@
+{
+  "contentVersion": "1.0.0",
+  "categories": [
+    {
+      "id": "shiva",
+      "name": "Shiva",
+      "description": "Mantras dedicated to Lord Shiva, representing stillness, transformation, and inner consciousness.",
+      "icon": "trishul",
+      "mantraSlugs": [
+        "mahamrityunjaya-mantra",
+        "om-namah-shivaya",
+        "rudrashtakam",
+        "shiva-gayatri",
+        "shiva-tandava-stotram"
+      ]
+    },
+    {
+      "id": "vishnu",
+      "name": "Vishnu",
+      "description": "Mantras dedicated to Lord Vishnu, representing preservation, balance, and sustaining grace.",
+      "icon": "chakra",
+      "mantraSlugs": [
+        "om-namo-bhagavate-vasudevaya",
+        "vishnu-gayatri",
+        "vishnu-sahasranama-selected"
+      ]
+    },
+    {
+      "id": "krishna",
+      "name": "Krishna",
+      "description": "Mantras dedicated to Lord Krishna, representing joyful devotion and divine wisdom.",
+      "icon": "flute",
+      "mantraSlugs": [
+        "hare-krishna-mahamantra",
+        "krishna-gayatri"
+      ]
+    },
+    {
+      "id": "hanuman",
+      "name": "Hanuman",
+      "description": "Mantras dedicated to Lord Hanuman, representing strength, courage, and devoted service.",
+      "icon": "mace",
+      "mantraSlugs": [
+        "bajrang-baan",
+        "hanuman-ashtak",
+        "hanuman-chalisa"
+      ]
+    },
+    {
+      "id": "durga",
+      "name": "Durga",
+      "description": "Mantras dedicated to Goddess Durga, representing protection, courage, and fierce compassion.",
+      "icon": "trident",
+      "mantraSlugs": [
+        "durga-saptashloki",
+        "navarna-mantra"
+      ]
+    },
+    {
+      "id": "lakshmi",
+      "name": "Lakshmi",
+      "description": "Mantras dedicated to Goddess Lakshmi, representing abundance, grace, and well-being.",
+      "icon": "lotus",
+      "mantraSlugs": [
+        "mahalakshmi-mantra"
+      ]
+    },
+    {
+      "id": "ganesha",
+      "name": "Ganesha",
+      "description": "Mantras dedicated to Lord Ganesha, representing the removal of obstacles and new beginnings.",
+      "icon": "modak",
+      "mantraSlugs": [
+        "ganesh-gayatri",
+        "vakratunda-mahakaya"
+      ]
+    },
+    {
+      "id": "saraswati",
+      "name": "Saraswati",
+      "description": "Mantras dedicated to Goddess Saraswati, representing knowledge, music, and creative wisdom.",
+      "icon": "veena",
+      "mantraSlugs": [
+        "saraswati-gayatri"
+      ]
+    },
+    {
+      "id": "universal",
+      "name": "Universal",
+      "description": "Foundational Vedic mantras applicable across traditions, focused on wisdom and inner light.",
+      "icon": "om",
+      "mantraSlugs": [
+        "gayatri-mantra"
+      ]
+    }
+  ]
+}

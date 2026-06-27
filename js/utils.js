@@ -9,6 +9,20 @@ export function loadTheme() {
   }
 }
 
+export function loadDisplayPreferences() {
+  const storedFontSize = localStorage.getItem('fontSizeMode');
+  const fontSize = ['normal', 'large', 'extra-large'].includes(storedFontSize)
+    ? storedFontSize
+    : (localStorage.getItem('largeText') === 'true' ? 'large' : 'normal');
+
+  document.documentElement.dataset.fontSize = fontSize;
+  document.documentElement.classList.toggle('large-text', fontSize !== 'normal');
+  document.documentElement.classList.toggle('screen-reader-mode', localStorage.getItem('screenReaderMode') === 'true');
+  document.documentElement.classList.toggle('high-contrast', localStorage.getItem('highContrast') === 'true');
+  document.documentElement.classList.toggle('reduce-motion', localStorage.getItem('reducedMotion') === 'true');
+  document.documentElement.classList.toggle('dyslexia-mode', localStorage.getItem('dyslexiaMode') === 'true');
+}
+
 export function toggleTheme() {
   const isDark = document.documentElement.classList.toggle('dark');
   localStorage.setItem('theme', isDark ? 'dark' : 'light');

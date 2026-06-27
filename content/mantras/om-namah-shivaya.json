@@ -1,0 +1,121 @@
+{
+  "contentVersion": "1.0.0",
+  "id": "om-namah-shivaya",
+  "slug": "om-namah-shivaya",
+  "title": "Om Namah Shivaya",
+  "category": "shiva",
+  "tags": [
+    "shiva",
+    "panchakshari",
+    "beginner",
+    "universal"
+  ],
+  "deity": {
+    "id": "shiva",
+    "name": "Lord Shiva"
+  },
+  "difficulty": {
+    "level": 1,
+    "label": "Beginner"
+  },
+  "sanskrit": "ॐ नमः शिवाय",
+  "hindiTransliteration": "ॐ नमः शिवाय",
+  "englishTransliteration": "Om Namah Shivaya",
+  "shortMeaning": "I bow to Shiva, the auspicious consciousness within and around all things.",
+  "detailedMeaning": "Known as the Panchakshari (five-syllable) mantra, 'Om Namah Shivaya' is one of the most chanted mantras in Sanatana Dharma. 'Om' represents the primal cosmic sound, 'Namah' is a gesture of humble surrender, and 'Shivaya' addresses Shiva, the auspicious one who represents pure, still consciousness underlying all creation. Regular repetition is traditionally said to quiet the mind and turn attention inward toward one's own true nature.",
+  "whenToChant": [
+    "Morning meditation",
+    "Before starting important work",
+    "During times of stress",
+    "Evening wind-down"
+  ],
+  "benefits": [
+    "Traditionally believed to calm the mind",
+    "Said to deepen inner stillness",
+    "Considered to strengthen connection with one's higher Self",
+    "Associated with steady, auspicious energy"
+  ],
+  "recommendedCounts": [
+    11,
+    21,
+    108
+  ],
+  "bestTime": [
+    "Early morning",
+    "Pradosh Kaal (twilight)",
+    "Before sleep"
+  ],
+  "durationSeconds": 8,
+  "practiceModes": [
+    "guided",
+    "self-paced",
+    "audio-assisted"
+  ],
+  "supportsKaraoke": true,
+  "audio": {
+    "file": "om-namah-shivaya.mp3",
+    "language": "sanskrit"
+  },
+  "image": {
+    "file": "om-namah-shivaya.jpg",
+    "alt": "Meditative depiction associated with Om Namah Shivaya"
+  },
+  "transcript": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 4,
+      "sanskrit": "ॐ",
+      "hindi": "ॐ",
+      "english": "Om"
+    },
+    {
+      "id": 2,
+      "start": 4,
+      "end": 6,
+      "sanskrit": "नमः",
+      "hindi": "नमः",
+      "english": "Namah"
+    },
+    {
+      "id": 3,
+      "start": 6,
+      "end": 8,
+      "sanskrit": "शिवाय",
+      "hindi": "शिवाय",
+      "english": "Shivaya"
+    }
+  ],
+  "learn": {
+    "overview": "A short, complete mantra of surrender to Shiva, suitable for beginners and seasoned practitioners alike.",
+    "origin": "Rooted in the Shaiva tradition; the five syllables (na-ma-shi-va-ya) appear in the Shri Rudram of the Yajurveda.",
+    "scripturalReference": "Shri Rudram, Yajurveda; widely referenced across Shaiva Puranas.",
+    "howToPractice": "Sit comfortably, breathe naturally, and repeat the mantra silently or aloud, allowing each syllable equal weight.",
+    "pronunciationTips": "Soften the 'v' in Shivaya to a gentle 'w'-like sound; let 'Om' resonate from the chest before moving to 'Namah Shivaya'."
+  },
+  "accessibility": {
+    "simpleMeaning": "A simple way of saying: I honor the peaceful, good presence inside everyone, including me.",
+    "screenReaderSummary": "Audio track of the five-syllable Om Namah Shivaya mantra, chanted slowly and suitable for repetition during meditation."
+  },
+  "relatedContent": {
+    "gitaVerses": [
+      "BG 6.19"
+    ],
+    "quotes": [],
+    "festivals": [
+      "Maha Shivaratri",
+      "Pradosham"
+    ]
+  },
+  "seo": {
+    "title": "Om Namah Shivaya — Meaning, Benefits & How to Chant",
+    "description": "Learn the meaning, origin, and traditional benefits of the Om Namah Shivaya mantra, with audio, transliteration, and guided practice.",
+    "keywords": [
+      "om namah shivaya",
+      "shiva mantra",
+      "panchakshari mantra",
+      "shiva chanting",
+      "meditation mantra"
+    ]
+  }
+}

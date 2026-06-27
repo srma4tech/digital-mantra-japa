@@ -1,0 +1,107 @@
+{
+  "contentVersion": "1.0.0",
+  "id": "navarna-mantra",
+  "slug": "navarna-mantra",
+  "title": "Navarna Mantra",
+  "category": "durga",
+  "tags": [
+    "durga",
+    "chamunda",
+    "intermediate"
+  ],
+  "deity": {
+    "id": "durga",
+    "name": "Goddess Durga (as Chamunda)"
+  },
+  "difficulty": {
+    "level": 2,
+    "label": "Intermediate"
+  },
+  "sanskrit": "ऐं ह्रीं क्लीं चामुण्डायै विच्चे",
+  "hindiTransliteration": "ऐं ह्रीं क्लीं चामुण्डायै विच्चे",
+  "englishTransliteration": "Aim Hreem Kleem Chamundaya Vichche",
+  "shortMeaning": "A nine-syllable seed mantra invoking the Goddess in her form as Chamunda, the protective, fierce divine mother.",
+  "detailedMeaning": "The Navarna Mantra ('nine-syllable mantra') is closely associated with the Devi Mahatmyam (Durga Saptashati) and is traditionally chanted before reading that text. It combines three bija (seed) sounds — Aim, Hreem, Kleem — associated with wisdom, illusion-dispelling power, and desire purified into devotion, addressed to the Goddess as Chamunda.",
+  "whenToChant": [
+    "During Navaratri",
+    "Before reading Durga Saptashati",
+    "When seeking inner strength"
+  ],
+  "benefits": [
+    "Traditionally associated with courage and protection",
+    "Said to dispel fear and negativity",
+    "Considered to invoke the Goddess's fierce, protective grace"
+  ],
+  "recommendedCounts": [
+    9,
+    27,
+    108
+  ],
+  "bestTime": [
+    "Navaratri",
+    "Morning or evening worship"
+  ],
+  "durationSeconds": 12,
+  "practiceModes": [
+    "guided",
+    "self-paced",
+    "audio-assisted"
+  ],
+  "supportsKaraoke": true,
+  "audio": {
+    "file": "navarna-mantra.mp3",
+    "language": "sanskrit"
+  },
+  "image": {
+    "file": "navarna-mantra.jpg",
+    "alt": "Meditative depiction associated with Navarna Mantra"
+  },
+  "transcript": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 4,
+      "sanskrit": "ऐं ह्रीं क्लीं",
+      "hindi": "ऐं ह्रीं क्लीं",
+      "english": "Aim Hreem Kleem (seed sounds)"
+    },
+    {
+      "id": 2,
+      "start": 4,
+      "end": 12,
+      "sanskrit": "चामुण्डायै विच्चे",
+      "hindi": "चामुण्डायै विच्चे",
+      "english": "to Chamunda, salutations"
+    }
+  ],
+  "learn": {
+    "overview": "A potent seed mantra of the Goddess tradition, often chanted during Navaratri or before sacred texts on the Devi.",
+    "origin": "Associated with Shakta tantric tradition and the worship of Durga.",
+    "scripturalReference": "Connected with the Devi Mahatmyam (Durga Saptashati), Markandeya Purana.",
+    "howToPractice": "Best learned initially under guidance; can be chanted softly with focus on the seed sounds.",
+    "pronunciationTips": "Bija sounds are nasalized: 'Aim' as aym, 'Hreem' as hreem, 'Kleem' as kleem."
+  },
+  "accessibility": {
+    "simpleMeaning": "A short, powerful prayer asking the Goddess for courage and protection.",
+    "screenReaderSummary": "Audio track of the Navarna Mantra, a nine-syllable Sanskrit seed mantra dedicated to the Goddess Chamunda."
+  },
+  "relatedContent": {
+    "gitaVerses": [],
+    "quotes": [],
+    "festivals": [
+      "Navaratri",
+      "Durga Puja"
+    ]
+  },
+  "seo": {
+    "title": "Navarna Mantra — Meaning & Benefits",
+    "description": "Learn the Navarna Mantra (nine-syllable Durga mantra) with Sanskrit, transliteration, and guided audio.",
+    "keywords": [
+      "navarna mantra",
+      "chamunda mantra",
+      "durga seed mantra",
+      "navaratri mantra"
+    ]
+  },
+  "verificationNote": "Seed (bija) mantras carry precise traditional pronunciation; first-time practitioners are encouraged to learn this mantra under the guidance of a teacher."
+}

@@ -1,0 +1,107 @@
+{
+  "contentVersion": "1.0.0",
+  "id": "durga-saptashloki",
+  "slug": "durga-saptashloki",
+  "title": "Durga Saptashloki (Selected Verses)",
+  "category": "durga",
+  "tags": [
+    "durga",
+    "devi",
+    "intermediate"
+  ],
+  "deity": {
+    "id": "durga",
+    "name": "Goddess Durga"
+  },
+  "difficulty": {
+    "level": 2,
+    "label": "Intermediate"
+  },
+  "sanskrit": "ॐ जयन्ती मंगला काली भद्रकाली कपालिनी। दुर्गा क्षमा शिवा धात्री स्वाहा स्वधा नमोऽस्तुते॥",
+  "hindiTransliteration": "ॐ जयन्ती मंगला काली भद्रकाली कपालिनी। दुर्गा क्षमा शिवा धात्री स्वाहा स्वधा नमोऽस्तुते॥",
+  "englishTransliteration": "Om Jayanti Mangala Kali Bhadrakali Kapalini, Durga Kshama Shiva Dhatri Swaha Swadha Namostute",
+  "shortMeaning": "Salutations to the Goddess in her many forms — victorious, auspicious, fierce, compassionate, and ever-sustaining.",
+  "detailedMeaning": "The Durga Saptashloki ('seven verses') is a condensed set of verses drawn from the Devi Mahatmyam (Durga Saptashati) honoring the Goddess in her many names and forms. The verse included here is one of the most widely recited invocations of the Goddess, listing her qualities of victory, auspiciousness, fierce protection, and boundless compassion.",
+  "whenToChant": [
+    "During Navaratri",
+    "Friday or new moon worship of the Goddess",
+    "When seeking courage"
+  ],
+  "benefits": [
+    "Traditionally associated with courage and protection",
+    "Said to invoke the Goddess's many graces",
+    "Considered to deepen devotion during Navaratri"
+  ],
+  "recommendedCounts": [
+    1,
+    3,
+    7
+  ],
+  "bestTime": [
+    "Navaratri",
+    "Morning or evening worship"
+  ],
+  "durationSeconds": 20,
+  "practiceModes": [
+    "guided",
+    "self-paced",
+    "audio-assisted"
+  ],
+  "supportsKaraoke": true,
+  "audio": {
+    "file": "durga-saptashloki.mp3",
+    "language": "sanskrit"
+  },
+  "image": {
+    "file": "durga-saptashloki.jpg",
+    "alt": "Meditative depiction associated with Durga Saptashloki (Selected Verses)"
+  },
+  "transcript": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 10,
+      "sanskrit": "ॐ जयन्ती मंगला काली भद्रकाली कपालिनी",
+      "hindi": "ॐ जयन्ती मंगला काली भद्रकाली कपालिनी",
+      "english": "Victorious, auspicious, dark, gentle yet fierce one"
+    },
+    {
+      "id": 2,
+      "start": 10,
+      "end": 20,
+      "sanskrit": "दुर्गा क्षमा शिवा धात्री स्वाहा स्वधा नमोऽस्तुते",
+      "hindi": "दुर्गा क्षमा शिवा धात्री स्वाहा स्वधा नमोऽस्तुते",
+      "english": "Durga, forgiveness, auspiciousness, sustainer — salutations to You"
+    }
+  ],
+  "learn": {
+    "overview": "A condensed, widely recited set of verses honoring the Goddess across her many forms.",
+    "origin": "Associated with the Devi Mahatmyam, a core text of Goddess worship.",
+    "scripturalReference": "Devi Mahatmyam (Durga Saptashati), Markandeya Purana.",
+    "howToPractice": "Often chanted before or after reading the Devi Mahatmyam, especially during Navaratri.",
+    "pronunciationTips": "Keep each name distinct and unhurried: 'Jayanti', 'Mangala', 'Kali', 'Bhadrakali', and so on."
+  },
+  "accessibility": {
+    "simpleMeaning": "A prayer that praises the Goddess by many names, asking for her protection and grace.",
+    "screenReaderSummary": "Audio track of a core invocatory verse from the Durga Saptashloki, honoring the Goddess across her many forms."
+  },
+  "relatedContent": {
+    "gitaVerses": [],
+    "quotes": [],
+    "festivals": [
+      "Navaratri",
+      "Durga Puja"
+    ]
+  },
+  "seo": {
+    "title": "Durga Saptashloki — Meaning & Benefits",
+    "description": "Learn a core verse of the Durga Saptashloki with Sanskrit, transliteration, meaning, and guided audio.",
+    "keywords": [
+      "durga saptashloki",
+      "devi mahatmyam verses",
+      "durga mantra",
+      "navaratri mantra"
+    ]
+  },
+  "verificationNote": "This file includes one widely-known invocatory verse associated with the Durga Saptashloki rather than all seven full shlokas. Please cross-check the complete seven-verse text against a printed Devi Mahatmyam edition before publishing the full set."
+}

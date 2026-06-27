@@ -1,0 +1,112 @@
+{
+  "contentVersion": "1.0.0",
+  "id": "saraswati-gayatri",
+  "slug": "saraswati-gayatri",
+  "title": "Saraswati Gayatri Mantra",
+  "category": "saraswati",
+  "tags": [
+    "saraswati",
+    "gayatri",
+    "beginner"
+  ],
+  "deity": {
+    "id": "saraswati",
+    "name": "Goddess Saraswati"
+  },
+  "difficulty": {
+    "level": 1,
+    "label": "Beginner"
+  },
+  "sanskrit": "ॐ सरस्वत्यै विद्महे ब्रह्मपुत्र्यै धीमहि। तन्नो देवी प्रचोदयात्॥",
+  "hindiTransliteration": "ॐ सरस्वत्यै विद्महे ब्रह्मपुत्र्यै धीमहि। तन्नो देवी प्रचोदयात्॥",
+  "englishTransliteration": "Om Saraswatyai Vidmahe Brahmaputryai Dhimahi, Tanno Devi Prachodayat",
+  "shortMeaning": "We know You as Saraswati; we meditate on the daughter of Brahma; may the Goddess inspire our understanding.",
+  "detailedMeaning": "This Gayatri variant is addressed to Saraswati, goddess of knowledge, music, and the arts. It is commonly chanted by students and learners seeking clarity, memory, and inspiration before study or creative work.",
+  "whenToChant": [
+    "Before study or exams",
+    "Before creative or artistic work",
+    "Vasant Panchami worship"
+  ],
+  "benefits": [
+    "Traditionally associated with improved focus for learning",
+    "Said to support clear expression and creativity",
+    "Considered to invoke Saraswati's wisdom and grace"
+  ],
+  "recommendedCounts": [
+    11,
+    21,
+    108
+  ],
+  "bestTime": [
+    "Morning",
+    "Before study"
+  ],
+  "durationSeconds": 18,
+  "practiceModes": [
+    "guided",
+    "self-paced",
+    "audio-assisted"
+  ],
+  "supportsKaraoke": true,
+  "audio": {
+    "file": "saraswati-gayatri.mp3",
+    "language": "sanskrit"
+  },
+  "image": {
+    "file": "saraswati-gayatri.jpg",
+    "alt": "Meditative depiction associated with Saraswati Gayatri Mantra"
+  },
+  "transcript": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 6,
+      "sanskrit": "ॐ सरस्वत्यै विद्महे",
+      "hindi": "ॐ सरस्वत्यै विद्महे",
+      "english": "We know You as Saraswati"
+    },
+    {
+      "id": 2,
+      "start": 6,
+      "end": 12,
+      "sanskrit": "ब्रह्मपुत्र्यै धीमहि",
+      "hindi": "ब्रह्मपुत्र्यै धीमहि",
+      "english": "we meditate on the daughter of Brahma"
+    },
+    {
+      "id": 3,
+      "start": 12,
+      "end": 18,
+      "sanskrit": "तन्नो देवी प्रचोदयात्",
+      "hindi": "तन्नो देवी प्रचोदयात्",
+      "english": "may the Goddess inspire our understanding"
+    }
+  ],
+  "learn": {
+    "overview": "A Gayatri-style mantra dedicated to Saraswati, traditionally chanted by students before study.",
+    "origin": "Part of the family of deity-specific Gayatri mantras from Shakta and Puranic tradition.",
+    "scripturalReference": "Puranic and later Tantric liturgical texts associated with Saraswati worship.",
+    "howToPractice": "Chant quietly before opening books or beginning creative work.",
+    "pronunciationTips": "'Saraswatyai' is pronounced sa-ras-wat-yai; 'Brahmaputryai' as brahma-putr-yai."
+  },
+  "accessibility": {
+    "simpleMeaning": "A short prayer asking Saraswati to help us learn, think, and create clearly.",
+    "screenReaderSummary": "Audio track of the Saraswati Gayatri mantra, a three-line Sanskrit prayer dedicated to the Goddess of knowledge."
+  },
+  "relatedContent": {
+    "gitaVerses": [],
+    "quotes": [],
+    "festivals": [
+      "Vasant Panchami"
+    ]
+  },
+  "seo": {
+    "title": "Saraswati Gayatri Mantra — Meaning & Benefits",
+    "description": "Learn the Saraswati Gayatri Mantra with Sanskrit, transliteration, meaning, and guided audio for study and creativity.",
+    "keywords": [
+      "saraswati gayatri mantra",
+      "saraswati mantra for study",
+      "goddess of knowledge mantra"
+    ]
+  }
+}

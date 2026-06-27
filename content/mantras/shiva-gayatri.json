@@ -1,0 +1,113 @@
+{
+  "contentVersion": "1.0.0",
+  "id": "shiva-gayatri",
+  "slug": "shiva-gayatri",
+  "title": "Shiva Gayatri Mantra",
+  "category": "shiva",
+  "tags": [
+    "shiva",
+    "gayatri",
+    "beginner"
+  ],
+  "deity": {
+    "id": "shiva",
+    "name": "Lord Shiva"
+  },
+  "difficulty": {
+    "level": 1,
+    "label": "Beginner"
+  },
+  "sanskrit": "ॐ तत्पुरुषाय विद्महे महादेवाय धीमहि। तन्नो रुद्रः प्रचोदयात्॥",
+  "hindiTransliteration": "ॐ तत्पुरुषाय विद्महे महादेवाय धीमहि। तन्नो रुद्रः प्रचोदयात्॥",
+  "englishTransliteration": "Om Tatpurushaya Vidmahe Mahadevaya Dhimahi, Tanno Rudrah Prachodayat",
+  "shortMeaning": "We know You as the Supreme Being; we meditate on the great God Shiva; may Rudra inspire our understanding.",
+  "detailedMeaning": "This variant of the Gayatri formula is addressed specifically to Shiva in his form as Mahadeva ('great God') and Rudra. Like other Gayatri mantras, its structure moves from recognition, to meditation, to a request for inspiration and guidance of the intellect.",
+  "whenToChant": [
+    "Morning meditation",
+    "Before study",
+    "Monday worship of Shiva"
+  ],
+  "benefits": [
+    "Traditionally said to sharpen focus",
+    "Associated with steadiness of mind",
+    "Considered to invoke Shiva's clarity and detachment"
+  ],
+  "recommendedCounts": [
+    11,
+    21,
+    108
+  ],
+  "bestTime": [
+    "Morning",
+    "Monday"
+  ],
+  "durationSeconds": 18,
+  "practiceModes": [
+    "guided",
+    "self-paced",
+    "audio-assisted"
+  ],
+  "supportsKaraoke": true,
+  "audio": {
+    "file": "shiva-gayatri.mp3",
+    "language": "sanskrit"
+  },
+  "image": {
+    "file": "shiva-gayatri.jpg",
+    "alt": "Meditative depiction associated with Shiva Gayatri Mantra"
+  },
+  "transcript": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 6,
+      "sanskrit": "ॐ तत्पुरुषाय विद्महे",
+      "hindi": "ॐ तत्पुरुषाय विद्महे",
+      "english": "We know You as the Supreme Being"
+    },
+    {
+      "id": 2,
+      "start": 6,
+      "end": 12,
+      "sanskrit": "महादेवाय धीमहि",
+      "hindi": "महादेवाय धीमहि",
+      "english": "we meditate on the great God"
+    },
+    {
+      "id": 3,
+      "start": 12,
+      "end": 18,
+      "sanskrit": "तन्नो रुद्रः प्रचोदयात्",
+      "hindi": "तन्नो रुद्रः प्रचोदयात्",
+      "english": "may Rudra inspire our understanding"
+    }
+  ],
+  "learn": {
+    "overview": "A Gayatri-style mantra directed to Shiva, used for focus and clarity in daily practice.",
+    "origin": "Part of the family of deity-specific Gayatri mantras found in later Vedic and Puranic tradition.",
+    "scripturalReference": "Taittiriya Aranyaka and related Shaiva liturgical texts.",
+    "howToPractice": "Chant with the same measured pace as the classical Gayatri Mantra.",
+    "pronunciationTips": "'Tatpurushaya' is pronounced tat-pu-ru-sha-ya; keep the rhythm even across all three lines."
+  },
+  "accessibility": {
+    "simpleMeaning": "A short prayer asking Shiva to make our minds clear and steady.",
+    "screenReaderSummary": "Audio track of the Shiva Gayatri mantra, a three-line Sanskrit prayer for clarity, dedicated to Lord Shiva."
+  },
+  "relatedContent": {
+    "gitaVerses": [],
+    "quotes": [],
+    "festivals": [
+      "Maha Shivaratri"
+    ]
+  },
+  "seo": {
+    "title": "Shiva Gayatri Mantra — Meaning & Benefits",
+    "description": "Learn the Shiva Gayatri Mantra with Sanskrit, transliteration, meaning, and guided audio for daily practice.",
+    "keywords": [
+      "shiva gayatri mantra",
+      "rudra gayatri",
+      "shiva mantra",
+      "gayatri variants"
+    ]
+  }
+}

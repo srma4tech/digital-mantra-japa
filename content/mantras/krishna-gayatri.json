@@ -1,0 +1,114 @@
+{
+  "contentVersion": "1.0.0",
+  "id": "krishna-gayatri",
+  "slug": "krishna-gayatri",
+  "title": "Krishna Gayatri Mantra",
+  "category": "krishna",
+  "tags": [
+    "krishna",
+    "gayatri",
+    "beginner"
+  ],
+  "deity": {
+    "id": "krishna",
+    "name": "Lord Krishna"
+  },
+  "difficulty": {
+    "level": 1,
+    "label": "Beginner"
+  },
+  "sanskrit": "ॐ देवकीनन्दनाय विद्महे वासुदेवाय धीमहि। तन्नो कृष्णः प्रचोदयात्॥",
+  "hindiTransliteration": "ॐ देवकीनन्दनाय विद्महे वासुदेवाय धीमहि। तन्नो कृष्णः प्रचोदयात्॥",
+  "englishTransliteration": "Om Devakinandanaya Vidmahe Vasudevaya Dhimahi, Tanno Krishnah Prachodayat",
+  "shortMeaning": "We know You as the beloved son of Devaki; we meditate on Vasudeva; may Krishna inspire our understanding.",
+  "detailedMeaning": "This Gayatri variant is addressed to Krishna through his familial names — son of Devaki and Vasudeva — and asks for inspiration and clarity of mind, in keeping with the classical Gayatri structure.",
+  "whenToChant": [
+    "Morning meditation",
+    "Wednesday or Thursday worship of Krishna",
+    "Janmashtami"
+  ],
+  "benefits": [
+    "Traditionally associated with joyful clarity",
+    "Said to invoke Krishna's playful wisdom",
+    "Considered to deepen devotional focus"
+  ],
+  "recommendedCounts": [
+    11,
+    21,
+    108
+  ],
+  "bestTime": [
+    "Morning",
+    "Janmashtami"
+  ],
+  "durationSeconds": 18,
+  "practiceModes": [
+    "guided",
+    "self-paced",
+    "audio-assisted"
+  ],
+  "supportsKaraoke": true,
+  "audio": {
+    "file": "krishna-gayatri.mp3",
+    "language": "sanskrit"
+  },
+  "image": {
+    "file": "krishna-gayatri.jpg",
+    "alt": "Meditative depiction associated with Krishna Gayatri Mantra"
+  },
+  "transcript": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 6,
+      "sanskrit": "ॐ देवकीनन्दनाय विद्महे",
+      "hindi": "ॐ देवकीनन्दनाय विद्महे",
+      "english": "We know You as the son of Devaki"
+    },
+    {
+      "id": 2,
+      "start": 6,
+      "end": 12,
+      "sanskrit": "वासुदेवाय धीमहि",
+      "hindi": "वासुदेवाय धीमहि",
+      "english": "we meditate on Vasudeva"
+    },
+    {
+      "id": 3,
+      "start": 12,
+      "end": 18,
+      "sanskrit": "तन्नो कृष्णः प्रचोदयात्",
+      "hindi": "तन्नो कृष्णः प्रचोदयात्",
+      "english": "may Krishna inspire our understanding"
+    }
+  ],
+  "learn": {
+    "overview": "A Gayatri-style mantra dedicated to Krishna, combining devotion with a request for clarity of mind.",
+    "origin": "Part of the family of deity-specific Gayatri mantras from Vaishnava tradition.",
+    "scripturalReference": "Vaishnava liturgical and Puranic tradition.",
+    "howToPractice": "Chant at the same measured pace as the classical Gayatri Mantra.",
+    "pronunciationTips": "'Devakinandanaya' is pronounced de-va-ki-nan-da-na-ya; keep the rhythm even."
+  },
+  "accessibility": {
+    "simpleMeaning": "A short prayer asking Krishna to make our minds clear and joyful.",
+    "screenReaderSummary": "Audio track of the Krishna Gayatri mantra, a three-line Sanskrit prayer dedicated to Lord Krishna."
+  },
+  "relatedContent": {
+    "gitaVerses": [
+      "BG 4.7"
+    ],
+    "quotes": [],
+    "festivals": [
+      "Janmashtami"
+    ]
+  },
+  "seo": {
+    "title": "Krishna Gayatri Mantra — Meaning & Benefits",
+    "description": "Learn the Krishna Gayatri Mantra with Sanskrit, transliteration, meaning, and guided audio for daily practice.",
+    "keywords": [
+      "krishna gayatri mantra",
+      "devaki nandana mantra",
+      "krishna mantra"
+    ]
+  }
+}

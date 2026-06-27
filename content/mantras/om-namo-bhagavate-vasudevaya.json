@@ -1,0 +1,109 @@
+{
+  "contentVersion": "1.0.0",
+  "id": "om-namo-bhagavate-vasudevaya",
+  "slug": "om-namo-bhagavate-vasudevaya",
+  "title": "Om Namo Bhagavate Vasudevaya",
+  "category": "vishnu",
+  "tags": [
+    "vishnu",
+    "krishna",
+    "dwadashakshari",
+    "beginner"
+  ],
+  "deity": {
+    "id": "vishnu",
+    "name": "Lord Vishnu / Vasudeva"
+  },
+  "difficulty": {
+    "level": 1,
+    "label": "Beginner"
+  },
+  "sanskrit": "ॐ नमो भगवते वासुदेवाय",
+  "hindiTransliteration": "ॐ नमो भगवते वासुदेवाय",
+  "englishTransliteration": "Om Namo Bhagavate Vasudevaya",
+  "shortMeaning": "I bow to the divine Lord Vasudeva, the all-pervading source of all that exists.",
+  "detailedMeaning": "Known as the Dwadashakshari (twelve-syllable) mantra, this is one of the most important mantras in the Vaishnava tradition, addressing Vishnu in his form as Vasudeva. It is a simple yet complete expression of surrender and reverence toward the divine that pervades all creation.",
+  "whenToChant": [
+    "Daily devotional practice",
+    "Before meals in some traditions",
+    "During meditation"
+  ],
+  "benefits": [
+    "Traditionally associated with humility and surrender",
+    "Said to cultivate steady devotion",
+    "Considered to support inner peace"
+  ],
+  "recommendedCounts": [
+    11,
+    21,
+    108
+  ],
+  "bestTime": [
+    "Morning",
+    "Evening"
+  ],
+  "durationSeconds": 8,
+  "practiceModes": [
+    "guided",
+    "self-paced",
+    "audio-assisted"
+  ],
+  "supportsKaraoke": true,
+  "audio": {
+    "file": "om-namo-bhagavate-vasudevaya.mp3",
+    "language": "sanskrit"
+  },
+  "image": {
+    "file": "om-namo-bhagavate-vasudevaya.jpg",
+    "alt": "Meditative depiction associated with Om Namo Bhagavate Vasudevaya"
+  },
+  "transcript": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 3,
+      "sanskrit": "ॐ नमो भगवते",
+      "hindi": "ॐ नमो भगवते",
+      "english": "Om, salutations to the divine Lord"
+    },
+    {
+      "id": 2,
+      "start": 3,
+      "end": 8,
+      "sanskrit": "वासुदेवाय",
+      "hindi": "वासुदेवाय",
+      "english": "to Vasudeva"
+    }
+  ],
+  "learn": {
+    "overview": "A short, foundational Vaishnava mantra of surrender to the all-pervading divine.",
+    "origin": "Widely referenced in the Bhagavata Purana and across Vaishnava devotional literature.",
+    "scripturalReference": "Bhagavata Purana.",
+    "howToPractice": "Repeat slowly and evenly, allowing each word to settle before continuing.",
+    "pronunciationTips": "'Bhagavate' is pronounced bha-ga-va-te; 'Vasudevaya' as vaa-su-de-vaa-ya."
+  },
+  "accessibility": {
+    "simpleMeaning": "A simple way of saying: I bow to God, who is present in and through everything.",
+    "screenReaderSummary": "Audio track of the twelve-syllable Om Namo Bhagavate Vasudevaya mantra, suitable for daily repetition."
+  },
+  "relatedContent": {
+    "gitaVerses": [
+      "BG 7.7"
+    ],
+    "quotes": [],
+    "festivals": [
+      "Janmashtami",
+      "Ekadashi"
+    ]
+  },
+  "seo": {
+    "title": "Om Namo Bhagavate Vasudevaya — Meaning & Benefits",
+    "description": "Learn the meaning and traditional significance of the Dwadashakshari mantra, with transliteration and guided audio.",
+    "keywords": [
+      "om namo bhagavate vasudevaya",
+      "vasudeva mantra",
+      "dwadashakshari mantra",
+      "vishnu mantra"
+    ]
+  }
+}

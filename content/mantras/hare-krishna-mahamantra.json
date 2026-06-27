@@ -1,0 +1,129 @@
+{
+  "contentVersion": "1.0.0",
+  "id": "hare-krishna-mahamantra",
+  "slug": "hare-krishna-mahamantra",
+  "title": "Hare Krishna Mahamantra",
+  "category": "krishna",
+  "tags": [
+    "krishna",
+    "rama",
+    "bhakti",
+    "beginner"
+  ],
+  "deity": {
+    "id": "krishna",
+    "name": "Lord Krishna"
+  },
+  "difficulty": {
+    "level": 1,
+    "label": "Beginner"
+  },
+  "sanskrit": "हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे। हरे राम हरे राम राम राम हरे हरे॥",
+  "hindiTransliteration": "हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे। हरे राम हरे राम राम राम हरे हरे॥",
+  "englishTransliteration": "Hare Krishna Hare Krishna Krishna Krishna Hare Hare, Hare Rama Hare Rama Rama Rama Hare Hare",
+  "shortMeaning": "A devotional call to Krishna and Rama, inviting divine presence and joyful remembrance into the heart.",
+  "detailedMeaning": "Known as the Mahamantra ('great mantra'), this sixteen-word chant addresses Krishna and Rama along with 'Hare', a name referring to the divine feminine energy that draws the soul toward God. It is central to the bhakti (devotional) tradition and is traditionally sung communally as kirtan as well as repeated individually on japa beads.",
+  "whenToChant": [
+    "During kirtan or group singing",
+    "Daily japa practice",
+    "Whenever seeking joy or comfort",
+    "Morning and evening sadhana"
+  ],
+  "benefits": [
+    "Traditionally associated with joyful devotion",
+    "Said to uplift mood and dissolve restlessness",
+    "Considered accessible to all, regardless of background",
+    "Associated with deepening personal connection to the divine"
+  ],
+  "recommendedCounts": [
+    16,
+    54,
+    108
+  ],
+  "bestTime": [
+    "Morning",
+    "Evening",
+    "During communal gatherings"
+  ],
+  "durationSeconds": 20,
+  "practiceModes": [
+    "guided",
+    "self-paced",
+    "audio-assisted"
+  ],
+  "supportsKaraoke": true,
+  "audio": {
+    "file": "hare-krishna-mahamantra.mp3",
+    "language": "sanskrit"
+  },
+  "image": {
+    "file": "hare-krishna-mahamantra.jpg",
+    "alt": "Meditative depiction associated with Hare Krishna Mahamantra"
+  },
+  "transcript": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 5,
+      "sanskrit": "हरे कृष्ण हरे कृष्ण",
+      "hindi": "हरे कृष्ण हरे कृष्ण",
+      "english": "Hare Krishna Hare Krishna"
+    },
+    {
+      "id": 2,
+      "start": 5,
+      "end": 10,
+      "sanskrit": "कृष्ण कृष्ण हरे हरे",
+      "hindi": "कृष्ण कृष्ण हरे हरे",
+      "english": "Krishna Krishna Hare Hare"
+    },
+    {
+      "id": 3,
+      "start": 10,
+      "end": 15,
+      "sanskrit": "हरे राम हरे राम",
+      "hindi": "हरे राम हरे राम",
+      "english": "Hare Rama Hare Rama"
+    },
+    {
+      "id": 4,
+      "start": 15,
+      "end": 20,
+      "sanskrit": "राम राम हरे हरे",
+      "hindi": "राम राम हरे हरे",
+      "english": "Rama Rama Hare Hare"
+    }
+  ],
+  "learn": {
+    "overview": "A joyful devotional chant central to the bhakti tradition, easily learned and often sung in groups.",
+    "origin": "Referenced in the Kali-Santarana Upanishad and popularized widely through the bhakti movement.",
+    "scripturalReference": "Kali-Santarana Upanishad.",
+    "howToPractice": "Can be chanted slowly in meditation or sung rhythmically in groups; both styles are traditional.",
+    "pronunciationTips": "Each 'Hare' rhymes with 'sorry'; keep a steady rhythm so the repeated words flow naturally."
+  },
+  "accessibility": {
+    "simpleMeaning": "A happy chant calling out to Krishna and Rama, like calling a beloved friend by name.",
+    "screenReaderSummary": "Audio track of the Hare Krishna Mahamantra, a rhythmic sixteen-word devotional chant suitable for group or solo practice."
+  },
+  "relatedContent": {
+    "gitaVerses": [
+      "BG 9.34"
+    ],
+    "quotes": [],
+    "festivals": [
+      "Janmashtami",
+      "Ram Navami"
+    ]
+  },
+  "seo": {
+    "title": "Hare Krishna Mahamantra — Meaning, History & How to Chant",
+    "description": "Explore the meaning, origin, and devotional significance of the Hare Krishna Mahamantra, with audio and transliteration.",
+    "keywords": [
+      "hare krishna mantra",
+      "mahamantra",
+      "krishna chant",
+      "bhakti mantra",
+      "kirtan"
+    ]
+  }
+}

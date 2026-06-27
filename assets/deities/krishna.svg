@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 720" role="img" aria-labelledby="title desc">
+  <title id="title">Krishna devotional artwork</title>
+  <desc id="desc">A serene symbolic Krishna image with peacock feather colors, flute, lotus tones, and a warm halo.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#14213d"/>
+      <stop offset=".52" stop-color="#245f73"/>
+      <stop offset="1" stop-color="#d7a85f"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="48%" cy="28%" r="44%">
+      <stop offset="0" stop-color="#fff7cc" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#f8d36d" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#f8d36d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="720" fill="url(#bg)"/>
+  <circle cx="320" cy="218" r="210" fill="url(#halo)"/>
+  <path d="M154 594c56-105 86-175 166-175s110 70 166 175c-87 53-245 53-332 0z" fill="#1b344a"/>
+  <path d="M238 286c0-68 37-119 82-119s82 51 82 119c0 78-34 137-82 137s-82-59-82-137z" fill="#6eb8d4"/>
+  <path d="M235 257c40-62 106-85 165-9-53-24-108-23-165 9z" fill="#151f32"/>
+  <path d="M351 141c43-41 82-45 118-13-38 6-68 29-88 70-15-12-25-31-30-57z" fill="#1f9d8a"/>
+  <ellipse cx="432" cy="126" rx="28" ry="54" fill="#0f766e" transform="rotate(42 432 126)"/>
+  <ellipse cx="431" cy="126" rx="12" ry="24" fill="#facc15" transform="rotate(42 432 126)"/>
+  <circle cx="431" cy="126" r="7" fill="#1d4ed8"/>
+  <circle cx="286" cy="296" r="8" fill="#14213d"/>
+  <circle cx="354" cy="296" r="8" fill="#14213d"/>
+  <path d="M290 352c20 17 40 17 60 0" stroke="#14213d" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <path d="M209 444l252-69" stroke="#dfb35f" stroke-width="18" stroke-linecap="round"/>
+  <path d="M220 432l252-69" stroke="#fff1b9" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  <g fill="#f9a8d4" opacity=".9">
+    <path d="M145 628c36-40 72-40 108 0-36 40-72 40-108 0z"/>
+    <path d="M387 628c36-40 72-40 108 0-36 40-72 40-108 0z"/>
+  </g>
+  <path d="M96 654c150-60 298-60 448 0v66H96z" fill="#fff7e8" opacity=".17"/>
+</svg>

@@ -1,0 +1,113 @@
+{
+  "contentVersion": "1.0.0",
+  "id": "ganesh-gayatri",
+  "slug": "ganesh-gayatri",
+  "title": "Ganesh Gayatri Mantra",
+  "category": "ganesha",
+  "tags": [
+    "ganesha",
+    "gayatri",
+    "beginner"
+  ],
+  "deity": {
+    "id": "ganesha",
+    "name": "Lord Ganesha"
+  },
+  "difficulty": {
+    "level": 1,
+    "label": "Beginner"
+  },
+  "sanskrit": "ॐ एकदन्ताय विद्महे वक्रतुण्डाय धीमहि। तन्नो दन्ती प्रचोदयात्॥",
+  "hindiTransliteration": "ॐ एकदन्ताय विद्महे वक्रतुण्डाय धीमहि। तन्नो दन्ती प्रचोदयात्॥",
+  "englishTransliteration": "Om Ekadantaya Vidmahe Vakratundaya Dhimahi, Tanno Danti Prachodayat",
+  "shortMeaning": "We know You as the one-tusked Lord; we meditate on the curved-trunk form; may Ganesha inspire our understanding.",
+  "detailedMeaning": "This Gayatri variant addresses Ganesha through two of his well-known forms — Ekadanta (one-tusked) and Vakratunda (curved trunk). It is often chanted at the start of new endeavors, consistent with Ganesha's role as the remover of obstacles.",
+  "whenToChant": [
+    "Before starting new projects",
+    "Morning meditation",
+    "Wednesday worship of Ganesha"
+  ],
+  "benefits": [
+    "Traditionally said to remove obstacles to understanding",
+    "Associated with clear thinking before new beginnings",
+    "Considered to invoke Ganesha's steadying presence"
+  ],
+  "recommendedCounts": [
+    11,
+    21,
+    108
+  ],
+  "bestTime": [
+    "Morning",
+    "Before new beginnings"
+  ],
+  "durationSeconds": 18,
+  "practiceModes": [
+    "guided",
+    "self-paced",
+    "audio-assisted"
+  ],
+  "supportsKaraoke": true,
+  "audio": {
+    "file": "ganesh-gayatri.mp3",
+    "language": "sanskrit"
+  },
+  "image": {
+    "file": "ganesh-gayatri.jpg",
+    "alt": "Meditative depiction associated with Ganesh Gayatri Mantra"
+  },
+  "transcript": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 6,
+      "sanskrit": "ॐ एकदन्ताय विद्महे",
+      "hindi": "ॐ एकदन्ताय विद्महे",
+      "english": "We know You as the one-tusked Lord"
+    },
+    {
+      "id": 2,
+      "start": 6,
+      "end": 12,
+      "sanskrit": "वक्रतुण्डाय धीमहि",
+      "hindi": "वक्रतुण्डाय धीमहि",
+      "english": "we meditate on the curved-trunk form"
+    },
+    {
+      "id": 3,
+      "start": 12,
+      "end": 18,
+      "sanskrit": "तन्नो दन्ती प्रचोदयात्",
+      "hindi": "तन्नो दन्ती प्रचोदयात्",
+      "english": "may Ganesha inspire our understanding"
+    }
+  ],
+  "learn": {
+    "overview": "A Gayatri-style mantra dedicated to Ganesha, often used before new beginnings.",
+    "origin": "Part of the family of deity-specific Gayatri mantras from Ganapatya tradition.",
+    "scripturalReference": "Ganapatya liturgical texts and later Puranic tradition.",
+    "howToPractice": "Chant at the start of a task or meditation session, with a calm and steady pace.",
+    "pronunciationTips": "'Ekadantaya' is pronounced eka-dan-ta-ya; 'Vakratundaya' as vakra-tun-da-ya."
+  },
+  "accessibility": {
+    "simpleMeaning": "A short prayer asking Ganesha to clear the way and help our minds work well.",
+    "screenReaderSummary": "Audio track of the Ganesh Gayatri mantra, a three-line Sanskrit prayer dedicated to Lord Ganesha."
+  },
+  "relatedContent": {
+    "gitaVerses": [],
+    "quotes": [],
+    "festivals": [
+      "Ganesh Chaturthi"
+    ]
+  },
+  "seo": {
+    "title": "Ganesh Gayatri Mantra — Meaning & Benefits",
+    "description": "Learn the Ganesh Gayatri Mantra with Sanskrit, transliteration, meaning, and guided audio for daily practice.",
+    "keywords": [
+      "ganesh gayatri mantra",
+      "ekadanta mantra",
+      "vakratunda mantra",
+      "ganesha mantra"
+    ]
+  }
+}
