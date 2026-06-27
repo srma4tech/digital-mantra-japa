@@ -1,11 +1,10 @@
-﻿import { state } from './state.js';
+import { state } from './state.js';
 import { recordSessionTime } from './stats.js';
+import { recordPracticeSession } from './reporting-service.js';
+import { markCloudDataDirty } from './cloud-sync-service.js';
 
 let timerInterval = null;
 
-/**
- * Starts session timer only once
- */
 export function startSessionTimer(element) {
   if (state.sessionActive) return;
 
@@ -20,25 +19,25 @@ export function startSessionTimer(element) {
   }, 1000);
 }
 
-/**
- * Stops timer and records elapsed time
- */
 export function resetSessionTimer(element) {
   stopAndRecordSession();
   element.textContent = 'Session: 00:00:00';
 }
 
-/**
- * Call this BEFORE mantra change
- */
 export function stopAndRecordSession() {
-  if (!state.sessionActive || !state.sessionStart) return;
+  if (!state.sessionActive || !state.sessionStart) return null;
 
   const elapsed = Date.now() - state.sessionStart;
+  let session = null;
 
-  // Record only meaningful time (>1 sec)
   if (elapsed > 1000) {
     recordSessionTime(state.mantra, elapsed);
+    session = recordPracticeSession({
+      mantra: state.mantra,
+      durationMs: elapsed,
+      malas: state.malas
+    });
+    markCloudDataDirty('session_recorded');
   }
 
   state.sessionStart = null;
@@ -46,20 +45,15 @@ export function stopAndRecordSession() {
 
   clearInterval(timerInterval);
   timerInterval = null;
+  return session;
 }
 
-/**
- * Prevent background inflation (mobile/PWA fix)
- */
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     stopAndRecordSession();
   }
 });
 
-/**
- * Shared formatter (reuse elsewhere)
- */
 export function formatSessionTime(ms) {
   const h = String(Math.floor(ms / 3600000)).padStart(2, '0');
   const m = String(Math.floor(ms / 60000) % 60).padStart(2, '0');

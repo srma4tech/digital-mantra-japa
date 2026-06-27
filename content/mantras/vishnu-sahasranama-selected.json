@@ -1,0 +1,108 @@
+{
+  "contentVersion": "1.0.0",
+  "id": "vishnu-sahasranama-selected",
+  "slug": "vishnu-sahasranama-selected",
+  "title": "Vishnu Sahasranama (Selected Verses)",
+  "category": "vishnu",
+  "tags": [
+    "vishnu",
+    "sahasranama",
+    "intermediate"
+  ],
+  "deity": {
+    "id": "vishnu",
+    "name": "Lord Vishnu"
+  },
+  "difficulty": {
+    "level": 2,
+    "label": "Intermediate"
+  },
+  "sanskrit": "शुक्लाम्बरधरं विष्णुं शशिवर्णं चतुर्भुजम्। प्रसन्नवदनं ध्यायेत् सर्वविघ्नोपशान्तये॥\nविश्वं विष्णुर्वषट्कारो भूतभव्यभवत्प्रभुः। भूतकृत् भूतभृत् भावो भूतात्मा भूतभावनः॥",
+  "hindiTransliteration": "शुक्लाम्बरधरं विष्णुं शशिवर्णं चतुर्भुजम्। प्रसन्नवदनं ध्यायेत् सर्वविघ्नोपशान्तये॥\nविश्वं विष्णुर्वषट्कारो भूतभव्यभवत्प्रभुः। भूतकृत् भूतभृत् भावो भूतात्मा भूतभावनः॥",
+  "englishTransliteration": "Shuklambaradharam Vishnum Shashivarnam Chaturbhujam, Prasannavadanam Dhyayet Sarvavighnopashantaye.\nVishwam Vishnur Vashatkaro Bhutabhavyabhavatprabhuh, Bhutakrit Bhutabhrit Bhavo Bhutatma Bhutabhavanah",
+  "shortMeaning": "We meditate on the white-robed, moon-hued, four-armed, serene Lord for the removal of all obstacles; He is the Universe, Vishnu, the Lord of past, present, and future.",
+  "detailedMeaning": "The Vishnu Sahasranama ('the thousand names of Vishnu') is a revered hymn from the Mahabharata listing a thousand names describing Vishnu's qualities and cosmic roles. This file includes the traditional opening dhyana (meditation) verse along with the very first couplet of names, as a representative introduction to the full text.",
+  "whenToChant": [
+    "Daily devotional practice",
+    "Ekadashi",
+    "Before significant undertakings"
+  ],
+  "benefits": [
+    "Traditionally associated with peace and obstacle removal",
+    "Said to cultivate reverence for Vishnu's many cosmic roles",
+    "Considered to deepen contemplative devotion"
+  ],
+  "recommendedCounts": [
+    1,
+    3,
+    11
+  ],
+  "bestTime": [
+    "Morning",
+    "Ekadashi"
+  ],
+  "durationSeconds": 22,
+  "practiceModes": [
+    "guided",
+    "self-paced",
+    "audio-assisted"
+  ],
+  "supportsKaraoke": true,
+  "audio": {
+    "file": "vishnu-sahasranama-selected.mp3",
+    "language": "sanskrit"
+  },
+  "image": {
+    "file": "vishnu-sahasranama-selected.jpg",
+    "alt": "Meditative depiction associated with Vishnu Sahasranama (Selected Verses)"
+  },
+  "transcript": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 12,
+      "sanskrit": "शुक्लाम्बरधरं विष्णुं शशिवर्णं चतुर्भुजम्",
+      "hindi": "शुक्लाम्बरधरं विष्णुं शशिवर्णं चतुर्भुजम्",
+      "english": "We meditate on the white-robed, moon-hued, four-armed Lord"
+    },
+    {
+      "id": 2,
+      "start": 12,
+      "end": 22,
+      "sanskrit": "विश्वं विष्णुर्वषट्कारो भूतभव्यभवत्प्रभुः",
+      "hindi": "विश्वं विष्णुर्वषट्कारो भूतभव्यभवत्प्रभुः",
+      "english": "He is the Universe, Vishnu, Lord of past, present, and future"
+    }
+  ],
+  "learn": {
+    "overview": "An introduction to the revered thousand-names hymn of Vishnu, including its traditional opening meditation verse.",
+    "origin": "From the Mahabharata, spoken by Bhishma to Yudhishthira.",
+    "scripturalReference": "Mahabharata, Anushasana Parva.",
+    "howToPractice": "Often recited as part of a longer daily practice; this selection serves as an introduction and invocation.",
+    "pronunciationTips": "Sanskrit compounds run long; pause briefly at natural word boundaries while learning."
+  },
+  "accessibility": {
+    "simpleMeaning": "A prayer that begins a long list of Vishnu's many beautiful names and qualities.",
+    "screenReaderSummary": "Audio track of the opening meditation verse and first names from the Vishnu Sahasranama."
+  },
+  "relatedContent": {
+    "gitaVerses": [
+      "BG 10.20"
+    ],
+    "quotes": [],
+    "festivals": [
+      "Ekadashi",
+      "Vaikuntha Ekadashi"
+    ]
+  },
+  "seo": {
+    "title": "Vishnu Sahasranama — Opening Verses, Meaning & Benefits",
+    "description": "Learn the opening dhyana verse and first names of the Vishnu Sahasranama with Sanskrit, transliteration, and meaning.",
+    "keywords": [
+      "vishnu sahasranama",
+      "vishnu sahasranama meaning",
+      "thousand names of vishnu"
+    ]
+  },
+  "verificationNote": "This file includes the traditional opening dhyana verse and the first couplet of names only, consistent with its 'selected verses' scope. Please verify against a trusted printed edition if expanding to additional names."
+}

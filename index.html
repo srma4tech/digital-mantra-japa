@@ -6,7 +6,7 @@
   <meta name="description" content="Digital Mantra Japa is a minimalist, distraction-free mala counter for mantra chanting and naam simran with offline support." />
   <meta name="robots" content="index,follow" />
   <meta name="google-site-verification" content="gzKID7YrHGRlK8mjfgkV9KMbxZFUdjmfU8qWb5hMQkI" />
-  <meta name="theme-color" content="#78350F" />
+  <meta name="theme-color" content="#9a3412" />
   <meta name="color-scheme" content="light dark" />
 
   <title>Digital Mantra Japa | Offline Mala Counter</title>
@@ -26,9 +26,6 @@
   <meta name="twitter:description" content="Offline-friendly digital mala counter for mantra japa and naam simran." />
   <meta name="twitter:image" content="https://srma4tech.github.io/digital-mantra-japa/assets/icons/icon-512.png" />
   <meta name="twitter:url" content="https://srma4tech.github.io/digital-mantra-japa/" />
-
-  <!-- Tailwind (layout & spacing only) -->
-  <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- App styles -->
   <link rel="stylesheet" href="./css/styles.css" />
@@ -56,46 +53,39 @@
 </head>
 
 <body>
-  <a href="#controls" class="skip-link">Skip to controls</a>
+  <a href="#tapArea" class="skip-link">Skip to app content</a>
 
   <div id="appShell">
-    <header class="py-4 text-center">
-      <h1 class="text-lg font-medium tracking-wide">
-        Digital Mantra Japa
-      </h1>
-      <p
-        id="sessionTimer"
-        class="text-xs mt-1 text-secondary"
-        aria-live="polite"
-      >
+    <header class="app-header">
+      <div>
+        <p class="app-eyebrow">Naam Simran</p>
+        <h1>Digital Mantra Japa</h1>
+      </div>
+      <p id="sessionTimer" class="session-timer" aria-live="polite">
         Session: 00:00:00
       </p>
     </header>
 
     <main
       id="tapArea"
-      class="select-none px-4"
-      aria-label="Japa counter"
+      class="app-main"
+      aria-live="polite"
     >
       <!-- Rendered by ui.js -->
     </main>
 
     <footer
       id="controls"
-      class="
-        w-full
-        max-w-xl
-        mx-auto
-        px-4
-        pt-4
-        pb-6
-      "
+      class="bottom-nav"
+      aria-label="Primary"
     >
       <!-- Rendered by ui.js -->
     </footer>
   </div>
 
   <div id="guideModalRoot"></div>
+  <div id="journalModalRoot"></div>
+  <div id="appLiveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <noscript>
     <p class="noscript-note">This app needs JavaScript enabled to work.</p>
@@ -109,7 +99,16 @@
 
   <script>
     window.APP_CONFIG = {
-      gaMeasurementId: 'G-DTDNTZSRTH'
+      gaMeasurementId: 'G-2JVERW7GKF',
+      firebase: {
+        apiKey: 'AIzaSyAhUl8CUpmH8OoyczzvSg6q9oMvWf-wC30',
+        authDomain: 'digital-sadhana.firebaseapp.com',
+        projectId: 'digital-sadhana',
+        storageBucket: 'digital-sadhana.firebasestorage.app',
+        messagingSenderId: '932523542594',
+        appId: '1:932523542594:web:7388d88c426200a01345db',
+        measurementId: 'G-2JVERW7GKF'
+      }
     };
   </script>
 

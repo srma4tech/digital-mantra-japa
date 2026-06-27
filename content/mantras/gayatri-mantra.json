@@ -1,0 +1,121 @@
+{
+  "contentVersion": "1.0.0",
+  "id": "gayatri-mantra",
+  "slug": "gayatri-mantra",
+  "title": "Gayatri Mantra",
+  "category": "universal",
+  "tags": [
+    "universal",
+    "vedic",
+    "wisdom",
+    "beginner"
+  ],
+  "deity": {
+    "id": "savitr",
+    "name": "Savitr (Divine Light)"
+  },
+  "difficulty": {
+    "level": 1,
+    "label": "Beginner"
+  },
+  "sanskrit": "ॐ भूर्भुवः स्वः। तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि। धियो यो नः प्रचोदयात्॥",
+  "hindiTransliteration": "ॐ भूर्भुवः स्वः। तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि। धियो यो नः प्रचोदयात्॥",
+  "englishTransliteration": "Om Bhur Bhuvah Swah, Tat Savitur Varenyam, Bhargo Devasya Dheemahi, Dhiyo Yo Nah Prachodayat",
+  "shortMeaning": "We meditate on the radiant divine light that pervades all realms; may it inspire and illuminate our understanding.",
+  "detailedMeaning": "Considered among the most revered mantras in the Vedic tradition, the Gayatri Mantra is addressed to Savitr, the divine light symbolized by the sun, representing supreme consciousness rather than the physical sun alone. It is a prayer for clarity of intellect and right understanding, asking that one's mind be guided toward wisdom and away from confusion.",
+  "whenToChant": [
+    "At sunrise",
+    "At sunset",
+    "Before study or important decisions",
+    "During daily meditation"
+  ],
+  "benefits": [
+    "Traditionally associated with mental clarity",
+    "Said to awaken wisdom and discernment",
+    "Considered universally applicable across traditions",
+    "Associated with a sense of inner illumination"
+  ],
+  "recommendedCounts": [
+    11,
+    21,
+    108
+  ],
+  "bestTime": [
+    "Sunrise",
+    "Sunset",
+    "Brahma Muhurta (pre-dawn)"
+  ],
+  "durationSeconds": 28,
+  "practiceModes": [
+    "guided",
+    "self-paced",
+    "audio-assisted"
+  ],
+  "supportsKaraoke": true,
+  "audio": {
+    "file": "gayatri-mantra.mp3",
+    "language": "sanskrit"
+  },
+  "image": {
+    "file": "gayatri-mantra.jpg",
+    "alt": "Meditative depiction associated with Gayatri Mantra"
+  },
+  "transcript": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 6,
+      "sanskrit": "ॐ भूर्भुवः स्वः",
+      "hindi": "ॐ भूर्भुवः स्वः",
+      "english": "Om, the three realms of existence"
+    },
+    {
+      "id": 2,
+      "start": 6,
+      "end": 16,
+      "sanskrit": "तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि",
+      "hindi": "तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि",
+      "english": "We meditate on the glory of that radiant divine light"
+    },
+    {
+      "id": 3,
+      "start": 16,
+      "end": 28,
+      "sanskrit": "धियो यो नः प्रचोदयात्",
+      "hindi": "धियो यो नः प्रचोदयात्",
+      "english": "may it inspire and guide our understanding"
+    }
+  ],
+  "learn": {
+    "overview": "A Vedic prayer for clarity, wisdom, and inner illumination, suitable for daily practice by people of any background.",
+    "origin": "One of the oldest mantras in continuous use, composed in the Vedic period.",
+    "scripturalReference": "Rigveda 3.62.10.",
+    "howToPractice": "Chant with a steady, even pace; many practitioners pause briefly after 'Bhur Bhuvah Swah' before continuing.",
+    "pronunciationTips": "'Savitur' is pronounced sa-vi-tur; keep vowels long and clear, especially in 'varenyam' and 'dheemahi'."
+  },
+  "accessibility": {
+    "simpleMeaning": "A prayer asking for a clear, wise, and bright mind, like sunlight lighting up a room.",
+    "screenReaderSummary": "Audio track of the Gayatri Mantra, a three-line Vedic Sanskrit prayer for wisdom and clarity, suitable for daily meditation."
+  },
+  "relatedContent": {
+    "gitaVerses": [
+      "BG 10.21"
+    ],
+    "quotes": [],
+    "festivals": [
+      "Guru Purnima",
+      "Vasant Panchami"
+    ]
+  },
+  "seo": {
+    "title": "Gayatri Mantra — Meaning, Origin & How to Chant Correctly",
+    "description": "Learn the meaning, Vedic origin, and traditional benefits of the Gayatri Mantra, with transliteration and guided audio practice.",
+    "keywords": [
+      "gayatri mantra",
+      "vedic mantra",
+      "savitri mantra",
+      "wisdom mantra",
+      "sunrise mantra"
+    ]
+  }
+}

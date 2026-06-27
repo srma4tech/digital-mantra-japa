@@ -1,0 +1,107 @@
+{
+  "contentVersion": "1.0.0",
+  "id": "mahalakshmi-mantra",
+  "slug": "mahalakshmi-mantra",
+  "title": "Mahalakshmi Mantra",
+  "category": "lakshmi",
+  "tags": [
+    "lakshmi",
+    "abundance",
+    "beginner"
+  ],
+  "deity": {
+    "id": "lakshmi",
+    "name": "Goddess Mahalakshmi"
+  },
+  "difficulty": {
+    "level": 1,
+    "label": "Beginner"
+  },
+  "sanskrit": "ॐ श्रीं महालक्ष्म्यै नमः",
+  "hindiTransliteration": "ॐ श्रीं महालक्ष्म्यै नमः",
+  "englishTransliteration": "Om Shreem Mahalakshmyai Namah",
+  "shortMeaning": "I bow to Goddess Mahalakshmi, the divine source of abundance, grace, and well-being.",
+  "detailedMeaning": "This short mantra combines the bija sound 'Shreem', associated with abundance and auspiciousness, with a direct salutation to Mahalakshmi. It is traditionally chanted to invite prosperity in its fullest sense — material, spiritual, and relational well-being.",
+  "whenToChant": [
+    "Friday worship of Lakshmi",
+    "During Diwali",
+    "Before starting new ventures"
+  ],
+  "benefits": [
+    "Traditionally associated with abundance and prosperity",
+    "Said to cultivate gratitude and contentment",
+    "Considered to invoke grace in daily life"
+  ],
+  "recommendedCounts": [
+    11,
+    21,
+    108
+  ],
+  "bestTime": [
+    "Friday",
+    "Diwali",
+    "Morning"
+  ],
+  "durationSeconds": 10,
+  "practiceModes": [
+    "guided",
+    "self-paced",
+    "audio-assisted"
+  ],
+  "supportsKaraoke": true,
+  "audio": {
+    "file": "mahalakshmi-mantra.mp3",
+    "language": "sanskrit"
+  },
+  "image": {
+    "file": "mahalakshmi-mantra.jpg",
+    "alt": "Meditative depiction associated with Mahalakshmi Mantra"
+  },
+  "transcript": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 4,
+      "sanskrit": "ॐ श्रीं",
+      "hindi": "ॐ श्रीं",
+      "english": "Om, Shreem (seed sound of abundance)"
+    },
+    {
+      "id": 2,
+      "start": 4,
+      "end": 10,
+      "sanskrit": "महालक्ष्म्यै नमः",
+      "hindi": "महालक्ष्म्यै नमः",
+      "english": "salutations to Mahalakshmi"
+    }
+  ],
+  "learn": {
+    "overview": "A short, widely used mantra to Goddess Mahalakshmi for abundance and grace.",
+    "origin": "Associated with Shakta and Vaishnava devotional traditions honoring Lakshmi.",
+    "scripturalReference": "Related to the Sri Sukta (Rigveda Khila) and later Puranic Lakshmi worship.",
+    "howToPractice": "Chant with a feeling of gratitude rather than urgency or demand.",
+    "pronunciationTips": "'Shreem' is pronounced shreem with a nasal ending; 'Mahalakshmyai' as ma-haa-laksh-myai."
+  },
+  "accessibility": {
+    "simpleMeaning": "A short prayer asking Goddess Lakshmi for blessings of abundance and grace.",
+    "screenReaderSummary": "Audio track of the Mahalakshmi mantra, a short Sanskrit salutation to the Goddess of abundance."
+  },
+  "relatedContent": {
+    "gitaVerses": [],
+    "quotes": [],
+    "festivals": [
+      "Diwali",
+      "Varalakshmi Vratam"
+    ]
+  },
+  "seo": {
+    "title": "Mahalakshmi Mantra — Meaning & Benefits",
+    "description": "Learn the Mahalakshmi Mantra with Sanskrit, transliteration, meaning, and guided audio for prosperity practice.",
+    "keywords": [
+      "mahalakshmi mantra",
+      "lakshmi mantra",
+      "shreem mantra",
+      "abundance mantra"
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "contentVersion": "1.0.0",
+  "id": "shiva-tandava-stotram",
+  "slug": "shiva-tandava-stotram",
+  "title": "Shiva Tandava Stotram (Opening Verse)",
+  "category": "shiva",
+  "tags": [
+    "shiva",
+    "tandava",
+    "advanced"
+  ],
+  "deity": {
+    "id": "shiva",
+    "name": "Lord Shiva"
+  },
+  "difficulty": {
+    "level": 3,
+    "label": "Advanced"
+  },
+  "sanskrit": "जटाटवीगलज्जलप्रवाहपावितस्थले गलेऽवलम्ब्य लम्बितां भुजंगतुंगमालिकाम्। डमड्डमड्डमड्डमन्निनादवड्डमर्वयं चकार चण्डताण्डवं तनोतु नः शिवः शिवम्॥",
+  "hindiTransliteration": "जटाटवीगलज्जलप्रवाहपावितस्थले गलेऽवलम्ब्य लम्बितां भुजंगतुंगमालिकाम्। डमड्डमड्डमड्डमन्निनादवड्डमर्वयं चकार चण्डताण्डवं तनोतु नः शिवः शिवम्॥",
+  "englishTransliteration": "Jatatavigalajjalapravahapavitasthale Gale-avalambya Lambitam Bhujangatungamalikam, Damaddamaddamaddamannin-adavaddamarvayam Chakara Chandatandavam Tanotu Nah Shivah Shivam",
+  "shortMeaning": "With his matted locks purified by the flowing Ganga, and serpents garlanding his neck, Shiva performed the fierce cosmic dance to the rhythm of his drum — may that auspicious dance bring us auspiciousness.",
+  "detailedMeaning": "The Shiva Tandava Stotram is a celebrated hymn describing Shiva's cosmic dance of creation and dissolution, traditionally said to have been composed by Ravana in praise of Shiva. Famous for its dense, rhythmic Sanskrit, this opening verse vividly depicts Shiva's appearance and the thunderous sound of his drum during the Tandava dance.",
+  "whenToChant": [
+    "Maha Shivaratri",
+    "Advanced recitation practice",
+    "When seeking strength and intensity in devotion"
+  ],
+  "benefits": [
+    "Traditionally associated with intensity and focus in devotion",
+    "Said to invoke Shiva's dynamic, transformative energy",
+    "Considered a powerful test of disciplined recitation"
+  ],
+  "recommendedCounts": [
+    1,
+    3,
+    5
+  ],
+  "bestTime": [
+    "Maha Shivaratri"
+  ],
+  "durationSeconds": 20,
+  "practiceModes": [
+    "guided",
+    "self-paced",
+    "audio-assisted"
+  ],
+  "supportsKaraoke": true,
+  "audio": {
+    "file": "shiva-tandava-stotram.mp3",
+    "language": "sanskrit"
+  },
+  "image": {
+    "file": "shiva-tandava-stotram.jpg",
+    "alt": "Meditative depiction associated with Shiva Tandava Stotram (Opening Verse)"
+  },
+  "transcript": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 10,
+      "sanskrit": "जटाटवीगलज्जलप्रवाहपावितस्थले गलेऽवलम्ब्य लम्बितां भुजंगतुंगमालिकाम्",
+      "hindi": "जटाटवीगलज्जलप्रवाहपावितस्थले गलेऽवलम्ब्य लम्बितां भुजंगतुंगमालिकाम्",
+      "english": "His matted locks purified by the flowing Ganga, serpents garlanding his neck"
+    },
+    {
+      "id": 2,
+      "start": 10,
+      "end": 20,
+      "sanskrit": "डमड्डमड्डमड्डमन्निनादवड्डमर्वयं चकार चण्डताण्डवं तनोतु नः शिवः शिवम्",
+      "hindi": "डमड्डमड्डमड्डमन्निनादवड्डमर्वयं चकार चण्डताण्डवं तनोतु नः शिवः शिवम्",
+      "english": "to the thunder of his drum, Shiva performed the fierce cosmic dance — may it bring us auspiciousness"
+    }
+  ],
+  "learn": {
+    "overview": "A famous, rhythmically intense hymn describing Shiva's cosmic dance, traditionally attributed to Ravana.",
+    "origin": "Traditionally said to have been composed by Ravana in devotion to Shiva.",
+    "scripturalReference": "Associated with Puranic and Ramayana-related devotional literature.",
+    "howToPractice": "Best practiced slowly at first to master the dense compound words before attempting full rhythmic speed.",
+    "pronunciationTips": "The repeated 'Damad-damad-damad' syllables imitate the sound of Shiva's drum (damaru); pronounce each one crisply."
+  },
+  "accessibility": {
+    "simpleMeaning": "A powerful prayer describing Shiva dancing with great energy, asking for his blessings.",
+    "screenReaderSummary": "Audio track of the famous opening verse of Shiva Tandava Stotram, describing Shiva's cosmic dance."
+  },
+  "relatedContent": {
+    "gitaVerses": [],
+    "quotes": [],
+    "festivals": [
+      "Maha Shivaratri"
+    ]
+  },
+  "seo": {
+    "title": "Shiva Tandava Stotram — Meaning & Benefits",
+    "description": "Learn the famous opening verse of Shiva Tandava Stotram with Sanskrit, transliteration, and meaning.",
+    "keywords": [
+      "shiva tandava stotram",
+      "tandava stotram lyrics",
+      "ravana shiva stotra"
+    ]
+  },
+  "verificationNote": "This file includes the well-known opening verse only. The full Shiva Tandava Stotram has multiple additional verses; please verify the complete text against a trusted printed source before publishing it in full."
+}

@@ -1,0 +1,1831 @@
+{
+  "contentVersion": "1.0.0",
+  "totalDays": 365,
+  "quotes": [
+    {
+      "day": 1,
+      "theme": "peace",
+      "quote": "True peace begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 2,
+      "theme": "gratitude",
+      "quote": "True gratitude begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 3,
+      "theme": "devotion",
+      "quote": "True devotion begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 4,
+      "theme": "surrender",
+      "quote": "True surrender begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 5,
+      "theme": "detachment",
+      "quote": "True detachment begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 6,
+      "theme": "self-realization",
+      "quote": "True self-realization begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 7,
+      "theme": "compassion",
+      "quote": "True compassion begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 8,
+      "theme": "mindfulness",
+      "quote": "True mindfulness begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 9,
+      "theme": "karma (right action)",
+      "quote": "True karma (right action) begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 10,
+      "theme": "truth",
+      "quote": "True truth begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 11,
+      "theme": "patience",
+      "quote": "True patience begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 12,
+      "theme": "courage",
+      "quote": "True courage begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 13,
+      "theme": "forgiveness",
+      "quote": "True forgiveness begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 14,
+      "theme": "contentment",
+      "quote": "True contentment begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 15,
+      "theme": "faith",
+      "quote": "True faith begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 16,
+      "theme": "inner light",
+      "quote": "True inner light begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 17,
+      "theme": "impermanence",
+      "quote": "True impermanence begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 18,
+      "theme": "oneness",
+      "quote": "True oneness begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 19,
+      "theme": "service",
+      "quote": "True service begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 20,
+      "theme": "simplicity",
+      "quote": "True simplicity begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 21,
+      "theme": "discipline",
+      "quote": "True discipline begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 22,
+      "theme": "humility",
+      "quote": "True humility begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 23,
+      "theme": "equanimity",
+      "quote": "True equanimity begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 24,
+      "theme": "silence",
+      "quote": "True silence begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 25,
+      "theme": "love",
+      "quote": "True love begins the moment you stop searching for it outside yourself."
+    },
+    {
+      "day": 26,
+      "theme": "peace",
+      "quote": "Peace is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 27,
+      "theme": "gratitude",
+      "quote": "Gratitude is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 28,
+      "theme": "devotion",
+      "quote": "Devotion is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 29,
+      "theme": "surrender",
+      "quote": "Surrender is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 30,
+      "theme": "detachment",
+      "quote": "Detachment is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 31,
+      "theme": "self-realization",
+      "quote": "Self-realization is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 32,
+      "theme": "compassion",
+      "quote": "Compassion is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 33,
+      "theme": "mindfulness",
+      "quote": "Mindfulness is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 34,
+      "theme": "karma (right action)",
+      "quote": "Karma (right action) is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 35,
+      "theme": "truth",
+      "quote": "Truth is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 36,
+      "theme": "patience",
+      "quote": "Patience is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 37,
+      "theme": "courage",
+      "quote": "Courage is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 38,
+      "theme": "forgiveness",
+      "quote": "Forgiveness is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 39,
+      "theme": "contentment",
+      "quote": "Contentment is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 40,
+      "theme": "faith",
+      "quote": "Faith is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 41,
+      "theme": "inner light",
+      "quote": "Inner light is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 42,
+      "theme": "impermanence",
+      "quote": "Impermanence is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 43,
+      "theme": "oneness",
+      "quote": "Oneness is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 44,
+      "theme": "service",
+      "quote": "Service is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 45,
+      "theme": "simplicity",
+      "quote": "Simplicity is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 46,
+      "theme": "discipline",
+      "quote": "Discipline is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 47,
+      "theme": "humility",
+      "quote": "Humility is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 48,
+      "theme": "equanimity",
+      "quote": "Equanimity is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 49,
+      "theme": "silence",
+      "quote": "Silence is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 50,
+      "theme": "love",
+      "quote": "Love is not given to you from outside; it is uncovered patiently within you."
+    },
+    {
+      "day": 51,
+      "theme": "peace",
+      "quote": "Every breath taken with awareness brings you a little closer to peace."
+    },
+    {
+      "day": 52,
+      "theme": "gratitude",
+      "quote": "Every breath taken with awareness brings you a little closer to gratitude."
+    },
+    {
+      "day": 53,
+      "theme": "devotion",
+      "quote": "Every breath taken with awareness brings you a little closer to devotion."
+    },
+    {
+      "day": 54,
+      "theme": "surrender",
+      "quote": "Every breath taken with awareness brings you a little closer to surrender."
+    },
+    {
+      "day": 55,
+      "theme": "detachment",
+      "quote": "Every breath taken with awareness brings you a little closer to detachment."
+    },
+    {
+      "day": 56,
+      "theme": "self-realization",
+      "quote": "Every breath taken with awareness brings you a little closer to self-realization."
+    },
+    {
+      "day": 57,
+      "theme": "compassion",
+      "quote": "Every breath taken with awareness brings you a little closer to compassion."
+    },
+    {
+      "day": 58,
+      "theme": "mindfulness",
+      "quote": "Every breath taken with awareness brings you a little closer to mindfulness."
+    },
+    {
+      "day": 59,
+      "theme": "karma (right action)",
+      "quote": "Every breath taken with awareness brings you a little closer to karma (right action)."
+    },
+    {
+      "day": 60,
+      "theme": "truth",
+      "quote": "Every breath taken with awareness brings you a little closer to truth."
+    },
+    {
+      "day": 61,
+      "theme": "patience",
+      "quote": "Every breath taken with awareness brings you a little closer to patience."
+    },
+    {
+      "day": 62,
+      "theme": "courage",
+      "quote": "Every breath taken with awareness brings you a little closer to courage."
+    },
+    {
+      "day": 63,
+      "theme": "forgiveness",
+      "quote": "Every breath taken with awareness brings you a little closer to forgiveness."
+    },
+    {
+      "day": 64,
+      "theme": "contentment",
+      "quote": "Every breath taken with awareness brings you a little closer to contentment."
+    },
+    {
+      "day": 65,
+      "theme": "faith",
+      "quote": "Every breath taken with awareness brings you a little closer to faith."
+    },
+    {
+      "day": 66,
+      "theme": "inner light",
+      "quote": "Every breath taken with awareness brings you a little closer to inner light."
+    },
+    {
+      "day": 67,
+      "theme": "impermanence",
+      "quote": "Every breath taken with awareness brings you a little closer to impermanence."
+    },
+    {
+      "day": 68,
+      "theme": "oneness",
+      "quote": "Every breath taken with awareness brings you a little closer to oneness."
+    },
+    {
+      "day": 69,
+      "theme": "service",
+      "quote": "Every breath taken with awareness brings you a little closer to service."
+    },
+    {
+      "day": 70,
+      "theme": "simplicity",
+      "quote": "Every breath taken with awareness brings you a little closer to simplicity."
+    },
+    {
+      "day": 71,
+      "theme": "discipline",
+      "quote": "Every breath taken with awareness brings you a little closer to discipline."
+    },
+    {
+      "day": 72,
+      "theme": "humility",
+      "quote": "Every breath taken with awareness brings you a little closer to humility."
+    },
+    {
+      "day": 73,
+      "theme": "equanimity",
+      "quote": "Every breath taken with awareness brings you a little closer to equanimity."
+    },
+    {
+      "day": 74,
+      "theme": "silence",
+      "quote": "Every breath taken with awareness brings you a little closer to silence."
+    },
+    {
+      "day": 75,
+      "theme": "love",
+      "quote": "Every breath taken with awareness brings you a little closer to love."
+    },
+    {
+      "day": 76,
+      "theme": "peace",
+      "quote": "The path of peace is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 77,
+      "theme": "gratitude",
+      "quote": "The path of gratitude is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 78,
+      "theme": "devotion",
+      "quote": "The path of devotion is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 79,
+      "theme": "surrender",
+      "quote": "The path of surrender is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 80,
+      "theme": "detachment",
+      "quote": "The path of detachment is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 81,
+      "theme": "self-realization",
+      "quote": "The path of self-realization is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 82,
+      "theme": "compassion",
+      "quote": "The path of compassion is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 83,
+      "theme": "mindfulness",
+      "quote": "The path of mindfulness is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 84,
+      "theme": "karma (right action)",
+      "quote": "The path of karma (right action) is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 85,
+      "theme": "truth",
+      "quote": "The path of truth is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 86,
+      "theme": "patience",
+      "quote": "The path of patience is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 87,
+      "theme": "courage",
+      "quote": "The path of courage is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 88,
+      "theme": "forgiveness",
+      "quote": "The path of forgiveness is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 89,
+      "theme": "contentment",
+      "quote": "The path of contentment is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 90,
+      "theme": "faith",
+      "quote": "The path of faith is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 91,
+      "theme": "inner light",
+      "quote": "The path of inner light is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 92,
+      "theme": "impermanence",
+      "quote": "The path of impermanence is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 93,
+      "theme": "oneness",
+      "quote": "The path of oneness is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 94,
+      "theme": "service",
+      "quote": "The path of service is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 95,
+      "theme": "simplicity",
+      "quote": "The path of simplicity is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 96,
+      "theme": "discipline",
+      "quote": "The path of discipline is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 97,
+      "theme": "humility",
+      "quote": "The path of humility is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 98,
+      "theme": "equanimity",
+      "quote": "The path of equanimity is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 99,
+      "theme": "silence",
+      "quote": "The path of silence is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 100,
+      "theme": "love",
+      "quote": "The path of love is walked one quiet moment at a time, not in a single leap."
+    },
+    {
+      "day": 101,
+      "theme": "peace",
+      "quote": "When the mind grows still, peace reveals itself naturally, without force."
+    },
+    {
+      "day": 102,
+      "theme": "gratitude",
+      "quote": "When the mind grows still, gratitude reveals itself naturally, without force."
+    },
+    {
+      "day": 103,
+      "theme": "devotion",
+      "quote": "When the mind grows still, devotion reveals itself naturally, without force."
+    },
+    {
+      "day": 104,
+      "theme": "surrender",
+      "quote": "When the mind grows still, surrender reveals itself naturally, without force."
+    },
+    {
+      "day": 105,
+      "theme": "detachment",
+      "quote": "When the mind grows still, detachment reveals itself naturally, without force."
+    },
+    {
+      "day": 106,
+      "theme": "self-realization",
+      "quote": "When the mind grows still, self-realization reveals itself naturally, without force."
+    },
+    {
+      "day": 107,
+      "theme": "compassion",
+      "quote": "When the mind grows still, compassion reveals itself naturally, without force."
+    },
+    {
+      "day": 108,
+      "theme": "mindfulness",
+      "quote": "When the mind grows still, mindfulness reveals itself naturally, without force."
+    },
+    {
+      "day": 109,
+      "theme": "karma (right action)",
+      "quote": "When the mind grows still, karma (right action) reveals itself naturally, without force."
+    },
+    {
+      "day": 110,
+      "theme": "truth",
+      "quote": "When the mind grows still, truth reveals itself naturally, without force."
+    },
+    {
+      "day": 111,
+      "theme": "patience",
+      "quote": "When the mind grows still, patience reveals itself naturally, without force."
+    },
+    {
+      "day": 112,
+      "theme": "courage",
+      "quote": "When the mind grows still, courage reveals itself naturally, without force."
+    },
+    {
+      "day": 113,
+      "theme": "forgiveness",
+      "quote": "When the mind grows still, forgiveness reveals itself naturally, without force."
+    },
+    {
+      "day": 114,
+      "theme": "contentment",
+      "quote": "When the mind grows still, contentment reveals itself naturally, without force."
+    },
+    {
+      "day": 115,
+      "theme": "faith",
+      "quote": "When the mind grows still, faith reveals itself naturally, without force."
+    },
+    {
+      "day": 116,
+      "theme": "inner light",
+      "quote": "When the mind grows still, inner light reveals itself naturally, without force."
+    },
+    {
+      "day": 117,
+      "theme": "impermanence",
+      "quote": "When the mind grows still, impermanence reveals itself naturally, without force."
+    },
+    {
+      "day": 118,
+      "theme": "oneness",
+      "quote": "When the mind grows still, oneness reveals itself naturally, without force."
+    },
+    {
+      "day": 119,
+      "theme": "service",
+      "quote": "When the mind grows still, service reveals itself naturally, without force."
+    },
+    {
+      "day": 120,
+      "theme": "simplicity",
+      "quote": "When the mind grows still, simplicity reveals itself naturally, without force."
+    },
+    {
+      "day": 121,
+      "theme": "discipline",
+      "quote": "When the mind grows still, discipline reveals itself naturally, without force."
+    },
+    {
+      "day": 122,
+      "theme": "humility",
+      "quote": "When the mind grows still, humility reveals itself naturally, without force."
+    },
+    {
+      "day": 123,
+      "theme": "equanimity",
+      "quote": "When the mind grows still, equanimity reveals itself naturally, without force."
+    },
+    {
+      "day": 124,
+      "theme": "silence",
+      "quote": "When the mind grows still, silence reveals itself naturally, without force."
+    },
+    {
+      "day": 125,
+      "theme": "love",
+      "quote": "When the mind grows still, love reveals itself naturally, without force."
+    },
+    {
+      "day": 126,
+      "theme": "peace",
+      "quote": "Peace grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 127,
+      "theme": "gratitude",
+      "quote": "Gratitude grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 128,
+      "theme": "devotion",
+      "quote": "Devotion grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 129,
+      "theme": "surrender",
+      "quote": "Surrender grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 130,
+      "theme": "detachment",
+      "quote": "Detachment grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 131,
+      "theme": "self-realization",
+      "quote": "Self-realization grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 132,
+      "theme": "compassion",
+      "quote": "Compassion grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 133,
+      "theme": "mindfulness",
+      "quote": "Mindfulness grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 134,
+      "theme": "karma (right action)",
+      "quote": "Karma (right action) grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 135,
+      "theme": "truth",
+      "quote": "Truth grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 136,
+      "theme": "patience",
+      "quote": "Patience grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 137,
+      "theme": "courage",
+      "quote": "Courage grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 138,
+      "theme": "forgiveness",
+      "quote": "Forgiveness grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 139,
+      "theme": "contentment",
+      "quote": "Contentment grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 140,
+      "theme": "faith",
+      "quote": "Faith grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 141,
+      "theme": "inner light",
+      "quote": "Inner light grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 142,
+      "theme": "impermanence",
+      "quote": "Impermanence grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 143,
+      "theme": "oneness",
+      "quote": "Oneness grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 144,
+      "theme": "service",
+      "quote": "Service grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 145,
+      "theme": "simplicity",
+      "quote": "Simplicity grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 146,
+      "theme": "discipline",
+      "quote": "Discipline grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 147,
+      "theme": "humility",
+      "quote": "Humility grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 148,
+      "theme": "equanimity",
+      "quote": "Equanimity grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 149,
+      "theme": "silence",
+      "quote": "Silence grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 150,
+      "theme": "love",
+      "quote": "Love grows wherever attention is offered with love rather than haste."
+    },
+    {
+      "day": 151,
+      "theme": "peace",
+      "quote": "A heart rooted in peace cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 152,
+      "theme": "gratitude",
+      "quote": "A heart rooted in gratitude cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 153,
+      "theme": "devotion",
+      "quote": "A heart rooted in devotion cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 154,
+      "theme": "surrender",
+      "quote": "A heart rooted in surrender cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 155,
+      "theme": "detachment",
+      "quote": "A heart rooted in detachment cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 156,
+      "theme": "self-realization",
+      "quote": "A heart rooted in self-realization cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 157,
+      "theme": "compassion",
+      "quote": "A heart rooted in compassion cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 158,
+      "theme": "mindfulness",
+      "quote": "A heart rooted in mindfulness cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 159,
+      "theme": "karma (right action)",
+      "quote": "A heart rooted in karma (right action) cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 160,
+      "theme": "truth",
+      "quote": "A heart rooted in truth cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 161,
+      "theme": "patience",
+      "quote": "A heart rooted in patience cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 162,
+      "theme": "courage",
+      "quote": "A heart rooted in courage cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 163,
+      "theme": "forgiveness",
+      "quote": "A heart rooted in forgiveness cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 164,
+      "theme": "contentment",
+      "quote": "A heart rooted in contentment cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 165,
+      "theme": "faith",
+      "quote": "A heart rooted in faith cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 166,
+      "theme": "inner light",
+      "quote": "A heart rooted in inner light cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 167,
+      "theme": "impermanence",
+      "quote": "A heart rooted in impermanence cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 168,
+      "theme": "oneness",
+      "quote": "A heart rooted in oneness cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 169,
+      "theme": "service",
+      "quote": "A heart rooted in service cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 170,
+      "theme": "simplicity",
+      "quote": "A heart rooted in simplicity cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 171,
+      "theme": "discipline",
+      "quote": "A heart rooted in discipline cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 172,
+      "theme": "humility",
+      "quote": "A heart rooted in humility cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 173,
+      "theme": "equanimity",
+      "quote": "A heart rooted in equanimity cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 174,
+      "theme": "silence",
+      "quote": "A heart rooted in silence cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 175,
+      "theme": "love",
+      "quote": "A heart rooted in love cannot easily be shaken by the world's passing noise."
+    },
+    {
+      "day": 176,
+      "theme": "peace",
+      "quote": "Practice peace today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 177,
+      "theme": "gratitude",
+      "quote": "Practice gratitude today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 178,
+      "theme": "devotion",
+      "quote": "Practice devotion today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 179,
+      "theme": "surrender",
+      "quote": "Practice surrender today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 180,
+      "theme": "detachment",
+      "quote": "Practice detachment today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 181,
+      "theme": "self-realization",
+      "quote": "Practice self-realization today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 182,
+      "theme": "compassion",
+      "quote": "Practice compassion today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 183,
+      "theme": "mindfulness",
+      "quote": "Practice mindfulness today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 184,
+      "theme": "karma (right action)",
+      "quote": "Practice karma (right action) today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 185,
+      "theme": "truth",
+      "quote": "Practice truth today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 186,
+      "theme": "patience",
+      "quote": "Practice patience today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 187,
+      "theme": "courage",
+      "quote": "Practice courage today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 188,
+      "theme": "forgiveness",
+      "quote": "Practice forgiveness today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 189,
+      "theme": "contentment",
+      "quote": "Practice contentment today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 190,
+      "theme": "faith",
+      "quote": "Practice faith today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 191,
+      "theme": "inner light",
+      "quote": "Practice inner light today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 192,
+      "theme": "impermanence",
+      "quote": "Practice impermanence today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 193,
+      "theme": "oneness",
+      "quote": "Practice oneness today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 194,
+      "theme": "service",
+      "quote": "Practice service today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 195,
+      "theme": "simplicity",
+      "quote": "Practice simplicity today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 196,
+      "theme": "discipline",
+      "quote": "Practice discipline today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 197,
+      "theme": "humility",
+      "quote": "Practice humility today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 198,
+      "theme": "equanimity",
+      "quote": "Practice equanimity today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 199,
+      "theme": "silence",
+      "quote": "Practice silence today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 200,
+      "theme": "love",
+      "quote": "Practice love today, not as a duty, but as a quiet offering to your own spirit."
+    },
+    {
+      "day": 201,
+      "theme": "peace",
+      "quote": "The sincere seeker who values peace finds steadiness in every circumstance."
+    },
+    {
+      "day": 202,
+      "theme": "gratitude",
+      "quote": "The sincere seeker who values gratitude finds steadiness in every circumstance."
+    },
+    {
+      "day": 203,
+      "theme": "devotion",
+      "quote": "The sincere seeker who values devotion finds steadiness in every circumstance."
+    },
+    {
+      "day": 204,
+      "theme": "surrender",
+      "quote": "The sincere seeker who values surrender finds steadiness in every circumstance."
+    },
+    {
+      "day": 205,
+      "theme": "detachment",
+      "quote": "The sincere seeker who values detachment finds steadiness in every circumstance."
+    },
+    {
+      "day": 206,
+      "theme": "self-realization",
+      "quote": "The sincere seeker who values self-realization finds steadiness in every circumstance."
+    },
+    {
+      "day": 207,
+      "theme": "compassion",
+      "quote": "The sincere seeker who values compassion finds steadiness in every circumstance."
+    },
+    {
+      "day": 208,
+      "theme": "mindfulness",
+      "quote": "The sincere seeker who values mindfulness finds steadiness in every circumstance."
+    },
+    {
+      "day": 209,
+      "theme": "karma (right action)",
+      "quote": "The sincere seeker who values karma (right action) finds steadiness in every circumstance."
+    },
+    {
+      "day": 210,
+      "theme": "truth",
+      "quote": "The sincere seeker who values truth finds steadiness in every circumstance."
+    },
+    {
+      "day": 211,
+      "theme": "patience",
+      "quote": "The sincere seeker who values patience finds steadiness in every circumstance."
+    },
+    {
+      "day": 212,
+      "theme": "courage",
+      "quote": "The sincere seeker who values courage finds steadiness in every circumstance."
+    },
+    {
+      "day": 213,
+      "theme": "forgiveness",
+      "quote": "The sincere seeker who values forgiveness finds steadiness in every circumstance."
+    },
+    {
+      "day": 214,
+      "theme": "contentment",
+      "quote": "The sincere seeker who values contentment finds steadiness in every circumstance."
+    },
+    {
+      "day": 215,
+      "theme": "faith",
+      "quote": "The sincere seeker who values faith finds steadiness in every circumstance."
+    },
+    {
+      "day": 216,
+      "theme": "inner light",
+      "quote": "The sincere seeker who values inner light finds steadiness in every circumstance."
+    },
+    {
+      "day": 217,
+      "theme": "impermanence",
+      "quote": "The sincere seeker who values impermanence finds steadiness in every circumstance."
+    },
+    {
+      "day": 218,
+      "theme": "oneness",
+      "quote": "The sincere seeker who values oneness finds steadiness in every circumstance."
+    },
+    {
+      "day": 219,
+      "theme": "service",
+      "quote": "The sincere seeker who values service finds steadiness in every circumstance."
+    },
+    {
+      "day": 220,
+      "theme": "simplicity",
+      "quote": "The sincere seeker who values simplicity finds steadiness in every circumstance."
+    },
+    {
+      "day": 221,
+      "theme": "discipline",
+      "quote": "The sincere seeker who values discipline finds steadiness in every circumstance."
+    },
+    {
+      "day": 222,
+      "theme": "humility",
+      "quote": "The sincere seeker who values humility finds steadiness in every circumstance."
+    },
+    {
+      "day": 223,
+      "theme": "equanimity",
+      "quote": "The sincere seeker who values equanimity finds steadiness in every circumstance."
+    },
+    {
+      "day": 224,
+      "theme": "silence",
+      "quote": "The sincere seeker who values silence finds steadiness in every circumstance."
+    },
+    {
+      "day": 225,
+      "theme": "love",
+      "quote": "The sincere seeker who values love finds steadiness in every circumstance."
+    },
+    {
+      "day": 226,
+      "theme": "peace",
+      "quote": "Peace is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 227,
+      "theme": "gratitude",
+      "quote": "Gratitude is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 228,
+      "theme": "devotion",
+      "quote": "Devotion is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 229,
+      "theme": "surrender",
+      "quote": "Surrender is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 230,
+      "theme": "detachment",
+      "quote": "Detachment is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 231,
+      "theme": "self-realization",
+      "quote": "Self-realization is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 232,
+      "theme": "compassion",
+      "quote": "Compassion is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 233,
+      "theme": "mindfulness",
+      "quote": "Mindfulness is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 234,
+      "theme": "karma (right action)",
+      "quote": "Karma (right action) is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 235,
+      "theme": "truth",
+      "quote": "Truth is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 236,
+      "theme": "patience",
+      "quote": "Patience is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 237,
+      "theme": "courage",
+      "quote": "Courage is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 238,
+      "theme": "forgiveness",
+      "quote": "Forgiveness is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 239,
+      "theme": "contentment",
+      "quote": "Contentment is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 240,
+      "theme": "faith",
+      "quote": "Faith is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 241,
+      "theme": "inner light",
+      "quote": "Inner light is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 242,
+      "theme": "impermanence",
+      "quote": "Impermanence is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 243,
+      "theme": "oneness",
+      "quote": "Oneness is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 244,
+      "theme": "service",
+      "quote": "Service is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 245,
+      "theme": "simplicity",
+      "quote": "Simplicity is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 246,
+      "theme": "discipline",
+      "quote": "Discipline is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 247,
+      "theme": "humility",
+      "quote": "Humility is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 248,
+      "theme": "equanimity",
+      "quote": "Equanimity is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 249,
+      "theme": "silence",
+      "quote": "Silence is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 250,
+      "theme": "love",
+      "quote": "Love is the quiet fruit of a disciplined and devoted inner life."
+    },
+    {
+      "day": 251,
+      "theme": "peace",
+      "quote": "In small daily acts, peace becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 252,
+      "theme": "gratitude",
+      "quote": "In small daily acts, gratitude becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 253,
+      "theme": "devotion",
+      "quote": "In small daily acts, devotion becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 254,
+      "theme": "surrender",
+      "quote": "In small daily acts, surrender becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 255,
+      "theme": "detachment",
+      "quote": "In small daily acts, detachment becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 256,
+      "theme": "self-realization",
+      "quote": "In small daily acts, self-realization becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 257,
+      "theme": "compassion",
+      "quote": "In small daily acts, compassion becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 258,
+      "theme": "mindfulness",
+      "quote": "In small daily acts, mindfulness becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 259,
+      "theme": "karma (right action)",
+      "quote": "In small daily acts, karma (right action) becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 260,
+      "theme": "truth",
+      "quote": "In small daily acts, truth becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 261,
+      "theme": "patience",
+      "quote": "In small daily acts, patience becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 262,
+      "theme": "courage",
+      "quote": "In small daily acts, courage becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 263,
+      "theme": "forgiveness",
+      "quote": "In small daily acts, forgiveness becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 264,
+      "theme": "contentment",
+      "quote": "In small daily acts, contentment becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 265,
+      "theme": "faith",
+      "quote": "In small daily acts, faith becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 266,
+      "theme": "inner light",
+      "quote": "In small daily acts, inner light becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 267,
+      "theme": "impermanence",
+      "quote": "In small daily acts, impermanence becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 268,
+      "theme": "oneness",
+      "quote": "In small daily acts, oneness becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 269,
+      "theme": "service",
+      "quote": "In small daily acts, service becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 270,
+      "theme": "simplicity",
+      "quote": "In small daily acts, simplicity becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 271,
+      "theme": "discipline",
+      "quote": "In small daily acts, discipline becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 272,
+      "theme": "humility",
+      "quote": "In small daily acts, humility becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 273,
+      "theme": "equanimity",
+      "quote": "In small daily acts, equanimity becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 274,
+      "theme": "silence",
+      "quote": "In small daily acts, silence becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 275,
+      "theme": "love",
+      "quote": "In small daily acts, love becomes a living practice, not just a pleasant idea."
+    },
+    {
+      "day": 276,
+      "theme": "peace",
+      "quote": "Let peace guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 277,
+      "theme": "gratitude",
+      "quote": "Let gratitude guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 278,
+      "theme": "devotion",
+      "quote": "Let devotion guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 279,
+      "theme": "surrender",
+      "quote": "Let surrender guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 280,
+      "theme": "detachment",
+      "quote": "Let detachment guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 281,
+      "theme": "self-realization",
+      "quote": "Let self-realization guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 282,
+      "theme": "compassion",
+      "quote": "Let compassion guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 283,
+      "theme": "mindfulness",
+      "quote": "Let mindfulness guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 284,
+      "theme": "karma (right action)",
+      "quote": "Let karma (right action) guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 285,
+      "theme": "truth",
+      "quote": "Let truth guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 286,
+      "theme": "patience",
+      "quote": "Let patience guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 287,
+      "theme": "courage",
+      "quote": "Let courage guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 288,
+      "theme": "forgiveness",
+      "quote": "Let forgiveness guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 289,
+      "theme": "contentment",
+      "quote": "Let contentment guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 290,
+      "theme": "faith",
+      "quote": "Let faith guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 291,
+      "theme": "inner light",
+      "quote": "Let inner light guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 292,
+      "theme": "impermanence",
+      "quote": "Let impermanence guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 293,
+      "theme": "oneness",
+      "quote": "Let oneness guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 294,
+      "theme": "service",
+      "quote": "Let service guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 295,
+      "theme": "simplicity",
+      "quote": "Let simplicity guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 296,
+      "theme": "discipline",
+      "quote": "Let discipline guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 297,
+      "theme": "humility",
+      "quote": "Let humility guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 298,
+      "theme": "equanimity",
+      "quote": "Let equanimity guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 299,
+      "theme": "silence",
+      "quote": "Let silence guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 300,
+      "theme": "love",
+      "quote": "Let love guide your thoughts before they ever become your words or actions."
+    },
+    {
+      "day": 301,
+      "theme": "peace",
+      "quote": "Even one sincere moment of peace can soften a hardened or weary heart."
+    },
+    {
+      "day": 302,
+      "theme": "gratitude",
+      "quote": "Even one sincere moment of gratitude can soften a hardened or weary heart."
+    },
+    {
+      "day": 303,
+      "theme": "devotion",
+      "quote": "Even one sincere moment of devotion can soften a hardened or weary heart."
+    },
+    {
+      "day": 304,
+      "theme": "surrender",
+      "quote": "Even one sincere moment of surrender can soften a hardened or weary heart."
+    },
+    {
+      "day": 305,
+      "theme": "detachment",
+      "quote": "Even one sincere moment of detachment can soften a hardened or weary heart."
+    },
+    {
+      "day": 306,
+      "theme": "self-realization",
+      "quote": "Even one sincere moment of self-realization can soften a hardened or weary heart."
+    },
+    {
+      "day": 307,
+      "theme": "compassion",
+      "quote": "Even one sincere moment of compassion can soften a hardened or weary heart."
+    },
+    {
+      "day": 308,
+      "theme": "mindfulness",
+      "quote": "Even one sincere moment of mindfulness can soften a hardened or weary heart."
+    },
+    {
+      "day": 309,
+      "theme": "karma (right action)",
+      "quote": "Even one sincere moment of karma (right action) can soften a hardened or weary heart."
+    },
+    {
+      "day": 310,
+      "theme": "truth",
+      "quote": "Even one sincere moment of truth can soften a hardened or weary heart."
+    },
+    {
+      "day": 311,
+      "theme": "patience",
+      "quote": "Even one sincere moment of patience can soften a hardened or weary heart."
+    },
+    {
+      "day": 312,
+      "theme": "courage",
+      "quote": "Even one sincere moment of courage can soften a hardened or weary heart."
+    },
+    {
+      "day": 313,
+      "theme": "forgiveness",
+      "quote": "Even one sincere moment of forgiveness can soften a hardened or weary heart."
+    },
+    {
+      "day": 314,
+      "theme": "contentment",
+      "quote": "Even one sincere moment of contentment can soften a hardened or weary heart."
+    },
+    {
+      "day": 315,
+      "theme": "faith",
+      "quote": "Even one sincere moment of faith can soften a hardened or weary heart."
+    },
+    {
+      "day": 316,
+      "theme": "inner light",
+      "quote": "Even one sincere moment of inner light can soften a hardened or weary heart."
+    },
+    {
+      "day": 317,
+      "theme": "impermanence",
+      "quote": "Even one sincere moment of impermanence can soften a hardened or weary heart."
+    },
+    {
+      "day": 318,
+      "theme": "oneness",
+      "quote": "Even one sincere moment of oneness can soften a hardened or weary heart."
+    },
+    {
+      "day": 319,
+      "theme": "service",
+      "quote": "Even one sincere moment of service can soften a hardened or weary heart."
+    },
+    {
+      "day": 320,
+      "theme": "simplicity",
+      "quote": "Even one sincere moment of simplicity can soften a hardened or weary heart."
+    },
+    {
+      "day": 321,
+      "theme": "discipline",
+      "quote": "Even one sincere moment of discipline can soften a hardened or weary heart."
+    },
+    {
+      "day": 322,
+      "theme": "humility",
+      "quote": "Even one sincere moment of humility can soften a hardened or weary heart."
+    },
+    {
+      "day": 323,
+      "theme": "equanimity",
+      "quote": "Even one sincere moment of equanimity can soften a hardened or weary heart."
+    },
+    {
+      "day": 324,
+      "theme": "silence",
+      "quote": "Even one sincere moment of silence can soften a hardened or weary heart."
+    },
+    {
+      "day": 325,
+      "theme": "love",
+      "quote": "Even one sincere moment of love can soften a hardened or weary heart."
+    },
+    {
+      "day": 326,
+      "theme": "peace",
+      "quote": "The wise cultivate peace as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 327,
+      "theme": "gratitude",
+      "quote": "The wise cultivate gratitude as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 328,
+      "theme": "devotion",
+      "quote": "The wise cultivate devotion as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 329,
+      "theme": "surrender",
+      "quote": "The wise cultivate surrender as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 330,
+      "theme": "detachment",
+      "quote": "The wise cultivate detachment as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 331,
+      "theme": "self-realization",
+      "quote": "The wise cultivate self-realization as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 332,
+      "theme": "compassion",
+      "quote": "The wise cultivate compassion as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 333,
+      "theme": "mindfulness",
+      "quote": "The wise cultivate mindfulness as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 334,
+      "theme": "karma (right action)",
+      "quote": "The wise cultivate karma (right action) as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 335,
+      "theme": "truth",
+      "quote": "The wise cultivate truth as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 336,
+      "theme": "patience",
+      "quote": "The wise cultivate patience as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 337,
+      "theme": "courage",
+      "quote": "The wise cultivate courage as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 338,
+      "theme": "forgiveness",
+      "quote": "The wise cultivate forgiveness as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 339,
+      "theme": "contentment",
+      "quote": "The wise cultivate contentment as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 340,
+      "theme": "faith",
+      "quote": "The wise cultivate faith as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 341,
+      "theme": "inner light",
+      "quote": "The wise cultivate inner light as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 342,
+      "theme": "impermanence",
+      "quote": "The wise cultivate impermanence as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 343,
+      "theme": "oneness",
+      "quote": "The wise cultivate oneness as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 344,
+      "theme": "service",
+      "quote": "The wise cultivate service as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 345,
+      "theme": "simplicity",
+      "quote": "The wise cultivate simplicity as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 346,
+      "theme": "discipline",
+      "quote": "The wise cultivate discipline as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 347,
+      "theme": "humility",
+      "quote": "The wise cultivate humility as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 348,
+      "theme": "equanimity",
+      "quote": "The wise cultivate equanimity as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 349,
+      "theme": "silence",
+      "quote": "The wise cultivate silence as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 350,
+      "theme": "love",
+      "quote": "The wise cultivate love as carefully as a gardener tends a young sapling."
+    },
+    {
+      "day": 351,
+      "theme": "peace",
+      "quote": "Peace is rarely found in grand gestures; it lives in steady, humble effort."
+    },
+    {
+      "day": 352,
+      "theme": "gratitude",
+      "quote": "Gratitude is rarely found in grand gestures; it lives in steady, humble effort."
+    },
+    {
+      "day": 353,
+      "theme": "devotion",
+      "quote": "Devotion is rarely found in grand gestures; it lives in steady, humble effort."
+    },
+    {
+      "day": 354,
+      "theme": "surrender",
+      "quote": "Surrender is rarely found in grand gestures; it lives in steady, humble effort."
+    },
+    {
+      "day": 355,
+      "theme": "detachment",
+      "quote": "Detachment is rarely found in grand gestures; it lives in steady, humble effort."
+    },
+    {
+      "day": 356,
+      "theme": "self-realization",
+      "quote": "Self-realization is rarely found in grand gestures; it lives in steady, humble effort."
+    },
+    {
+      "day": 357,
+      "theme": "compassion",
+      "quote": "Compassion is rarely found in grand gestures; it lives in steady, humble effort."
+    },
+    {
+      "day": 358,
+      "theme": "mindfulness",
+      "quote": "Mindfulness is rarely found in grand gestures; it lives in steady, humble effort."
+    },
+    {
+      "day": 359,
+      "theme": "karma (right action)",
+      "quote": "Karma (right action) is rarely found in grand gestures; it lives in steady, humble effort."
+    },
+    {
+      "day": 360,
+      "theme": "truth",
+      "quote": "Truth is rarely found in grand gestures; it lives in steady, humble effort."
+    },
+    {
+      "day": 361,
+      "theme": "patience",
+      "quote": "Patience is rarely found in grand gestures; it lives in steady, humble effort."
+    },
+    {
+      "day": 362,
+      "theme": "courage",
+      "quote": "Courage is rarely found in grand gestures; it lives in steady, humble effort."
+    },
+    {
+      "day": 363,
+      "theme": "forgiveness",
+      "quote": "Forgiveness is rarely found in grand gestures; it lives in steady, humble effort."
+    },
+    {
+      "day": 364,
+      "theme": "contentment",
+      "quote": "Contentment is rarely found in grand gestures; it lives in steady, humble effort."
+    },
+    {
+      "day": 365,
+      "theme": "faith",
+      "quote": "Faith is rarely found in grand gestures; it lives in steady, humble effort."
+    }
+  ]
+}

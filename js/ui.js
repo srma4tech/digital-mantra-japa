@@ -8,21 +8,88 @@
 import {
   state,
   persistState,
+  setActiveView,
   setGuideDismissed,
-  setAnalyticsEnabled
+  setAnalyticsEnabled,
+  setLargeText,
+  setSelectedMantraId,
+  setLoopAudio,
+  setPlaybackSpeed,
+  setTranscriptLanguage,
+  setScreenReaderMode,
+  setVoiceAnnouncements,
+  setHapticFeedback,
+  setHighContrast,
+  setReducedMotion,
+  setFontSizeMode,
+  setDyslexiaMode
 } from './state.js';
 import { getMantras, addMantra } from './mantra.js';
+import { getMantraById, getMantraByTitle, getMantraLibrary } from './mantra-library.js';
 import { getAllStats } from './stats.js';
+import {
+  getAchievementStatus,
+  getCalendarDays,
+  getProgressSnapshot,
+  getSankalpGoals,
+  saveSankalpGoals
+} from './habit-service.js';
+import {
+  clearPendingJournalSession,
+  getChartSeries,
+  getDashboardMetrics,
+  getHeatmapDays,
+  getMonthlyReports,
+  getPendingJournalSessionId,
+  getPracticeSessions
+} from './reporting-service.js';
+import {
+  getJournalEntries,
+  getJournalEntryBySession,
+  saveJournalEntry
+} from './journal-service.js';
+import { exportCSV, exportJSON, restoreBackupFile } from './export-service.js';
+import {
+  enableCloudSync,
+  getCloudSyncMeta,
+  getCloudSyncStatus,
+  markCloudDataDirty,
+  restoreFromCloud,
+  syncNow
+} from './cloud-sync-service.js';
+import {
+  getDailyReminder,
+  requestReminderPermission,
+  saveDailyReminder,
+  scheduleDailyReminder
+} from './notification-service.js';
 import { toggleTheme } from './utils.js';
 import { stopAndRecordSession } from './timer.js';
 import { initAnalytics, trackEvent } from './analytics.js';
+import {
+  getMantraAudioState,
+  pauseMantraAudio,
+  playMantraAudio,
+  replayMantraAudio,
+  resumeMantraAudio,
+  setMantraAudioLoop,
+  setMantraAudioSpeed
+} from './audio-service.js';
+import {
+  getActiveTranscriptIndex,
+  getTranscriptLangAttribute,
+  getTranscriptSegments
+} from './transcript-engine.js';
+import { announceMessage } from './accessibility-service.js';
 
 const VIEWBOX = 240;
 const RADIUS = 104;
 const STROKE = 12;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+const VIEWS = ['home', 'japa', 'learn', 'progress', 'settings'];
 
 let lastGuideTrigger = null;
+let lastAnnouncedTranscriptKey = '';
 
 function escapeHTML(value) {
   return String(value)
@@ -34,12 +101,77 @@ function escapeHTML(value) {
 }
 
 export function renderUI() {
-  renderTapArea();
-  renderControls();
+  document.body.classList.toggle('is-guide-open', state.guideOpen);
+  renderMainView();
+  renderBottomNav();
   renderGuideModal();
+  renderJournalModal();
 }
 
-function renderTapArea() {
+function renderMainView() {
+  const main = document.getElementById('tapArea');
+  if (!main) return;
+
+  const view = VIEWS.includes(state.activeView) ? state.activeView : 'home';
+  main.setAttribute('aria-label', `${viewLabel(view)} view`);
+  main.innerHTML = `
+    <div class="view-shell" data-view="${view}">
+      ${renderView(view)}
+    </div>
+  `;
+
+  wireViewEvents();
+  syncTranscriptViewport();
+}
+
+function renderView(view) {
+  if (view === 'japa') return renderJapaView();
+  if (view === 'learn') return renderLearnView();
+  if (view === 'progress') return renderProgressView();
+  if (view === 'settings') return renderSettingsView();
+  return renderHomeView();
+}
+
+function renderHomeView() {
+  const progress = getProgressSnapshot();
+
+  return `
+    <section class="home-hero" aria-labelledby="homeTitle">
+      <p class="section-kicker">Welcome back</p>
+      <h2 id="homeTitle">Continue your japa with a quiet mind.</h2>
+      <p class="home-mantra" lang="sa">${escapeHTML(state.mantra)}</p>
+      <button id="continueJapaBtn" type="button" class="primary-action">
+        Continue Japa
+      </button>
+    </section>
+
+    <section class="metric-grid" aria-label="Today overview">
+      <article class="metric-panel">
+        <span class="metric-label">Current streak</span>
+        <strong>${progress.streak.current} days</strong>
+        <span class="metric-note">Longest streak: ${progress.streak.longest} days</span>
+      </article>
+      <article class="metric-panel">
+        <span class="metric-label">Today's progress</span>
+        <strong>${progress.dailyPercent}%</strong>
+        <span class="metric-note">${progress.daily} of ${progress.goals.daily} malas completed</span>
+      </article>
+    </section>
+
+    <section class="summary-strip" aria-label="Current session">
+      <div>
+        <span>Completed malas</span>
+        <strong>${state.malas}</strong>
+      </div>
+      <div>
+        <span>Lifetime beads</span>
+        <strong>${state.lifetime}</strong>
+      </div>
+    </section>
+  `;
+}
+
+function renderJapaView() {
   const progress =
     CIRCUMFERENCE -
     (state.beads / state.malaGoal) * CIRCUMFERENCE;
@@ -47,128 +179,1059 @@ function renderTapArea() {
   const tapStatus = state.locked
     ? 'Counter is locked. Unlock to continue counting.'
     : 'Tap or press Enter or Space to count one bead.';
-  const tapButtonLabel = `${state.beads} of ${state.malaGoal}. ${state.mantra}. Mala ${state.malas}.`;
+  const tapButtonLabel = `${state.beads} of ${state.malaGoal}. ${state.mantra}. Mala ${state.malas}. ${tapStatus}`;
+  const canStopSession = state.malas > 0 && state.beads === 0;
 
-  document.getElementById('tapArea').innerHTML = `
-    <div
-      id="tapButton"
-      role="button"
-      tabindex="0"
-      aria-disabled="${state.locked ? 'true' : 'false'}"
-      aria-label="${escapeHTML(tapButtonLabel)}"
-      class="tap-button relative w-[70vw] h-[70vw] max-w-[360px] max-h-[360px] min-w-[260px] min-h-[260px]"
-    >
-      <svg
-        viewBox="0 0 ${VIEWBOX} ${VIEWBOX}"
-        class="w-full h-full -rotate-90"
-        aria-hidden="true"
+  return `
+    <section class="japa-layout" aria-labelledby="japaTitle">
+      <div class="japa-copy">
+        <p class="section-kicker">Japa counter</p>
+        <h2 id="japaTitle" lang="sa">${escapeHTML(state.mantra)}</h2>
+        <p>${state.locked ? 'Counting is locked.' : 'Tap the mala circle for each bead.'}</p>
+      </div>
+
+      <div
+        id="tapButton"
+        role="button"
+        tabindex="0"
+        aria-disabled="${state.locked ? 'true' : 'false'}"
+        aria-label="${escapeHTML(tapButtonLabel)}"
+        class="tap-button"
       >
-        <circle
-          cx="${VIEWBOX / 2}"
-          cy="${VIEWBOX / 2}"
-          r="${RADIUS}"
-          stroke="var(--ring-track)"
-          stroke-width="${STROKE}"
-          fill="none"
-        />
+        <svg viewBox="0 0 ${VIEWBOX} ${VIEWBOX}" aria-hidden="true">
+          <circle
+            cx="${VIEWBOX / 2}"
+            cy="${VIEWBOX / 2}"
+            r="${RADIUS}"
+            stroke="var(--ring-track)"
+            stroke-width="${STROKE}"
+            fill="none"
+          />
+          <circle
+            cx="${VIEWBOX / 2}"
+            cy="${VIEWBOX / 2}"
+            r="${RADIUS}"
+            stroke="var(--ring-progress)"
+            stroke-width="${STROKE}"
+            fill="none"
+            stroke-linecap="round"
+            stroke-dasharray="${CIRCUMFERENCE}"
+            stroke-dashoffset="${progress}"
+          />
+        </svg>
 
-        <circle
-          cx="${VIEWBOX / 2}"
-          cy="${VIEWBOX / 2}"
-          r="${RADIUS}"
-          stroke="var(--ring-progress)"
-          stroke-width="${STROKE}"
-          fill="none"
-          stroke-linecap="round"
-          stroke-dasharray="${CIRCUMFERENCE}"
-          stroke-dashoffset="${progress}"
-        />
-      </svg>
+        <div class="tap-button-content">
+          <span class="bead-count">${state.beads}</span>
+          <span class="bead-goal">of ${state.malaGoal}</span>
+          <span class="mala-count">Mala ${state.malas}</span>
+        </div>
 
-      <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-        <div class="text-5xl sm:text-6xl font-semibold">${state.beads}</div>
-
-        <div id="tapButtonCount" class="text-xs opacity-60 mt-1">of ${state.malaGoal}</div>
-
-        <div id="tapButtonMantra" class="mt-4 text-base font-medium tracking-wide">${escapeHTML(state.mantra)}</div>
-
-        <div class="mt-2 text-xs opacity-50 tracking-wide">Mala ${state.malas}</div>
+        <div class="sr-only" aria-live="polite">
+          Beads ${state.beads} of ${state.malaGoal}. Mala count ${state.malas}. ${tapStatus}
+        </div>
       </div>
 
-      <div class="sr-only" aria-live="polite">
-        Beads ${state.beads} of ${state.malaGoal}. Mala count ${state.malas}. ${tapStatus}
+      <div class="control-stack" aria-label="Japa controls">
+        ${renderPracticeSelectors()}
+        <div class="button-row">
+          <button id="lockBtn" type="button" class="secondary-action" aria-pressed="${state.locked ? 'true' : 'false'}">
+            ${state.locked ? 'Unlock' : 'Lock'}
+          </button>
+          <button id="resetBtn" type="button" class="secondary-action">
+            Reset
+          </button>
+        </div>
+        <button id="stopBtn" type="button" class="subtle-action" ${canStopSession ? '' : 'disabled'}>
+          Stop After Mala
+        </button>
       </div>
+    </section>
+  `;
+}
+
+function renderPracticeSelectors() {
+  const mantras = getMantras();
+
+  return `
+    <div class="field-group">
+      <label for="mantraSelect">Mantra</label>
+      <select id="mantraSelect" aria-label="Select mantra">
+        ${mantras.map(m =>
+          `<option ${m === state.mantra ? 'selected' : ''}>${escapeHTML(m)}</option>`
+        ).join('')}
+        <option value="__custom">+ Add Custom Mantra</option>
+      </select>
+    </div>
+
+    <div class="field-group">
+      <label for="malaGoalSelect">Mala goal</label>
+      <select id="malaGoalSelect" aria-label="Select mala bead target">
+        ${[11, 21, 54, 108].map(n =>
+          `<option value="${n}" ${n === state.malaGoal ? 'selected' : ''}>${n} beads</option>`
+        ).join('')}
+      </select>
     </div>
   `;
 }
 
-function renderControls() {
-  const mantras = getMantras();
+function renderLearnView() {
+  const selectedMantra = getMantraById(state.selectedMantraId);
+  if (selectedMantra) {
+    return renderMantraDetailView(selectedMantra);
+  }
+
+  const mantras = getMantraLibrary();
+
+  return `
+    <section class="library-view" aria-labelledby="learnTitle">
+      <div class="library-heading">
+        <p class="section-kicker">Mantra Library</p>
+        <h2 id="learnTitle">Choose a mantra to learn or chant.</h2>
+        <p>Browse devotional context, pronunciation, meaning, and offline audio before starting japa.</p>
+      </div>
+
+      <div class="mantra-grid">
+        ${mantras.map(renderMantraCard).join('')}
+      </div>
+    </section>
+  `;
+}
+
+function renderMantraCard(mantra) {
+  return `
+    <article class="mantra-card">
+      <img
+        src="${mantra.image}"
+        alt="${escapeHTML(mantra.deity)} devotional artwork"
+        loading="lazy"
+        decoding="async"
+        width="640"
+        height="720"
+      />
+      <div class="mantra-card-body">
+        <p class="section-kicker">${escapeHTML(mantra.deity)}</p>
+        <h3>${escapeHTML(mantra.title)}</h3>
+        <p>${escapeHTML(mantra.shortDescription)}</p>
+        <ul aria-label="${escapeHTML(mantra.title)} benefits">
+          ${mantra.benefits.map((benefit) => `<li>${escapeHTML(benefit)}</li>`).join('')}
+        </ul>
+        <div class="card-actions">
+          <button type="button" class="primary-action start-mantra-btn" data-mantra-id="${mantra.id}">
+            Start Japa
+          </button>
+          <button type="button" class="secondary-action learn-mantra-btn" data-mantra-id="${mantra.id}">
+            Learn
+          </button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderTranscriptSegments(mantra, activeIndex) {
+  return getTranscriptSegments(mantra, state.transcriptLanguage).map((segment) => `
+    <li
+      class="transcript-line ${segment.index === activeIndex ? 'is-active' : ''}"
+      data-transcript-index="${segment.index}"
+      aria-current="${segment.index === activeIndex ? 'true' : 'false'}"
+    >
+      <span>${escapeHTML(segment.text)}</span>
+    </li>
+  `).join('');
+}
+
+function languageLabel(language) {
+  return {
+    sanskrit: 'Sanskrit',
+    hindi: 'Hindi',
+    english: 'English'
+  }[language] || 'Sanskrit';
+}
+
+function renderMantraDetailView(mantra) {
+  const audioState = getMantraAudioState();
+  const isCurrent = audioState.currentMantraId === mantra.id;
+  const isPlaying = isCurrent && audioState.status === 'playing';
+  const isPaused = isCurrent && audioState.status === 'paused';
+  const activeIndex = isCurrent ? getActiveTranscriptIndex(mantra, audioState.currentTime) : 0;
+
+  return `
+    <article class="mantra-detail" aria-labelledby="detailTitle">
+      <button id="backToLibraryBtn" type="button" class="back-button">
+        Back to Library
+      </button>
+
+      <div class="detail-hero">
+        <img
+          src="${mantra.image}"
+          alt="${escapeHTML(mantra.deity)} devotional artwork"
+          loading="lazy"
+          decoding="async"
+          width="640"
+          height="720"
+        />
+        <div>
+          <p class="section-kicker">${escapeHTML(mantra.deity)}</p>
+          <h2 id="detailTitle">${escapeHTML(mantra.title)}</h2>
+          <p>${escapeHTML(mantra.shortDescription)}</p>
+          <button type="button" class="primary-action start-mantra-btn" data-mantra-id="${mantra.id}">
+            Start Japa
+          </button>
+        </div>
+      </div>
+
+      <section class="transcript-panel" aria-labelledby="transcriptTitle">
+        <div class="transcript-heading">
+          <div>
+            <p class="section-kicker">Transcript</p>
+            <h3 id="transcriptTitle">Synchronized chanting text</h3>
+          </div>
+          <div class="field-group compact-field">
+            <label for="transcriptLanguageSelect">Language</label>
+            <select id="transcriptLanguageSelect">
+              ${['sanskrit', 'hindi', 'english'].map((language) => `
+                <option value="${language}" ${language === state.transcriptLanguage ? 'selected' : ''}>${languageLabel(language)}</option>
+              `).join('')}
+            </select>
+          </div>
+        </div>
+
+        <ol
+          id="karaokeTranscript"
+          class="karaoke-transcript"
+          lang="${getTranscriptLangAttribute(state.transcriptLanguage)}"
+          aria-label="${languageLabel(state.transcriptLanguage)} synchronized transcript"
+        >
+          ${renderTranscriptSegments(mantra, activeIndex)}
+        </ol>
+
+        <div class="transcript-reference" aria-label="All language variants">
+          <div>
+            <span>Sanskrit</span>
+            <strong lang="sa">${escapeHTML(mantra.transcript.sanskrit)}</strong>
+          </div>
+          <div>
+            <span>Hindi transliteration</span>
+            <strong lang="hi">${escapeHTML(mantra.transcript.hindi)}</strong>
+          </div>
+          <div>
+            <span>English transliteration</span>
+            <strong lang="en">${escapeHTML(mantra.transcript.english)}</strong>
+          </div>
+        </div>
+
+        <div class="meaning-block">
+          <span>Meaning</span>
+          <p>${escapeHTML(mantra.meaning)}</p>
+        </div>
+      </section>
+
+      <section class="audio-panel" aria-labelledby="audioTitle">
+        <div>
+          <p class="section-kicker">Audio</p>
+          <h3 id="audioTitle">Chanting playback</h3>
+          <p id="audioStatus" aria-live="polite">
+            ${isPlaying ? 'Playing' : isPaused ? 'Paused' : 'Ready'}
+          </p>
+        </div>
+        <div class="audio-actions">
+          <button type="button" class="secondary-action audio-play-btn" data-mantra-id="${mantra.id}">
+            Play
+          </button>
+          <button type="button" class="secondary-action audio-pause-btn" data-mantra-id="${mantra.id}" ${isPlaying ? '' : 'disabled'}>
+            Pause
+          </button>
+          <button type="button" class="secondary-action audio-resume-btn" data-mantra-id="${mantra.id}" ${isPaused ? '' : 'disabled'}>
+            Resume
+          </button>
+          <button type="button" class="secondary-action audio-replay-btn" data-mantra-id="${mantra.id}">
+            Replay
+          </button>
+        </div>
+        <div class="audio-preferences">
+          <button id="loopAudioBtn" type="button" class="settings-row compact-row" aria-pressed="${state.loopAudio ? 'true' : 'false'}">
+            <span>
+              <strong>Loop mode</strong>
+              <small>${state.loopAudio ? 'Audio repeats continuously' : 'Audio plays once'}</small>
+            </span>
+            <span class="switch" aria-hidden="true" data-on="${state.loopAudio ? 'true' : 'false'}"></span>
+          </button>
+          <div class="field-group">
+            <label for="playbackSpeedSelect">Playback speed</label>
+            <select id="playbackSpeedSelect">
+              ${[0.75, 1, 1.25, 1.5].map((speed) => `
+                <option value="${speed}" ${speed === state.playbackSpeed ? 'selected' : ''}>${speed}x</option>
+              `).join('')}
+            </select>
+          </div>
+        </div>
+      </section>
+    </article>
+  `;
+}
+
+function renderProgressView() {
   const stats = getAllStats();
-  const isDark = document.documentElement.classList.contains('dark');
-  const canStopSession = state.malas > 0 && state.beads === 0;
+  const progress = getProgressSnapshot();
+  const goals = getSankalpGoals();
+  const dashboard = getDashboardMetrics();
 
-  document.getElementById('controls').innerHTML = `
-    <div class="space-y-4 text-sm opacity-90">
+  return `
+    <section class="text-panel" aria-labelledby="progressTitle">
+      <p class="section-kicker">Progress</p>
+      <h2 id="progressTitle">Practice dashboard</h2>
 
-      <div>
-        <label for="mantraSelect" class="sr-only">Select mantra</label>
-        <select id="mantraSelect" class="w-full p-2 rounded border" aria-label="Select mantra">
-          ${mantras.map(m =>
-            `<option ${m === state.mantra ? 'selected' : ''}>${escapeHTML(m)}</option>`
-          ).join('')}
-          <option value="__custom">+ Add Custom Mantra</option>
-        </select>
+      <section class="dashboard-grid" aria-label="Long-term practice totals">
+        ${renderDashboardMetric('Total chants', dashboard.totalChants)}
+        ${renderDashboardMetric('Total malas', dashboard.totalMalas)}
+        ${renderDashboardMetric('Total sessions', dashboard.totalSessions)}
+        ${renderDashboardMetric('Practice hours', formatHours(dashboard.totalPracticeMs))}
+        ${renderDashboardMetric('Current streak', `${dashboard.currentStreak} days`)}
+        ${renderDashboardMetric('Longest streak', `${dashboard.longestStreak} days`)}
+      </section>
+
+      <section class="chart-panel" aria-labelledby="chartTitle">
+        <h3 id="chartTitle">Daily malas</h3>
+        ${renderBarChart()}
+      </section>
+
+      <section class="calendar-panel" aria-labelledby="heatmapTitle">
+        <h3 id="heatmapTitle">Practice heatmap</h3>
+        <div class="heatmap-grid" aria-label="Last 84 days">
+          ${renderPracticeHeatmap()}
+        </div>
+      </section>
+
+      <section class="monthly-panel" aria-labelledby="monthlyTitle">
+        <h3 id="monthlyTitle">Monthly reports</h3>
+        <div class="monthly-list">
+          ${renderMonthlyReports()}
+        </div>
+      </section>
+
+      <section class="export-panel" aria-labelledby="exportTitle">
+        <div>
+          <h3 id="exportTitle">Export and backup</h3>
+          <p>Download your local practice data or restore a previous JSON backup.</p>
+        </div>
+        <div class="export-actions">
+          <button id="exportJsonBtn" type="button" class="secondary-action">Export JSON</button>
+          <button id="exportCsvBtn" type="button" class="secondary-action">Export CSV</button>
+          <label class="secondary-action file-action" for="backupRestoreInput">Restore Backup</label>
+          <input id="backupRestoreInput" class="sr-only" type="file" accept="application/json,.json" />
+        </div>
+      </section>
+
+      <section class="journal-panel" aria-labelledby="journalTitle">
+        <div>
+          <h3 id="journalTitle">Spiritual journal</h3>
+          <p>Reflect on mood, notes, and insights after practice.</p>
+        </div>
+        <div class="journal-list">
+          ${renderJournalEntries()}
+        </div>
+      </section>
+
+      <h3 class="section-heading">Sankalp goals</h3>
+
+      <form id="sankalpGoalsForm" class="sankalp-form" aria-label="Sankalp goals">
+        <div class="field-group">
+          <label for="dailyGoalInput">Daily malas</label>
+          <input id="dailyGoalInput" name="daily" type="number" min="1" step="1" value="${goals.daily}" />
+        </div>
+        <div class="field-group">
+          <label for="weeklyGoalInput">Weekly malas</label>
+          <input id="weeklyGoalInput" name="weekly" type="number" min="1" step="1" value="${goals.weekly}" />
+        </div>
+        <div class="field-group">
+          <label for="monthlyGoalInput">Monthly malas</label>
+          <input id="monthlyGoalInput" name="monthly" type="number" min="1" step="1" value="${goals.monthly}" />
+        </div>
+        <button type="submit" class="primary-action">Save Sankalp</button>
+      </form>
+
+      <div class="goal-list" aria-label="Goal progress">
+        ${renderGoalProgress('Daily', progress.daily, progress.goals.daily, progress.dailyPercent)}
+        ${renderGoalProgress('Weekly', progress.weekly, progress.goals.weekly, progress.weeklyPercent)}
+        ${renderGoalProgress('Monthly', progress.monthly, progress.goals.monthly, progress.monthlyPercent)}
       </div>
 
-      <div>
-        <label for="malaGoalSelect" class="sr-only">Select mala bead target</label>
-        <select id="malaGoalSelect" class="w-full p-2 rounded border" aria-label="Select mala bead target">
-          ${[11, 21, 54, 108].map(n =>
-            `<option ${n === state.malaGoal ? 'selected' : ''}>${n} beads</option>`
-          ).join('')}
-        </select>
+      <div class="summary-strip progress-summary" aria-label="Lifetime progress">
+        <div>
+          <span>Lifetime beads</span>
+          <strong>${state.lifetime}</strong>
+        </div>
+        <div>
+          <span>Total malas</span>
+          <strong>${progress.totalMalas}</strong>
+        </div>
+        <div>
+          <span>Current streak</span>
+          <strong>${progress.streak.current}</strong>
+        </div>
+        <div>
+          <span>Longest streak</span>
+          <strong>${progress.streak.longest}</strong>
+        </div>
       </div>
 
-      <div class="flex justify-between opacity-80">
-        <span>Lifetime Japa</span>
-        <span aria-live="polite">${state.lifetime}</span>
-      </div>
+      <section class="calendar-panel" aria-labelledby="calendarTitle">
+        <h3 id="calendarTitle">Daily practice calendar</h3>
+        <div class="calendar-grid" aria-label="Last 35 days">
+          ${renderPracticeCalendar()}
+        </div>
+      </section>
 
-      <div class="flex flex-col sm:flex-row gap-3">
-        <button id="lockBtn" type="button" aria-pressed="${state.locked ? 'true' : 'false'}"
-          class="flex-1 py-2 rounded bg-wood text-white opacity-90">
-          ${state.locked ? 'Locked' : 'Unlocked'}
-        </button>
+      <section class="achievement-panel" aria-labelledby="achievementTitle">
+        <h3 id="achievementTitle">Achievements</h3>
+        <div class="achievement-list">
+          ${renderAchievements()}
+        </div>
+      </section>
 
-        <button id="resetBtn" type="button"
-          class="flex-1 py-2 rounded border opacity-80 hover:opacity-100">
-          Reset
-        </button>
-      </div>
-
-      <div>
-        <button id="stopBtn" type="button" ${canStopSession ? '' : 'disabled'}
-          class="w-full py-2 rounded border opacity-80 hover:opacity-100">
-          Stop After Mala
-        </button>
-      </div>
-
-      <div class="flex justify-between text-xs opacity-80 gap-3">
-        <button id="themeBtn" type="button" class="underline" aria-pressed="${isDark ? 'true' : 'false'}">${isDark ? 'Day Mode' : 'Night Mode'}</button>
-        <button id="statsToggle" type="button" class="underline" aria-expanded="${state.statsOpen ? 'true' : 'false'}" aria-controls="statsPanel">Stats</button>
-        <button id="guideBtn" type="button" class="underline">User Guide</button>
-      </div>
-
-      <div id="statsPanel"
-        class="${state.statsOpen ? '' : 'hidden'} border-t pt-3 space-y-2">
+      <div class="stats-list" id="statsPanel">
         ${renderStats(stats)}
       </div>
+    </section>
+  `;
+}
 
+function renderGoalProgress(label, value, target, percent) {
+  return `
+    <article class="goal-row">
+      <div>
+        <h3>${label}</h3>
+        <p>${value} of ${target} malas</p>
+      </div>
+      <div class="progress-meter" aria-label="${label} progress ${percent}%">
+        <span style="width: ${percent}%"></span>
+      </div>
+      <strong>${percent}%</strong>
+    </article>
+  `;
+}
+
+function renderDashboardMetric(label, value) {
+  return `
+    <article class="dashboard-metric">
+      <span>${escapeHTML(label)}</span>
+      <strong>${escapeHTML(value)}</strong>
+    </article>
+  `;
+}
+
+function renderBarChart() {
+  const series = getChartSeries();
+  const max = Math.max(1, ...series.map((item) => item.value));
+
+  return `
+    <div class="bar-chart" role="img" aria-label="Daily mala completion bar chart for the last 14 days">
+      ${series.map((item) => {
+        const height = Math.max(6, Math.round((item.value / max) * 100));
+        return `
+          <div class="bar-column">
+            <span class="bar-value" style="height: ${height}%"></span>
+            <small>${escapeHTML(item.label)}</small>
+          </div>
+        `;
+      }).join('')}
     </div>
   `;
+}
 
-  wireEvents();
+function renderPracticeHeatmap() {
+  return getHeatmapDays().map((day) => {
+    const level = Math.min(4, Number(day.malas || 0));
+    return `
+      <time
+        class="heatmap-day"
+        data-level="${level}"
+        datetime="${day.key}"
+        title="${day.key}: ${day.malas} malas"
+        aria-label="${day.key}: ${day.malas} malas"
+      ></time>
+    `;
+  }).join('');
+}
+
+function renderMonthlyReports() {
+  const reports = getMonthlyReports();
+  if (!reports.length) {
+    return `<p class="empty-state">No monthly reports yet.</p>`;
+  }
+
+  return reports.slice(0, 6).map((report) => `
+    <article class="monthly-row">
+      <div>
+        <h4>${escapeHTML(report.month)}</h4>
+        <p>${report.malas} malas · ${report.sessions} sessions</p>
+      </div>
+      <strong>${formatHours(report.durationMs)}</strong>
+    </article>
+  `).join('');
+}
+
+function renderJournalEntries() {
+  const journals = getJournalEntries();
+  const sessions = getPracticeSessions();
+  if (!journals.length) {
+    return `<p class="empty-state">No journal reflections yet.</p>`;
+  }
+
+  return journals.slice(0, 5).map((entry) => {
+    const session = sessions.find((item) => item.id === entry.sessionId);
+    return `
+      <article class="journal-row">
+        <div>
+          <h4>${escapeHTML(entry.mood)}</h4>
+          <p>${escapeHTML(session?.date || entry.createdAt.slice(0, 10))} · ${escapeHTML(session?.mantra || 'Practice')}</p>
+        </div>
+        <p>${escapeHTML(entry.reflections || entry.notes || 'Reflection saved.')}</p>
+      </article>
+    `;
+  }).join('');
+}
+
+function renderPracticeCalendar() {
+  return getCalendarDays().map((day) => `
+    <time
+      class="calendar-day ${day.malas ? 'has-practice' : ''} ${day.isToday ? 'is-today' : ''}"
+      datetime="${day.key}"
+      aria-label="${day.key}: ${day.malas} malas"
+      title="${day.key}: ${day.malas} malas"
+    >
+      <span>${day.label}</span>
+      <small>${day.malas || ''}</small>
+    </time>
+  `).join('');
+}
+
+function renderAchievements() {
+  return getAchievementStatus().map((achievement) => `
+    <article class="achievement-row ${achievement.unlockedAt ? 'is-unlocked' : ''}">
+      <div>
+        <h3>${escapeHTML(achievement.title)}</h3>
+        <p>${achievement.unlockedAt ? 'Unlocked' : `${achievement.value} of ${achievement.target}`}</p>
+      </div>
+      <strong>${achievement.unlockedAt ? 'Done' : `${achievement.percent}%`}</strong>
+    </article>
+  `).join('');
+}
+
+function renderSettingsView() {
+  const isDark = document.documentElement.classList.contains('dark');
+  const reminder = getDailyReminder();
+  const syncStatus = getCloudSyncStatus();
+  const syncMeta = getCloudSyncMeta();
+
+  return `
+    <section class="text-panel" aria-labelledby="settingsTitle">
+      <p class="section-kicker">Settings</p>
+      <h2 id="settingsTitle">Display and privacy</h2>
+      <div class="settings-list">
+        <section class="sync-panel" aria-labelledby="syncTitle">
+          <div>
+            <h3 id="syncTitle">Account and cloud sync</h3>
+            <p><strong>${escapeHTML(syncStatusLabel(syncStatus.state))}</strong> · ${escapeHTML(syncStatus.message || 'Cloud sync status unavailable.')}</p>
+            <small>${syncMeta.uid ? `Anonymous account: ${syncMeta.uid}` : 'No cloud account connected'}</small>
+            <small>Last sync: ${escapeHTML(formatSyncTime(syncStatus.lastSyncedAt || syncMeta.lastSyncedAt))}</small>
+          </div>
+          <div class="sync-actions">
+            <button id="enableCloudSyncBtn" type="button" class="secondary-action" ${syncStatus.state === 'not_configured' ? 'disabled' : ''}>
+              ${syncMeta.enabled ? 'Reconnect Sync' : 'Enable Cloud Sync'}
+            </button>
+            <button id="syncNowBtn" type="button" class="secondary-action" ${syncMeta.enabled ? '' : 'disabled'}>
+              Force Sync
+            </button>
+            <button id="restoreCloudBtn" type="button" class="secondary-action" ${syncMeta.enabled ? '' : 'disabled'}>
+              Restore From Cloud
+            </button>
+          </div>
+        </section>
+        <button id="themeBtn" type="button" class="settings-row" aria-pressed="${isDark ? 'true' : 'false'}">
+          <span>
+            <strong>Dark mode</strong>
+            <small>${isDark ? 'Night palette is active' : 'Day palette is active'}</small>
+          </span>
+          <span class="switch" aria-hidden="true" data-on="${isDark ? 'true' : 'false'}"></span>
+        </button>
+        <button id="largeTextBtn" type="button" class="settings-row" aria-pressed="${state.largeText ? 'true' : 'false'}">
+          <span>
+            <strong>Legacy large text</strong>
+            <small>${state.largeText ? 'Large text compatibility flag is active' : 'Use font size below for new reading modes'}</small>
+          </span>
+          <span class="switch" aria-hidden="true" data-on="${state.largeText ? 'true' : 'false'}"></span>
+        </button>
+        <div class="settings-row settings-field">
+          <span>
+            <strong>Font size</strong>
+            <small>Choose the reading scale for transcripts and controls</small>
+          </span>
+          <select id="fontSizeModeSelect" aria-label="Font size">
+            ${['normal', 'large', 'extra-large'].map((mode) => `
+              <option value="${mode}" ${mode === state.fontSizeMode ? 'selected' : ''}>${fontSizeLabel(mode)}</option>
+            `).join('')}
+          </select>
+        </div>
+        ${renderPreferenceToggle('screenReaderModeBtn', 'Screen reader mode', 'Simplifies transcript presentation for assistive technology', state.screenReaderMode)}
+        ${renderPreferenceToggle('voiceAnnouncementsBtn', 'Voice announcements', 'Speak mala guidance and milestones aloud', state.voiceAnnouncements)}
+        ${renderPreferenceToggle('hapticFeedbackBtn', 'Haptic feedback', 'Use vibration for beads and milestones when supported', state.hapticFeedback)}
+        ${renderPreferenceToggle('highContrastBtn', 'High contrast mode', 'Increase contrast for text, controls, and transcript highlighting', state.highContrast)}
+        ${renderPreferenceToggle('reducedMotionBtn', 'Reduced motion mode', 'Disable non-essential motion and smooth transcript scrolling', state.reducedMotion)}
+        ${renderPreferenceToggle('dyslexiaModeBtn', 'Dyslexia-friendly mode', 'Use a more readable font stack and extra spacing', state.dyslexiaMode)}
+        <form id="dailyReminderForm" class="reminder-form" aria-label="Daily reminder">
+          <div>
+            <strong>Daily reminder</strong>
+            <small>Browser notifications work after permission is granted</small>
+          </div>
+          <label class="checkbox-row inline-checkbox" for="dailyReminderEnabled">
+            <input id="dailyReminderEnabled" name="enabled" type="checkbox" ${reminder.enabled ? 'checked' : ''} />
+            <span>Enable reminder</span>
+          </label>
+          <div class="field-group">
+            <label for="dailyReminderTime">Reminder time</label>
+            <input id="dailyReminderTime" name="time" type="time" value="${escapeHTML(reminder.time)}" />
+          </div>
+          <button type="submit" class="secondary-action">Save Reminder</button>
+        </form>
+        <label class="settings-row checkbox-row" for="analyticsOptInSetting">
+          <span>
+            <strong>Anonymous analytics</strong>
+            <small>Optional Google Analytics usage insights</small>
+          </span>
+          <input id="analyticsOptInSetting" type="checkbox" ${state.analyticsEnabled ? 'checked' : ''} />
+        </label>
+        <button id="guideBtn" type="button" class="secondary-action">Open User Guide</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderPreferenceToggle(id, title, description, enabled) {
+  return `
+    <button id="${id}" type="button" class="settings-row" aria-pressed="${enabled ? 'true' : 'false'}">
+      <span>
+        <strong>${escapeHTML(title)}</strong>
+        <small>${escapeHTML(description)}</small>
+      </span>
+      <span class="switch" aria-hidden="true" data-on="${enabled ? 'true' : 'false'}"></span>
+    </button>
+  `;
+}
+
+function fontSizeLabel(mode) {
+  return {
+    normal: 'Normal',
+    large: 'Large',
+    'extra-large': 'Extra Large'
+  }[mode] || 'Normal';
+}
+
+function syncStatusLabel(state) {
+  return {
+    not_connected: 'Not Connected',
+    not_configured: 'Not Connected',
+    syncing: 'Syncing',
+    synced: 'Synced',
+    offline: 'Offline',
+    sync_error: 'Sync Error'
+  }[state] || 'Not Connected';
+}
+
+function formatSyncTime(value) {
+  if (!value) return 'Never';
+  const time = Date.parse(value);
+  if (!Number.isFinite(time)) return 'Unknown';
+  return new Date(time).toLocaleString();
+}
+
+function renderBottomNav() {
+  const nav = document.getElementById('controls');
+  if (!nav) return;
+
+  nav.innerHTML = VIEWS.map(view => `
+    <button
+      type="button"
+      class="nav-item"
+      data-view="${view}"
+      aria-current="${state.activeView === view ? 'page' : 'false'}"
+      aria-label="${viewLabel(view)}"
+    >
+      <span class="nav-icon" aria-hidden="true">${viewIcon(view)}</span>
+      <span>${viewLabel(view)}</span>
+    </button>
+  `).join('');
+
+  nav.querySelectorAll('[data-view]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const nextView = button.dataset.view;
+      if (!nextView || nextView === state.activeView) return;
+      setActiveView(nextView);
+      trackEvent('view_changed', { view: nextView });
+      renderUI();
+    });
+  });
+}
+
+function viewLabel(view) {
+  return {
+    home: 'Home',
+    japa: 'Japa',
+    learn: 'Learn',
+    progress: 'Progress',
+    settings: 'Settings'
+  }[view] || 'Home';
+}
+
+function viewIcon(view) {
+  return {
+    home: '⌂',
+    japa: '●',
+    learn: 'ॐ',
+    progress: '↗',
+    settings: '⚙'
+  }[view] || '⌂';
+}
+
+function wireViewEvents() {
+  document.getElementById('continueJapaBtn')?.addEventListener('click', () => {
+    setActiveView('japa');
+    trackEvent('continue_japa_clicked');
+    renderUI();
+    requestAnimationFrame(() => document.getElementById('tapButton')?.focus());
+  });
+
+  document.querySelectorAll('.start-mantra-btn').forEach((button) => {
+    button.addEventListener('click', () => {
+      startLibraryMantra(button.dataset.mantraId);
+    });
+  });
+
+  document.querySelectorAll('.learn-mantra-btn').forEach((button) => {
+    button.addEventListener('click', () => {
+      const mantra = getMantraById(button.dataset.mantraId);
+      if (!mantra) return;
+      setSelectedMantraId(mantra.id);
+      trackEvent('mantra_detail_opened', { mantra: mantra.title });
+      renderUI();
+    });
+  });
+
+  document.getElementById('backToLibraryBtn')?.addEventListener('click', () => {
+    setSelectedMantraId('');
+    trackEvent('mantra_library_back');
+    renderUI();
+  });
+
+  document.querySelectorAll('.audio-play-btn').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const mantra = getMantraById(button.dataset.mantraId);
+      if (!mantra) return;
+      await playMantraAudio(mantra, {
+        loop: state.loopAudio,
+        speed: state.playbackSpeed
+      });
+      trackEvent('mantra_audio_played', { mantra: mantra.title });
+      renderUI();
+    });
+  });
+
+  document.querySelectorAll('.audio-pause-btn').forEach((button) => {
+    button.addEventListener('click', () => {
+      pauseMantraAudio();
+      trackEvent('mantra_audio_paused');
+      renderUI();
+    });
+  });
+
+  document.querySelectorAll('.audio-resume-btn').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const mantra = getMantraById(button.dataset.mantraId);
+      if (!mantra) return;
+      await resumeMantraAudio(mantra, {
+        loop: state.loopAudio,
+        speed: state.playbackSpeed
+      });
+      trackEvent('mantra_audio_resumed', { mantra: mantra.title });
+      renderUI();
+    });
+  });
+
+  document.querySelectorAll('.audio-replay-btn').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const mantra = getMantraById(button.dataset.mantraId);
+      if (!mantra) return;
+      await replayMantraAudio(mantra, {
+        loop: state.loopAudio,
+        speed: state.playbackSpeed
+      });
+      trackEvent('mantra_audio_replayed', { mantra: mantra.title });
+      renderUI();
+    });
+  });
+
+  document.getElementById('loopAudioBtn')?.addEventListener('click', () => {
+    setLoopAudio(!state.loopAudio);
+    setMantraAudioLoop(state.loopAudio);
+    trackEvent('mantra_audio_loop_changed', { enabled: state.loopAudio });
+    markCloudDataDirty('audio_loop_changed');
+    renderUI();
+  });
+
+  document.getElementById('playbackSpeedSelect')?.addEventListener('change', (event) => {
+    setPlaybackSpeed(event.target.value);
+    setMantraAudioSpeed(state.playbackSpeed);
+    trackEvent('mantra_audio_speed_changed', { speed: state.playbackSpeed });
+    markCloudDataDirty('audio_speed_changed');
+    renderUI();
+  });
+
+  document.getElementById('transcriptLanguageSelect')?.addEventListener('change', (event) => {
+    setTranscriptLanguage(event.target.value);
+    trackEvent('transcript_language_changed', { language: state.transcriptLanguage });
+    markCloudDataDirty('transcript_language_changed');
+    renderUI();
+  });
+
+  document.getElementById('sankalpGoalsForm')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const goals = saveSankalpGoals({
+      daily: formData.get('daily'),
+      weekly: formData.get('weekly'),
+      monthly: formData.get('monthly')
+    });
+    trackEvent('sankalp_goals_saved', goals);
+    markCloudDataDirty('sankalp_goals_saved');
+    renderUI();
+  });
+
+  document.getElementById('dailyReminderForm')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const enabled = formData.get('enabled') === 'on';
+    const time = formData.get('time') || '06:00';
+
+    let permission = 'not_requested';
+    if (enabled) {
+      permission = await requestReminderPermission();
+    }
+
+    const reminder = saveDailyReminder({
+      enabled: enabled && permission === 'granted',
+      time
+    });
+    scheduleDailyReminder();
+    trackEvent('daily_reminder_saved', {
+      enabled: reminder.enabled,
+      time: reminder.time,
+      permission
+    });
+    markCloudDataDirty('daily_reminder_saved');
+    renderUI();
+  });
+
+  document.getElementById('exportJsonBtn')?.addEventListener('click', () => {
+    exportJSON();
+    trackEvent('export_json_clicked');
+  });
+
+  document.getElementById('exportCsvBtn')?.addEventListener('click', () => {
+    exportCSV();
+    trackEvent('export_csv_clicked');
+  });
+
+  document.getElementById('backupRestoreInput')?.addEventListener('change', async (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    await restoreBackupFile(file);
+    markCloudDataDirty('backup_restored');
+    trackEvent('backup_restored');
+    renderUI();
+  });
+
+  document.getElementById('enableCloudSyncBtn')?.addEventListener('click', async () => {
+    await enableCloudSync();
+    renderUI();
+  });
+
+  document.getElementById('syncNowBtn')?.addEventListener('click', async () => {
+    await syncNow();
+    renderUI();
+  });
+
+  document.getElementById('restoreCloudBtn')?.addEventListener('click', async () => {
+    const confirmed = confirm('Restore from cloud backup?\n\nLocal valid data will be merged before remote data is applied.');
+    if (!confirmed) return;
+    await restoreFromCloud();
+    renderUI();
+  });
+
+  document.getElementById('mantraSelect')?.addEventListener('change', e => {
+    stopAndRecordSession();
+
+    if (e.target.value === '__custom') {
+      const input = prompt('Enter your mantra');
+      if (input !== null) {
+        const { mantras, added } = addMantra(input);
+        if (added) {
+          state.mantra = mantras[mantras.length - 1];
+          setSelectedMantraId('');
+          trackEvent('mantra_added', { mantra: state.mantra });
+        }
+      }
+    } else {
+      state.mantra = e.target.value;
+      setSelectedMantraId(getMantraByTitle(state.mantra)?.id || '');
+    }
+
+    trackEvent('mantra_changed', { mantra: state.mantra });
+    markCloudDataDirty('mantra_changed');
+    persistState();
+    renderUI();
+  });
+
+  document.getElementById('malaGoalSelect')?.addEventListener('change', e => {
+    stopAndRecordSession();
+    state.malaGoal = Number(e.target.value);
+    trackEvent('mala_goal_changed', { mala_goal: state.malaGoal });
+    markCloudDataDirty('mala_goal_changed');
+    persistState();
+    renderUI();
+  });
+
+  document.getElementById('themeBtn')?.addEventListener('click', () => {
+    toggleTheme();
+    trackEvent('theme_toggled', {
+      theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+    });
+    markCloudDataDirty('theme_toggled');
+    renderUI();
+  });
+
+  document.getElementById('largeTextBtn')?.addEventListener('click', () => {
+    setLargeText(!state.largeText);
+    if (!state.largeText) {
+      setFontSizeMode('normal');
+    }
+    trackEvent('large_text_toggled', { enabled: state.largeText });
+    markCloudDataDirty('large_text_toggled');
+    renderUI();
+  });
+
+  document.getElementById('fontSizeModeSelect')?.addEventListener('change', (event) => {
+    setFontSizeMode(event.target.value);
+    trackEvent('font_size_changed', { mode: state.fontSizeMode });
+    markCloudDataDirty('font_size_changed');
+    renderUI();
+  });
+
+  document.getElementById('screenReaderModeBtn')?.addEventListener('click', () => {
+    setScreenReaderMode(!state.screenReaderMode);
+    trackEvent('screen_reader_mode_changed', { enabled: state.screenReaderMode });
+    markCloudDataDirty('screen_reader_mode_changed');
+    renderUI();
+  });
+
+  document.getElementById('voiceAnnouncementsBtn')?.addEventListener('click', () => {
+    setVoiceAnnouncements(!state.voiceAnnouncements);
+    trackEvent('voice_announcements_changed', { enabled: state.voiceAnnouncements });
+    markCloudDataDirty('voice_announcements_changed');
+    renderUI();
+  });
+
+  document.getElementById('hapticFeedbackBtn')?.addEventListener('click', () => {
+    setHapticFeedback(!state.hapticFeedback);
+    trackEvent('haptic_feedback_changed', { enabled: state.hapticFeedback });
+    markCloudDataDirty('haptic_feedback_changed');
+    renderUI();
+  });
+
+  document.getElementById('highContrastBtn')?.addEventListener('click', () => {
+    setHighContrast(!state.highContrast);
+    trackEvent('high_contrast_changed', { enabled: state.highContrast });
+    markCloudDataDirty('high_contrast_changed');
+    renderUI();
+  });
+
+  document.getElementById('reducedMotionBtn')?.addEventListener('click', () => {
+    setReducedMotion(!state.reducedMotion);
+    trackEvent('reduced_motion_changed', { enabled: state.reducedMotion });
+    markCloudDataDirty('reduced_motion_changed');
+    renderUI();
+  });
+
+  document.getElementById('dyslexiaModeBtn')?.addEventListener('click', () => {
+    setDyslexiaMode(!state.dyslexiaMode);
+    trackEvent('dyslexia_mode_changed', { enabled: state.dyslexiaMode });
+    markCloudDataDirty('dyslexia_mode_changed');
+    renderUI();
+  });
+
+  document.getElementById('analyticsOptInSetting')?.addEventListener('change', (event) => {
+    setAnalyticsEnabled(event.target.checked);
+    if (state.analyticsEnabled) {
+      initAnalytics();
+    }
+    trackEvent('analytics_preference_changed', { enabled: state.analyticsEnabled });
+  });
+
+  document.querySelectorAll('#guideBtn').forEach((button) => {
+    button.addEventListener('click', (event) => {
+      lastGuideTrigger = event.currentTarget;
+      setGuideDismissed(false);
+      state.guideOpen = true;
+      trackEvent('guide_opened');
+      renderUI();
+    });
+  });
+}
+
+function startLibraryMantra(id) {
+  const mantra = getMantraById(id);
+  if (!mantra) return;
+
+  const existingMantras = getMantras();
+  const alreadyAvailable = existingMantras.some(
+    (item) => item.toLowerCase() === mantra.title.toLowerCase()
+  );
+
+  if (!alreadyAvailable) {
+    addMantra(mantra.title);
+  }
+
+  stopAndRecordSession();
+  state.mantra = mantra.title;
+  setSelectedMantraId(mantra.id);
+  setActiveView('japa');
+  persistState();
+  trackEvent('library_mantra_started', { mantra: mantra.title });
+  renderUI();
+  requestAnimationFrame(() => document.getElementById('tapButton')?.focus());
+}
+
+function syncTranscriptViewport() {
+  const activeLine = document.querySelector('.transcript-line.is-active');
+  const transcript = document.getElementById('karaokeTranscript');
+  if (!activeLine || !transcript) return;
+
+  if (state.screenReaderMode) {
+    const key = `${state.selectedMantraId}:${state.transcriptLanguage}:${activeLine.dataset.transcriptIndex}`;
+    if (key !== lastAnnouncedTranscriptKey) {
+      lastAnnouncedTranscriptKey = key;
+      announceMessage(activeLine.textContent.trim());
+    }
+  }
+
+  if (state.reducedMotion) return;
+
+  requestAnimationFrame(() => {
+    activeLine.scrollIntoView({
+      block: 'center',
+      inline: 'nearest',
+      behavior: state.reducedMotion ? 'auto' : 'smooth'
+    });
+  });
 }
 
 function renderGuideModal() {
@@ -183,55 +1246,124 @@ function renderGuideModal() {
   root.innerHTML = `
     <div id="guideOverlay" class="guide-overlay" role="dialog" aria-modal="true" aria-labelledby="guideTitle" aria-describedby="guideDesc" tabindex="-1">
       <div class="guide-card">
-        <div class="flex justify-between items-start gap-3">
-          <h2 id="guideTitle" class="text-lg font-semibold">How To Use Digital Mantra Japa</h2>
-          <button id="closeGuideIconBtn" type="button" class="guide-close" aria-label="Close guide">Close</button>
+        <div class="guide-heading">
+          <div>
+            <p class="section-kicker">Guide</p>
+            <h2 id="guideTitle">How to use Digital Mantra Japa</h2>
+          </div>
+          <button id="closeGuideIconBtn" type="button" class="icon-button" aria-label="Close guide">×</button>
         </div>
-        <p id="guideDesc" class="text-sm opacity-80 mt-2">Quick guide for first use and daily practice.</p>
+        <p id="guideDesc">Quick guide for first use and daily practice.</p>
 
-        <div class="guide-section mt-4">
-          <h3 class="font-medium">Main Area</h3>
-          <p class="text-sm opacity-80">Tap the center circle to count one bead. You can also focus the circle and press Enter or Space.</p>
-        </div>
-
-        <div class="guide-section mt-3">
-          <h3 class="font-medium">Counter And Mala</h3>
-          <p class="text-sm opacity-80">Beads increase until your selected mala goal is reached. At completion, bead count resets to 0 and mala count increases by 1.</p>
-        </div>
-
-        <div class="guide-section mt-3">
-          <h3 class="font-medium">Buttons And Controls</h3>
-          <p class="text-sm opacity-80">Mantra: choose or add custom mantra. Mala goal: 11, 21, 54, or 108. Lock: prevents accidental tap counting. Reset: clears current session beads and malas only. Stop After Mala: enabled only after completing a mala, then stops timer and closes the active session. Theme: switch day/night mode. Stats: show mantra-wise time and completed malas. User Guide: reopen this guide anytime.</p>
-        </div>
-
-        <div class="guide-section mt-3">
-          <h3 class="font-medium">Session Timer</h3>
-          <p class="text-sm opacity-80">Timer starts on your first tap and records chanting duration per mantra session.</p>
+        <div class="lesson-list compact">
+          <article>
+            <h3>Main area</h3>
+            <p>Tap the center circle to count one bead. You can also focus the circle and press Enter or Space.</p>
+          </article>
+          <article>
+            <h3>Counter and mala</h3>
+            <p>Beads increase until your selected mala goal is reached. At completion, bead count resets to 0 and mala count increases by 1.</p>
+          </article>
+          <article>
+            <h3>Data and privacy</h3>
+            <p>Your practice data is stored locally in this browser. Analytics remains optional.</p>
+          </article>
         </div>
 
-        <div class="guide-section mt-3">
-          <h3 class="font-medium">Data And Privacy</h3>
-          <p class="text-sm opacity-80">Analytics is optional. Enable the checkbox below only if you want anonymous usage insights in Google Analytics.</p>
-        </div>
-
-        <label class="guide-checkbox mt-4">
+        <label class="guide-checkbox">
           <input id="guideDismissCheckbox" type="checkbox" />
           <span>Do not show this guide on startup</span>
         </label>
 
-        <label class="guide-checkbox mt-2">
+        <label class="guide-checkbox">
           <input id="analyticsOptInCheckbox" type="checkbox" ${state.analyticsEnabled ? 'checked' : ''} />
-          <span>Allow anonymous usage analytics (Google Analytics)</span>
+          <span>Allow anonymous usage analytics</span>
         </label>
 
-        <div class="mt-5 flex justify-end">
-          <button id="closeGuideBtn" type="button" class="px-4 py-2 rounded bg-wood text-white">Start Chanting</button>
+        <div class="modal-actions">
+          <button id="closeGuideBtn" type="button" class="primary-action">Start Chanting</button>
         </div>
       </div>
     </div>
   `;
 
   wireGuideEvents();
+}
+
+function renderJournalModal() {
+  const root = document.getElementById('journalModalRoot');
+  if (!root) return;
+
+  const sessionId = getPendingJournalSessionId();
+  const session = getPracticeSessions().find((item) => item.id === sessionId);
+  if (!session || getJournalEntryBySession(sessionId)) {
+    root.innerHTML = '';
+    return;
+  }
+
+  root.innerHTML = `
+    <div class="guide-overlay" role="dialog" aria-modal="true" aria-labelledby="journalPromptTitle" tabindex="-1">
+      <form id="journalPromptForm" class="guide-card journal-form">
+        <div class="guide-heading">
+          <div>
+            <p class="section-kicker">Journal</p>
+            <h2 id="journalPromptTitle">Reflect on this session</h2>
+          </div>
+          <button id="skipJournalBtn" type="button" class="icon-button" aria-label="Skip journal">×</button>
+        </div>
+        <p>${escapeHTML(session.mantra)} · ${formatTime(session.durationMs)}</p>
+        <div class="field-group">
+          <label for="journalMood">Mood</label>
+          <select id="journalMood" name="mood">
+            ${['peaceful', 'focused', 'grateful', 'restless', 'tired'].map((mood) => `
+              <option value="${mood}">${mood}</option>
+            `).join('')}
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="journalNotes">Notes</label>
+          <textarea id="journalNotes" name="notes" rows="3"></textarea>
+        </div>
+        <div class="field-group">
+          <label for="journalReflections">Reflections</label>
+          <textarea id="journalReflections" name="reflections" rows="4"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="primary-action">Save Reflection</button>
+        </div>
+      </form>
+    </div>
+  `;
+
+  wireJournalEvents(sessionId);
+}
+
+function wireJournalEvents(sessionId) {
+  const form = document.getElementById('journalPromptForm');
+  const skip = document.getElementById('skipJournalBtn');
+
+  requestAnimationFrame(() => document.getElementById('journalMood')?.focus());
+
+  skip?.addEventListener('click', () => {
+    clearPendingJournalSession();
+    trackEvent('journal_skipped');
+    renderUI();
+  });
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    saveJournalEntry({
+      sessionId,
+      mood: formData.get('mood'),
+      notes: formData.get('notes'),
+      reflections: formData.get('reflections')
+    });
+    clearPendingJournalSession();
+    markCloudDataDirty('journal_saved');
+    trackEvent('journal_saved');
+    renderUI();
+  });
 }
 
 function closeGuide() {
@@ -313,16 +1445,17 @@ function wireGuideEvents() {
 
 function renderStats(stats) {
   if (!Object.keys(stats).length) {
-    return `<div class="opacity-70">No stats yet</div>`;
+    return `<p class="empty-state">No stats yet. Complete a mala to begin your progress history.</p>`;
   }
 
   return Object.entries(stats).map(([mantra, data]) => `
-    <div>
-      <div class="font-medium">${escapeHTML(mantra)}</div>
-      <div class="text-xs opacity-80">
-        Malas: ${data.malas} | Time: ${formatTime(data.timeMs)}
+    <article class="stat-row">
+      <div>
+        <h3 lang="sa">${escapeHTML(mantra)}</h3>
+        <p>Time: ${formatTime(data.timeMs)}</p>
       </div>
-    </div>
+      <strong>${data.malas} malas</strong>
+    </article>
   `).join('');
 }
 
@@ -342,61 +1475,9 @@ function formatTime(ms) {
   return seconds ? `${minutes} min ${seconds} sec` : `${minutes} min`;
 }
 
-function wireEvents() {
-  document.getElementById('mantraSelect')
-    .addEventListener('change', e => {
-      stopAndRecordSession();
-
-      if (e.target.value === '__custom') {
-        const input = prompt('Enter your mantra');
-        if (input !== null) {
-          const { mantras, added } = addMantra(input);
-          if (added) {
-            state.mantra = mantras[mantras.length - 1];
-            trackEvent('mantra_added', { mantra: state.mantra });
-          }
-        }
-      } else {
-        state.mantra = e.target.value;
-      }
-
-      trackEvent('mantra_changed', { mantra: state.mantra });
-      persistState();
-      renderUI();
-    });
-
-  document.getElementById('malaGoalSelect')
-    .addEventListener('change', e => {
-      stopAndRecordSession();
-      state.malaGoal = Number(e.target.value);
-      trackEvent('mala_goal_changed', { mala_goal: state.malaGoal });
-      persistState();
-      renderUI();
-    });
-
-  document.getElementById('themeBtn')
-    .addEventListener('click', () => {
-      toggleTheme();
-      trackEvent('theme_toggled', {
-        theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light'
-      });
-      renderUI();
-    });
-
-  document.getElementById('statsToggle')
-    .addEventListener('click', () => {
-      state.statsOpen = !state.statsOpen;
-      trackEvent('stats_toggled', { open: state.statsOpen });
-      renderUI();
-    });
-
-  document.getElementById('guideBtn')
-    .addEventListener('click', (event) => {
-      lastGuideTrigger = event.currentTarget;
-      setGuideDismissed(false);
-      state.guideOpen = true;
-      trackEvent('guide_opened');
-      renderUI();
-    });
+function formatHours(ms) {
+  const hours = Number(ms || 0) / 3600000;
+  if (hours < 0.1) return '0h';
+  if (hours < 10) return `${hours.toFixed(1)}h`;
+  return `${Math.round(hours)}h`;
 }
-

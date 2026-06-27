@@ -1,0 +1,432 @@
+{
+  "contentVersion": "1.0.0",
+  "totalMantras": 20,
+  "mantras": [
+    {
+      "id": "bajrang-baan",
+      "slug": "bajrang-baan",
+      "title": "Bajrang Baan (Opening Verses)",
+      "category": "hanuman",
+      "deity": {
+        "id": "hanuman",
+        "name": "Lord Hanuman"
+      },
+      "difficulty": {
+        "level": 3,
+        "label": "Advanced"
+      },
+      "durationSeconds": 30,
+      "tags": [
+        "hanuman",
+        "protection",
+        "advanced"
+      ],
+      "file": "mantras/bajrang-baan.json"
+    },
+    {
+      "id": "durga-saptashloki",
+      "slug": "durga-saptashloki",
+      "title": "Durga Saptashloki (Selected Verses)",
+      "category": "durga",
+      "deity": {
+        "id": "durga",
+        "name": "Goddess Durga"
+      },
+      "difficulty": {
+        "level": 2,
+        "label": "Intermediate"
+      },
+      "durationSeconds": 20,
+      "tags": [
+        "durga",
+        "devi",
+        "intermediate"
+      ],
+      "file": "mantras/durga-saptashloki.json"
+    },
+    {
+      "id": "ganesh-gayatri",
+      "slug": "ganesh-gayatri",
+      "title": "Ganesh Gayatri Mantra",
+      "category": "ganesha",
+      "deity": {
+        "id": "ganesha",
+        "name": "Lord Ganesha"
+      },
+      "difficulty": {
+        "level": 1,
+        "label": "Beginner"
+      },
+      "durationSeconds": 18,
+      "tags": [
+        "ganesha",
+        "gayatri",
+        "beginner"
+      ],
+      "file": "mantras/ganesh-gayatri.json"
+    },
+    {
+      "id": "gayatri-mantra",
+      "slug": "gayatri-mantra",
+      "title": "Gayatri Mantra",
+      "category": "universal",
+      "deity": {
+        "id": "savitr",
+        "name": "Savitr (Divine Light)"
+      },
+      "difficulty": {
+        "level": 1,
+        "label": "Beginner"
+      },
+      "durationSeconds": 28,
+      "tags": [
+        "universal",
+        "vedic",
+        "wisdom",
+        "beginner"
+      ],
+      "file": "mantras/gayatri-mantra.json"
+    },
+    {
+      "id": "hanuman-ashtak",
+      "slug": "hanuman-ashtak",
+      "title": "Hanuman Ashtak (Opening Verse)",
+      "category": "hanuman",
+      "deity": {
+        "id": "hanuman",
+        "name": "Lord Hanuman"
+      },
+      "difficulty": {
+        "level": 3,
+        "label": "Advanced"
+      },
+      "durationSeconds": 25,
+      "tags": [
+        "hanuman",
+        "devotion",
+        "advanced"
+      ],
+      "file": "mantras/hanuman-ashtak.json"
+    },
+    {
+      "id": "hanuman-chalisa",
+      "slug": "hanuman-chalisa",
+      "title": "Hanuman Chalisa",
+      "category": "hanuman",
+      "deity": {
+        "id": "hanuman",
+        "name": "Lord Hanuman"
+      },
+      "difficulty": {
+        "level": 2,
+        "label": "Intermediate"
+      },
+      "durationSeconds": 420,
+      "tags": [
+        "hanuman",
+        "devotion",
+        "protection",
+        "intermediate"
+      ],
+      "file": "mantras/hanuman-chalisa.json"
+    },
+    {
+      "id": "hare-krishna-mahamantra",
+      "slug": "hare-krishna-mahamantra",
+      "title": "Hare Krishna Mahamantra",
+      "category": "krishna",
+      "deity": {
+        "id": "krishna",
+        "name": "Lord Krishna"
+      },
+      "difficulty": {
+        "level": 1,
+        "label": "Beginner"
+      },
+      "durationSeconds": 20,
+      "tags": [
+        "krishna",
+        "rama",
+        "bhakti",
+        "beginner"
+      ],
+      "file": "mantras/hare-krishna-mahamantra.json"
+    },
+    {
+      "id": "krishna-gayatri",
+      "slug": "krishna-gayatri",
+      "title": "Krishna Gayatri Mantra",
+      "category": "krishna",
+      "deity": {
+        "id": "krishna",
+        "name": "Lord Krishna"
+      },
+      "difficulty": {
+        "level": 1,
+        "label": "Beginner"
+      },
+      "durationSeconds": 18,
+      "tags": [
+        "krishna",
+        "gayatri",
+        "beginner"
+      ],
+      "file": "mantras/krishna-gayatri.json"
+    },
+    {
+      "id": "mahalakshmi-mantra",
+      "slug": "mahalakshmi-mantra",
+      "title": "Mahalakshmi Mantra",
+      "category": "lakshmi",
+      "deity": {
+        "id": "lakshmi",
+        "name": "Goddess Mahalakshmi"
+      },
+      "difficulty": {
+        "level": 1,
+        "label": "Beginner"
+      },
+      "durationSeconds": 10,
+      "tags": [
+        "lakshmi",
+        "abundance",
+        "beginner"
+      ],
+      "file": "mantras/mahalakshmi-mantra.json"
+    },
+    {
+      "id": "mahamrityunjaya-mantra",
+      "slug": "mahamrityunjaya-mantra",
+      "title": "Mahamrityunjaya Mantra",
+      "category": "shiva",
+      "deity": {
+        "id": "shiva",
+        "name": "Lord Shiva"
+      },
+      "difficulty": {
+        "level": 2,
+        "label": "Intermediate"
+      },
+      "durationSeconds": 22,
+      "tags": [
+        "shiva",
+        "protection",
+        "healing-tradition",
+        "intermediate"
+      ],
+      "file": "mantras/mahamrityunjaya-mantra.json"
+    },
+    {
+      "id": "navarna-mantra",
+      "slug": "navarna-mantra",
+      "title": "Navarna Mantra",
+      "category": "durga",
+      "deity": {
+        "id": "durga",
+        "name": "Goddess Durga (as Chamunda)"
+      },
+      "difficulty": {
+        "level": 2,
+        "label": "Intermediate"
+      },
+      "durationSeconds": 12,
+      "tags": [
+        "durga",
+        "chamunda",
+        "intermediate"
+      ],
+      "file": "mantras/navarna-mantra.json"
+    },
+    {
+      "id": "om-namah-shivaya",
+      "slug": "om-namah-shivaya",
+      "title": "Om Namah Shivaya",
+      "category": "shiva",
+      "deity": {
+        "id": "shiva",
+        "name": "Lord Shiva"
+      },
+      "difficulty": {
+        "level": 1,
+        "label": "Beginner"
+      },
+      "durationSeconds": 8,
+      "tags": [
+        "shiva",
+        "panchakshari",
+        "beginner",
+        "universal"
+      ],
+      "file": "mantras/om-namah-shivaya.json"
+    },
+    {
+      "id": "om-namo-bhagavate-vasudevaya",
+      "slug": "om-namo-bhagavate-vasudevaya",
+      "title": "Om Namo Bhagavate Vasudevaya",
+      "category": "vishnu",
+      "deity": {
+        "id": "vishnu",
+        "name": "Lord Vishnu / Vasudeva"
+      },
+      "difficulty": {
+        "level": 1,
+        "label": "Beginner"
+      },
+      "durationSeconds": 8,
+      "tags": [
+        "vishnu",
+        "krishna",
+        "dwadashakshari",
+        "beginner"
+      ],
+      "file": "mantras/om-namo-bhagavate-vasudevaya.json"
+    },
+    {
+      "id": "rudrashtakam",
+      "slug": "rudrashtakam",
+      "title": "Rudrashtakam (Opening Verse)",
+      "category": "shiva",
+      "deity": {
+        "id": "shiva",
+        "name": "Lord Shiva (as Rudra)"
+      },
+      "difficulty": {
+        "level": 3,
+        "label": "Advanced"
+      },
+      "durationSeconds": 24,
+      "tags": [
+        "shiva",
+        "rudra",
+        "advanced"
+      ],
+      "file": "mantras/rudrashtakam.json"
+    },
+    {
+      "id": "saraswati-gayatri",
+      "slug": "saraswati-gayatri",
+      "title": "Saraswati Gayatri Mantra",
+      "category": "saraswati",
+      "deity": {
+        "id": "saraswati",
+        "name": "Goddess Saraswati"
+      },
+      "difficulty": {
+        "level": 1,
+        "label": "Beginner"
+      },
+      "durationSeconds": 18,
+      "tags": [
+        "saraswati",
+        "gayatri",
+        "beginner"
+      ],
+      "file": "mantras/saraswati-gayatri.json"
+    },
+    {
+      "id": "shiva-gayatri",
+      "slug": "shiva-gayatri",
+      "title": "Shiva Gayatri Mantra",
+      "category": "shiva",
+      "deity": {
+        "id": "shiva",
+        "name": "Lord Shiva"
+      },
+      "difficulty": {
+        "level": 1,
+        "label": "Beginner"
+      },
+      "durationSeconds": 18,
+      "tags": [
+        "shiva",
+        "gayatri",
+        "beginner"
+      ],
+      "file": "mantras/shiva-gayatri.json"
+    },
+    {
+      "id": "shiva-tandava-stotram",
+      "slug": "shiva-tandava-stotram",
+      "title": "Shiva Tandava Stotram (Opening Verse)",
+      "category": "shiva",
+      "deity": {
+        "id": "shiva",
+        "name": "Lord Shiva"
+      },
+      "difficulty": {
+        "level": 3,
+        "label": "Advanced"
+      },
+      "durationSeconds": 20,
+      "tags": [
+        "shiva",
+        "tandava",
+        "advanced"
+      ],
+      "file": "mantras/shiva-tandava-stotram.json"
+    },
+    {
+      "id": "vakratunda-mahakaya",
+      "slug": "vakratunda-mahakaya",
+      "title": "Vakratunda Mahakaya",
+      "category": "ganesha",
+      "deity": {
+        "id": "ganesha",
+        "name": "Lord Ganesha"
+      },
+      "difficulty": {
+        "level": 1,
+        "label": "Beginner"
+      },
+      "durationSeconds": 14,
+      "tags": [
+        "ganesha",
+        "obstacle-removal",
+        "beginner"
+      ],
+      "file": "mantras/vakratunda-mahakaya.json"
+    },
+    {
+      "id": "vishnu-gayatri",
+      "slug": "vishnu-gayatri",
+      "title": "Vishnu Gayatri Mantra",
+      "category": "vishnu",
+      "deity": {
+        "id": "vishnu",
+        "name": "Lord Vishnu"
+      },
+      "difficulty": {
+        "level": 1,
+        "label": "Beginner"
+      },
+      "durationSeconds": 18,
+      "tags": [
+        "vishnu",
+        "gayatri",
+        "beginner"
+      ],
+      "file": "mantras/vishnu-gayatri.json"
+    },
+    {
+      "id": "vishnu-sahasranama-selected",
+      "slug": "vishnu-sahasranama-selected",
+      "title": "Vishnu Sahasranama (Selected Verses)",
+      "category": "vishnu",
+      "deity": {
+        "id": "vishnu",
+        "name": "Lord Vishnu"
+      },
+      "difficulty": {
+        "level": 2,
+        "label": "Intermediate"
+      },
+      "durationSeconds": 22,
+      "tags": [
+        "vishnu",
+        "sahasranama",
+        "intermediate"
+      ],
+      "file": "mantras/vishnu-sahasranama-selected.json"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "contentVersion": "1.0.0",
+  "id": "hanuman-chalisa",
+  "slug": "hanuman-chalisa",
+  "title": "Hanuman Chalisa",
+  "category": "hanuman",
+  "tags": [
+    "hanuman",
+    "devotion",
+    "protection",
+    "intermediate"
+  ],
+  "deity": {
+    "id": "hanuman",
+    "name": "Lord Hanuman"
+  },
+  "difficulty": {
+    "level": 2,
+    "label": "Intermediate"
+  },
+  "sanskrit": "श्रीगुरु चरन सरोज रज निज मनु मुकुरु सुधारि।\nबरनउं रघुबर बिमल जसु जो दायकु फल चारि॥\nबुद्धिहीन तनु जानिके सुमिरौं पवन-कुमार।\nबल बुधि बिद्या देहु मोहि हरहु कलेस बिकार॥\n\nजय हनुमान ज्ञान गुन सागर।\nजय कपीस तिहुं लोक उजागर॥\nराम दूत अतुलित बल धामा।\nअंजनि-पुत्र पवनसुत नामा॥\nमहाबीर बिक्रम बजरंगी।\nकुमति निवार सुमति के संगी॥\nकंचन बरन बिराज सुबेसा।\nकानन कुंडल कुंचित केसा॥\nहाथ बज्र औ ध्वजा बिराजे।\nकांधे मूंज जनेऊ साजे॥\nसंकर सुवन केसरीनंदन।\nतेज प्रताप महा जग बंदन॥\nविद्यावान गुनी अति चातुर।\nराम काज करिबे को आतुर॥\nप्रभु चरित्र सुनिबे को रसिया।\nराम लखन सीता मन बसिया॥\nसूक्ष्म रूप धरि सियहिं दिखावा।\nबिकट रूप धरि लंक जरावा॥\nभीम रूप धरि असुर सँहारे।\nरामचंद्र के काज सँवारे॥\nलाय सजीवन लखन जियाये।\nश्रीरघुबीर हरषि उर लाये॥\nरघुपति कीन्ही बहुत बड़ाई।\nतुम मम प्रिय भरतहि सम भाई॥\nसहस बदन तुम्हरो जस गावैं।\nअस कहि श्रीपति कंठ लगावैं॥\nसनकादिक ब्रह्मादि मुनीसा।\nनारद सारद सहित अहीसा॥\nजम कुबेर दिगपाल जहां ते।\nकबि कोबिद कहि सके कहां ते॥\nतुम उपकार सुग्रीवहिं कीन्हा।\nराम मिलाय राज पद दीन्हा॥\nतुम्हरो मंत्र बिभीषन माना।\nलंकेश्वर भए सब जग जाना॥\nजुग सहस्र जोजन पर भानु।\nलील्यो ताहि मधुर फल जानू॥\nप्रभु मुद्रिका मेलि मुख माहीं।\nजलधि लांघि गये अचरज नाहीं॥\nदुर्गम काज जगत के जेते।\nसुगम अनुग्रह तुम्हरे तेते॥\nराम दुआरे तुम रखवारे।\nहोत न आज्ञा बिनु पैसारे॥\nसब सुख लहै तुम्हारी सरना।\nतुम रक्षक काहू को डर ना॥\nआपन तेज सम्हारो आपै।\nतीनों लोक हांक तें कांपै॥\nभूत पिसाच निकट नहिं आवै।\nमहाबीर जब नाम सुनावै॥\nनासै रोग हरै सब पीरा।\nजपत निरंतर हनुमत बीरा॥\nसंकट तें हनुमान छुड़ावै।\nमन क्रम बचन ध्यान जो लावै॥\nसब पर राम तपस्वी राजा।\nतिन के काज सकल तुम साजा॥\nऔर मनोरथ जो कोई लावै।\nसोइ अमित जीवन फल पावै॥\nचारों जुग परताप तुम्हारा।\nहै परसिद्ध जगत उजियारा॥\nसाधु संत के तुम रखवारे।\nअसुर निकंदन राम दुलारे॥\nअष्ट सिद्धि नौ निधि के दाता।\nअस बर दीन जानकी माता॥\nराम रसायन तुम्हरे पासा।\nसदा रहो रघुपति के दासा॥\nतुम्हरे भजन राम को पावै।\nजनम जनम के दुख बिसरावै॥\nअंतकाल रघुबर पुर जाई।\nजहां जन्म हरिभक्त कहाई॥\nऔर देवता चित्त न धरई।\nहनुमत सेइ सर्ब सुख करई॥\nसंकट कटै मिटै सब पीरा।\nजो सुमिरै हनुमत बलबीरा॥\nजय जय जय हनुमान गोसाईं।\nकृपा करहु गुरुदेव की नाईं॥\nजो सत बार पाठ कर कोई।\nछूटहि बंदि महा सुख होई॥\nजो यह पढ़ै हनुमान चालीसा।\nहोय सिद्धि साखी गौरीसा॥\nतुलसीदास सदा हरि चेरा।\nकीजै नाथ हृदय महं डेरा॥\n\nपवनतनय संकट हरन मंगल मूरति रूप।\nराम लखन सीता सहित हृदय बसहु सुर भूप॥",
+  "hindiTransliteration": "श्रीगुरु चरन सरोज रज निज मनु मुकुरु सुधारि।\nबरनउं रघुबर बिमल जसु जो दायकु फल चारि॥\nबुद्धिहीन तनु जानिके सुमिरौं पवन-कुमार।\nबल बुधि बिद्या देहु मोहि हरहु कलेस बिकार॥\n\nजय हनुमान ज्ञान गुन सागर।\nजय कपीस तिहुं लोक उजागर॥\nराम दूत अतुलित बल धामा।\nअंजनि-पुत्र पवनसुत नामा॥\nमहाबीर बिक्रम बजरंगी।\nकुमति निवार सुमति के संगी॥\nकंचन बरन बिराज सुबेसा।\nकानन कुंडल कुंचित केसा॥\nहाथ बज्र औ ध्वजा बिराजे।\nकांधे मूंज जनेऊ साजे॥\nसंकर सुवन केसरीनंदन।\nतेज प्रताप महा जग बंदन॥\nविद्यावान गुनी अति चातुर।\nराम काज करिबे को आतुर॥\nप्रभु चरित्र सुनिबे को रसिया।\nराम लखन सीता मन बसिया॥\nसूक्ष्म रूप धरि सियहिं दिखावा।\nबिकट रूप धरि लंक जरावा॥\nभीम रूप धरि असुर सँहारे।\nरामचंद्र के काज सँवारे॥\nलाय सजीवन लखन जियाये।\nश्रीरघुबीर हरषि उर लाये॥\nरघुपति कीन्ही बहुत बड़ाई।\nतुम मम प्रिय भरतहि सम भाई॥\nसहस बदन तुम्हरो जस गावैं।\nअस कहि श्रीपति कंठ लगावैं॥\nसनकादिक ब्रह्मादि मुनीसा।\nनारद सारद सहित अहीसा॥\nजम कुबेर दिगपाल जहां ते।\nकबि कोबिद कहि सके कहां ते॥\nतुम उपकार सुग्रीवहिं कीन्हा।\nराम मिलाय राज पद दीन्हा॥\nतुम्हरो मंत्र बिभीषन माना।\nलंकेश्वर भए सब जग जाना॥\nजुग सहस्र जोजन पर भानु।\nलील्यो ताहि मधुर फल जानू॥\nप्रभु मुद्रिका मेलि मुख माहीं।\nजलधि लांघि गये अचरज नाहीं॥\nदुर्गम काज जगत के जेते।\nसुगम अनुग्रह तुम्हरे तेते॥\nराम दुआरे तुम रखवारे।\nहोत न आज्ञा बिनु पैसारे॥\nसब सुख लहै तुम्हारी सरना।\nतुम रक्षक काहू को डर ना॥\nआपन तेज सम्हारो आपै।\nतीनों लोक हांक तें कांपै॥\nभूत पिसाच निकट नहिं आवै।\nमहाबीर जब नाम सुनावै॥\nनासै रोग हरै सब पीरा।\nजपत निरंतर हनुमत बीरा॥\nसंकट तें हनुमान छुड़ावै।\nमन क्रम बचन ध्यान जो लावै॥\nसब पर राम तपस्वी राजा।\nतिन के काज सकल तुम साजा॥\nऔर मनोरथ जो कोई लावै।\nसोइ अमित जीवन फल पावै॥\nचारों जुग परताप तुम्हारा।\nहै परसिद्ध जगत उजियारा॥\nसाधु संत के तुम रखवारे।\nअसुर निकंदन राम दुलारे॥\nअष्ट सिद्धि नौ निधि के दाता।\nअस बर दीन जानकी माता॥\nराम रसायन तुम्हरे पासा।\nसदा रहो रघुपति के दासा॥\nतुम्हरे भजन राम को पावै।\nजनम जनम के दुख बिसरावै॥\nअंतकाल रघुबर पुर जाई।\nजहां जन्म हरिभक्त कहाई॥\nऔर देवता चित्त न धरई।\nहनुमत सेइ सर्ब सुख करई॥\nसंकट कटै मिटै सब पीरा।\nजो सुमिरै हनुमत बलबीरा॥\nजय जय जय हनुमान गोसाईं।\nकृपा करहु गुरुदेव की नाईं॥\nजो सत बार पाठ कर कोई।\nछूटहि बंदि महा सुख होई॥\nजो यह पढ़ै हनुमान चालीसा।\nहोय सिद्धि साखी गौरीसा॥\nतुलसीदास सदा हरि चेरा।\nकीजै नाथ हृदय महं डेरा॥\n\nपवनतनय संकट हरन मंगल मूरति रूप।\nराम लखन सीता सहित हृदय बसहु सुर भूप॥",
+  "englishTransliteration": "Shri guru charan saroj raj, nij manu mukuru sudhaari,\nBaranau Raghubar bimal jasu, jo dayaku phal chari.\nBuddhiheen tanu jaanike, sumirau Pavan-kumaar,\nBal buddhi vidya dehu mohi, harahu kalesh bikaar.\n\nJai Hanuman gyan gun sagar, jai Kapis tihu lok ujagar.\nRam doot atulit bal dhama, Anjani-putra Pavansut naama.\nMahabir bikram Bajrangi, kumati nivaar sumati ke sangi.\nKanchan baran biraj subesa, kanan kundal kunchit kesa.\nHath bajra au dhwaja biraje, kaandhe moonj janeu saaje.\nSankar suvan Kesari-nandan, tej prataap maha jag bandan.\nVidyavaan guni ati chaatur, Ram kaj karibe ko aatur.\nPrabhu charitra sunibe ko rasiya, Ram Lakhan Sita man basiya.\nSookshma roop dhari Siyahi dikhawa, bikat roop dhari Lank jarawa.\nBheem roop dhari asur sanghare, Ramchandra ke kaj sanvare.\nLaay sajeevan Lakhan jiyaye, Shri Raghubir harashi ur laaye.\nRaghupati keenhi bahut badaai, tum mum priya Bharatahi sam bhai.\nSahas badan tumharo jas gaavein, ass kahi Shripati kanth lagaavein.\nSankadik Brahmadi muneesa, Narad Sarad sahit Aheesa.\nJam Kuber digpaal jahaan te, kabi kobid kahi sake kahaan te.\nTum upkaar Sugreevahin keenha, Ram milaay raj pad deenha.\nTumharo mantra Bibheeshan maana, Lankeshwar bhaye sab jag jaana.\nJug sahasra jojan par bhanu, leelyo taahi madhur phal jaanu.\nPrabhu mudrika meli mukh maahi, jaladhi laangh gaye acharaj naahi.\nDurgam kaaj jagat ke jete, sugam anugrah tumhre tete.\nRam duaare tum rakhware, hot na agya binu paisare.\nSab sukh lahe tumhari sarna, tum rakshak kaahu ko dar na.\nAapan tej samharo aape, teeno lok haank te kaanpe.\nBhoot pisaach nikat nahi aave, Mahabir jab naam sunaave.\nNaase rog hare sab peera, japat nirantar Hanumat beera.\nSankat te Hanuman chhudaave, man kram bachan dhyan jo laave.\nSab par Ram tapasvi raja, tin ke kaaj sakal tum saja.\nAur manorath jo koi laave, soi amit jeevan phal paave.\nChaaron jug partaap tumhara, hai parsiddh jagat ujiyaara.\nSadhu sant ke tum rakhware, asur nikandan Ram dulare.\nAsht siddhi nau nidhi ke daata, as bar deen Janki maata.\nRam rasaayan tumhre paasa, sada raho Raghupati ke daasa.\nTumhre bhajan Ram ko paave, janam janam ke dukh bisraave.\nAntakaal Raghubar pur jaai, jahaan janma Haribhakt kahaai.\nAur devata chitt na dharai, Hanumat sei sarab sukh karai.\nSankat kate mite sab peera, jo sumire Hanumat balbeera.\nJai Jai Jai Hanuman Gosaai, kripa karahu gurudev ki naai.\nJo sat baar paath kar koi, chhootahi bandi maha sukh hoi.\nJo yah padhe Hanuman Chalisa, hoy siddhi saakhi Gaureesa.\nTulsidas sada Hari chera, keejai naath hriday mahan dera.\n\nPavan tanay sankat haran, mangal moorati roop,\nRam Lakhan Sita sahit, hriday basahu sur bhoop.",
+  "shortMeaning": "A forty-verse devotional hymn in praise of Hanuman's strength, wisdom, and devotion to Rama.",
+  "detailedMeaning": "Composed by the poet-saint Goswami Tulsidas, the Hanuman Chalisa ('forty verses') describes Hanuman's qualities — his immense strength, scholarship, humility, and unwavering devotion to Lord Rama. It recounts episodes from the Ramayana where Hanuman serves Rama, and closes with a prayer for courage, protection from fear, and removal of obstacles. It is composed in Avadhi, a dialect close to Hindi, rather than classical Sanskrit.",
+  "whenToChant": [
+    "Tuesdays and Saturdays (traditionally associated with Hanuman)",
+    "When facing fear or obstacles",
+    "Daily devotional practice",
+    "Before important undertakings"
+  ],
+  "benefits": [
+    "Traditionally recited for courage and protection",
+    "Said to remove obstacles and negative influences",
+    "Associated with strength during difficulty",
+    "Considered to deepen devotion and humility"
+  ],
+  "recommendedCounts": [
+    1,
+    7,
+    11
+  ],
+  "bestTime": [
+    "Morning",
+    "Tuesday and Saturday evenings"
+  ],
+  "durationSeconds": 420,
+  "practiceModes": [
+    "guided",
+    "self-paced",
+    "audio-assisted"
+  ],
+  "supportsKaraoke": true,
+  "audio": {
+    "file": "hanuman-chalisa.mp3",
+    "language": "hindi"
+  },
+  "image": {
+    "file": "hanuman-chalisa.jpg",
+    "alt": "Meditative depiction associated with Hanuman Chalisa"
+  },
+  "transcript": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 20,
+      "sanskrit": "श्रीगुरु चरन सरोज रज...",
+      "hindi": "श्रीगुरु चरन सरोज रज...",
+      "english": "Opening doha: invoking the Guru's blessing"
+    },
+    {
+      "id": 2,
+      "start": 20,
+      "end": 60,
+      "sanskrit": "जय हनुमान ज्ञान गुन सागर...",
+      "hindi": "जय हनुमान ज्ञान गुन सागर...",
+      "english": "Verses 1–8: praising Hanuman's strength and form"
+    },
+    {
+      "id": 3,
+      "start": 60,
+      "end": 180,
+      "sanskrit": "विद्यावान गुनी अति चातुर...",
+      "hindi": "विद्यावान गुनी अति चातुर...",
+      "english": "Verses 9–20: Hanuman's deeds in service of Rama"
+    },
+    {
+      "id": 4,
+      "start": 180,
+      "end": 320,
+      "sanskrit": "दुर्गम काज जगत के जेते...",
+      "hindi": "दुर्गम काज जगत के जेते...",
+      "english": "Verses 21–32: Hanuman as protector and remover of obstacles"
+    },
+    {
+      "id": 5,
+      "start": 320,
+      "end": 400,
+      "sanskrit": "अष्ट सिद्धि नौ निधि के दाता...",
+      "hindi": "अष्ट सिद्धि नौ निधि के दाता...",
+      "english": "Verses 33–40: blessings and the fruits of devotion"
+    },
+    {
+      "id": 6,
+      "start": 400,
+      "end": 420,
+      "sanskrit": "पवनतनय संकट हरन...",
+      "hindi": "पवनतनय संकट हरन...",
+      "english": "Closing doha: prayer for Hanuman to dwell in the heart"
+    }
+  ],
+  "learn": {
+    "overview": "A complete devotional hymn to Hanuman, widely recited across India for courage, protection, and steadfast devotion.",
+    "origin": "Composed by Goswami Tulsidas, the 16th-century poet-saint also known for the Ramcharitmanas.",
+    "scripturalReference": "Independent devotional composition by Tulsidas; draws on episodes from the Ramayana.",
+    "howToPractice": "Can be read, sung, or listened to in full; many practitioners recite it once daily or in sets of seven or eleven on Tuesdays and Saturdays.",
+    "pronunciationTips": "Written in Avadhi; many sounds are close to Hindi. Maintain the natural rhythm of the chaupai (rhyming couplet) verse form."
+  },
+  "accessibility": {
+    "simpleMeaning": "A long prayer praising Hanuman's strength and loyalty, asking him for courage and protection.",
+    "screenReaderSummary": "Audio track of the complete Hanuman Chalisa, a forty-verse Avadhi devotional hymn organized into six recitation sections."
+  },
+  "relatedContent": {
+    "gitaVerses": [
+      "BG 6.5"
+    ],
+    "quotes": [],
+    "festivals": [
+      "Hanuman Jayanti"
+    ]
+  },
+  "seo": {
+    "title": "Hanuman Chalisa — Full Text, Meaning & Benefits",
+    "description": "Read the complete Hanuman Chalisa with transliteration, meaning, and traditional benefits, plus guided audio for daily recitation.",
+    "keywords": [
+      "hanuman chalisa",
+      "hanuman chalisa lyrics",
+      "hanuman chalisa meaning",
+      "tulsidas hanuman chalisa"
+    ]
+  }
+}

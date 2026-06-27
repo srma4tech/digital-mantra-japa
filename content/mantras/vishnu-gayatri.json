@@ -1,0 +1,115 @@
+{
+  "contentVersion": "1.0.0",
+  "id": "vishnu-gayatri",
+  "slug": "vishnu-gayatri",
+  "title": "Vishnu Gayatri Mantra",
+  "category": "vishnu",
+  "tags": [
+    "vishnu",
+    "gayatri",
+    "beginner"
+  ],
+  "deity": {
+    "id": "vishnu",
+    "name": "Lord Vishnu"
+  },
+  "difficulty": {
+    "level": 1,
+    "label": "Beginner"
+  },
+  "sanskrit": "ॐ नारायणाय विद्महे वासुदेवाय धीमहि। तन्नो विष्णुः प्रचोदयात्॥",
+  "hindiTransliteration": "ॐ नारायणाय विद्महे वासुदेवाय धीमहि। तन्नो विष्णुः प्रचोदयात्॥",
+  "englishTransliteration": "Om Narayanaya Vidmahe Vasudevaya Dhimahi, Tanno Vishnuh Prachodayat",
+  "shortMeaning": "We know You as Narayana; we meditate on Vasudeva; may Vishnu inspire our understanding.",
+  "detailedMeaning": "This Gayatri variant addresses Vishnu in his forms as Narayana (the one who rests on the cosmic waters) and Vasudeva (the all-pervading one). It is traditionally used to invite preserving, sustaining qualities into one's awareness and actions.",
+  "whenToChant": [
+    "Morning meditation",
+    "Thursday worship of Vishnu",
+    "Before important commitments"
+  ],
+  "benefits": [
+    "Traditionally associated with stability and sustenance",
+    "Said to support balanced decision-making",
+    "Considered to invoke Vishnu's protective qualities"
+  ],
+  "recommendedCounts": [
+    11,
+    21,
+    108
+  ],
+  "bestTime": [
+    "Morning",
+    "Thursday"
+  ],
+  "durationSeconds": 18,
+  "practiceModes": [
+    "guided",
+    "self-paced",
+    "audio-assisted"
+  ],
+  "supportsKaraoke": true,
+  "audio": {
+    "file": "vishnu-gayatri.mp3",
+    "language": "sanskrit"
+  },
+  "image": {
+    "file": "vishnu-gayatri.jpg",
+    "alt": "Meditative depiction associated with Vishnu Gayatri Mantra"
+  },
+  "transcript": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 6,
+      "sanskrit": "ॐ नारायणाय विद्महे",
+      "hindi": "ॐ नारायणाय विद्महे",
+      "english": "We know You as Narayana"
+    },
+    {
+      "id": 2,
+      "start": 6,
+      "end": 12,
+      "sanskrit": "वासुदेवाय धीमहि",
+      "hindi": "वासुदेवाय धीमहि",
+      "english": "we meditate on Vasudeva"
+    },
+    {
+      "id": 3,
+      "start": 12,
+      "end": 18,
+      "sanskrit": "तन्नो विष्णुः प्रचोदयात्",
+      "hindi": "तन्नो विष्णुः प्रचोदयात्",
+      "english": "may Vishnu inspire our understanding"
+    }
+  ],
+  "learn": {
+    "overview": "A Gayatri-style mantra dedicated to Vishnu, used to invoke stability and sustaining wisdom.",
+    "origin": "Part of the family of deity-specific Gayatri mantras from Vaishnava liturgical tradition.",
+    "scripturalReference": "Vaishnava Puranic and Tantric liturgical texts.",
+    "howToPractice": "Chant at a measured pace, similar to the classical Gayatri Mantra.",
+    "pronunciationTips": "'Narayanaya' is pronounced naa-raa-ya-na-ya; keep each line distinct."
+  },
+  "accessibility": {
+    "simpleMeaning": "A short prayer asking Vishnu to guide our thinking with steadiness and care.",
+    "screenReaderSummary": "Audio track of the Vishnu Gayatri mantra, a three-line Sanskrit prayer dedicated to Lord Vishnu."
+  },
+  "relatedContent": {
+    "gitaVerses": [
+      "BG 10.20"
+    ],
+    "quotes": [],
+    "festivals": [
+      "Vaikuntha Ekadashi"
+    ]
+  },
+  "seo": {
+    "title": "Vishnu Gayatri Mantra — Meaning & Benefits",
+    "description": "Learn the Vishnu Gayatri Mantra with Sanskrit, transliteration, meaning, and guided audio for daily practice.",
+    "keywords": [
+      "vishnu gayatri mantra",
+      "narayana mantra",
+      "vasudeva mantra",
+      "gayatri variants"
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "contentVersion": "1.0.0",
+  "id": "mahamrityunjaya-mantra",
+  "slug": "mahamrityunjaya-mantra",
+  "title": "Mahamrityunjaya Mantra",
+  "category": "shiva",
+  "tags": [
+    "shiva",
+    "protection",
+    "healing-tradition",
+    "intermediate"
+  ],
+  "deity": {
+    "id": "shiva",
+    "name": "Lord Shiva"
+  },
+  "difficulty": {
+    "level": 2,
+    "label": "Intermediate"
+  },
+  "sanskrit": "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्। उर्वारुकमिव बन्धनान् मृत्योर्मुक्षीय मामृतात्॥",
+  "hindiTransliteration": "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्। उर्वारुकमिव बन्धनान् मृत्योर्मुक्षीय मामृतात्॥",
+  "englishTransliteration": "Om Tryambakam Yajamahe Sugandhim Pushtivardhanam, Urvarukamiva Bandhanan Mrityormukshiya Mamritat",
+  "shortMeaning": "We honor the three-eyed Lord Shiva; may He free us from fear and bondage, just as a ripe fruit easily separates from its stem.",
+  "detailedMeaning": "Also called the 'Death-conquering' mantra, this verse calls upon Shiva as the fragrant, nourishing presence (Tryambaka) who sustains all beings. The closing image compares liberation from fear and limitation to a ripe cucumber falling effortlessly from its vine — natural, gentle, and without struggle. It does not deny life; it points toward freedom from fear and toward a sense of the eternal beyond the temporary body.",
+  "whenToChant": [
+    "During times of illness in the family",
+    "When facing fear or uncertainty",
+    "Daily protective practice",
+    "During difficult life transitions"
+  ],
+  "benefits": [
+    "Traditionally chanted for courage during hardship",
+    "Associated with a sense of protection and resilience",
+    "Said to ease fear of the unknown",
+    "Considered to deepen trust in the divine"
+  ],
+  "recommendedCounts": [
+    11,
+    21,
+    108
+  ],
+  "bestTime": [
+    "Early morning",
+    "Anytime during periods of worry"
+  ],
+  "durationSeconds": 22,
+  "practiceModes": [
+    "guided",
+    "self-paced",
+    "audio-assisted"
+  ],
+  "supportsKaraoke": true,
+  "audio": {
+    "file": "mahamrityunjaya-mantra.mp3",
+    "language": "sanskrit"
+  },
+  "image": {
+    "file": "mahamrityunjaya-mantra.jpg",
+    "alt": "Meditative depiction associated with Mahamrityunjaya Mantra"
+  },
+  "transcript": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 6,
+      "sanskrit": "ॐ त्र्यम्बकं यजामहे",
+      "hindi": "ॐ त्र्यम्बकं यजामहे",
+      "english": "Om, we worship the three-eyed Lord"
+    },
+    {
+      "id": 2,
+      "start": 6,
+      "end": 12,
+      "sanskrit": "सुगन्धिं पुष्टिवर्धनम्",
+      "hindi": "सुगन्धिं पुष्टिवर्धनम्",
+      "english": "the fragrant one who nourishes all"
+    },
+    {
+      "id": 3,
+      "start": 12,
+      "end": 18,
+      "sanskrit": "उर्वारुकमिव बन्धनान्",
+      "hindi": "उर्वारुकमिव बन्धनान्",
+      "english": "like a ripe fruit freed from its stem"
+    },
+    {
+      "id": 4,
+      "start": 18,
+      "end": 22,
+      "sanskrit": "मृत्योर्मुक्षीय मामृतात्",
+      "hindi": "मृत्योर्मुक्षीय मामृतात्",
+      "english": "may we be released toward the eternal"
+    }
+  ],
+  "learn": {
+    "overview": "A protective and contemplative mantra invoking Shiva's nurturing, liberating presence.",
+    "origin": "One of the most ancient mantras still in common use, found in the Rigveda.",
+    "scripturalReference": "Rigveda 7.59.12; also appears in the Yajurveda.",
+    "howToPractice": "Chant slowly with deep, even breaths; some practitioners pause briefly after each line to absorb its meaning.",
+    "pronunciationTips": "'Tryambakam' is pronounced try-am-ba-kam; keep the rhythm steady rather than rushed."
+  },
+  "accessibility": {
+    "simpleMeaning": "A prayer asking Shiva to help us feel safe, free from fear, and connected to something eternal.",
+    "screenReaderSummary": "Audio track of the Mahamrityunjaya mantra, a four-line Sanskrit verse traditionally chanted for protection and courage."
+  },
+  "relatedContent": {
+    "gitaVerses": [
+      "BG 2.20"
+    ],
+    "quotes": [],
+    "festivals": [
+      "Maha Shivaratri"
+    ]
+  },
+  "seo": {
+    "title": "Mahamrityunjaya Mantra — Meaning, Benefits & Chanting Guide",
+    "description": "Discover the meaning, origin, and traditional significance of the Mahamrityunjaya mantra with transliteration and guided audio.",
+    "keywords": [
+      "mahamrityunjaya mantra",
+      "tryambakam mantra",
+      "shiva protection mantra",
+      "death conquering mantra"
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "contentVersion": "1.0.0",
+  "id": "vakratunda-mahakaya",
+  "slug": "vakratunda-mahakaya",
+  "title": "Vakratunda Mahakaya",
+  "category": "ganesha",
+  "tags": [
+    "ganesha",
+    "obstacle-removal",
+    "beginner"
+  ],
+  "deity": {
+    "id": "ganesha",
+    "name": "Lord Ganesha"
+  },
+  "difficulty": {
+    "level": 1,
+    "label": "Beginner"
+  },
+  "sanskrit": "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥",
+  "hindiTransliteration": "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥",
+  "englishTransliteration": "Vakratunda Mahakaya Suryakoti Samaprabha, Nirvighnam Kuru Me Deva Sarvakaryeshu Sarvada",
+  "shortMeaning": "O Lord with the curved trunk and mighty body, shining like a million suns, please make all my endeavors free of obstacles, always.",
+  "detailedMeaning": "This single, complete verse is among the most widely recited Ganesha mantras in daily life, often spoken before starting a journey, exam, meeting, or any new task. It asks Ganesha, remover of obstacles, to clear the path so that one's efforts may proceed smoothly.",
+  "whenToChant": [
+    "Before any new task",
+    "Before travel",
+    "Before exams or meetings",
+    "Daily morning practice"
+  ],
+  "benefits": [
+    "Traditionally chanted to remove obstacles",
+    "Associated with confidence before new undertakings",
+    "Considered to invoke Ganesha's steady, protective presence"
+  ],
+  "recommendedCounts": [
+    1,
+    11,
+    21
+  ],
+  "bestTime": [
+    "Before beginning any task"
+  ],
+  "durationSeconds": 14,
+  "practiceModes": [
+    "guided",
+    "self-paced",
+    "audio-assisted"
+  ],
+  "supportsKaraoke": true,
+  "audio": {
+    "file": "vakratunda-mahakaya.mp3",
+    "language": "sanskrit"
+  },
+  "image": {
+    "file": "vakratunda-mahakaya.jpg",
+    "alt": "Meditative depiction associated with Vakratunda Mahakaya"
+  },
+  "transcript": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 7,
+      "sanskrit": "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ",
+      "hindi": "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ",
+      "english": "O curved-trunk, mighty-bodied one, radiant as a million suns"
+    },
+    {
+      "id": 2,
+      "start": 7,
+      "end": 14,
+      "sanskrit": "निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा",
+      "hindi": "निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा",
+      "english": "please keep all my endeavors free from obstacles, always"
+    }
+  ],
+  "learn": {
+    "overview": "A short, complete Ganesha verse traditionally spoken before beginning any task or journey.",
+    "origin": "A widely used invocatory verse associated with Ganesha worship across India.",
+    "scripturalReference": "Common Puranic invocatory verse used in Ganapati worship.",
+    "howToPractice": "Recite once, slowly and clearly, just before starting a task.",
+    "pronunciationTips": "'Vakratunda' is pronounced vak-ra-tun-da; 'Nirvighnam' as nir-vig-nam."
+  },
+  "accessibility": {
+    "simpleMeaning": "A short prayer asking Ganesha to clear away problems before we start something new.",
+    "screenReaderSummary": "Audio track of the Vakratunda Mahakaya verse, a two-line Sanskrit prayer to Ganesha recited before new tasks."
+  },
+  "relatedContent": {
+    "gitaVerses": [],
+    "quotes": [],
+    "festivals": [
+      "Ganesh Chaturthi"
+    ]
+  },
+  "seo": {
+    "title": "Vakratunda Mahakaya Mantra — Meaning & Benefits",
+    "description": "Learn the Vakratunda Mahakaya Ganesha verse with Sanskrit, transliteration, meaning, and guided audio.",
+    "keywords": [
+      "vakratunda mahakaya",
+      "ganesha mantra before starting work",
+      "obstacle removal mantra"
+    ]
+  }
+}

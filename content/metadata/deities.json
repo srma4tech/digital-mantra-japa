@@ -1,0 +1,115 @@
+{
+  "contentVersion": "1.0.0",
+  "deities": [
+    {
+      "id": "shiva",
+      "name": "Shiva",
+      "sanskritName": "शिव",
+      "description": "The auspicious one; represents pure consciousness, stillness, and transformation.",
+      "associatedFestivals": [
+        "Maha Shivaratri",
+        "Pradosham"
+      ],
+      "associatedMantraSlugs": [
+        "mahamrityunjaya-mantra",
+        "om-namah-shivaya",
+        "rudrashtakam",
+        "shiva-gayatri",
+        "shiva-tandava-stotram"
+      ]
+    },
+    {
+      "id": "vishnu",
+      "name": "Vishnu",
+      "sanskritName": "विष्णु",
+      "description": "The all-pervading sustainer; represents preservation, balance, and protective grace.",
+      "associatedFestivals": [
+        "Vaikuntha Ekadashi"
+      ],
+      "associatedMantraSlugs": [
+        "om-namo-bhagavate-vasudevaya",
+        "vishnu-gayatri",
+        "vishnu-sahasranama-selected"
+      ]
+    },
+    {
+      "id": "krishna",
+      "name": "Krishna",
+      "sanskritName": "कृष्ण",
+      "description": "An avatar of Vishnu; represents joyful devotion, playful wisdom, and divine love.",
+      "associatedFestivals": [
+        "Janmashtami"
+      ],
+      "associatedMantraSlugs": [
+        "hare-krishna-mahamantra",
+        "krishna-gayatri"
+      ]
+    },
+    {
+      "id": "hanuman",
+      "name": "Hanuman",
+      "sanskritName": "हनुमान",
+      "description": "The devoted servant of Rama; represents strength, humility, and unwavering devotion.",
+      "associatedFestivals": [
+        "Hanuman Jayanti"
+      ],
+      "associatedMantraSlugs": [
+        "bajrang-baan",
+        "hanuman-ashtak",
+        "hanuman-chalisa"
+      ]
+    },
+    {
+      "id": "durga",
+      "name": "Durga",
+      "sanskritName": "दुर्गा",
+      "description": "The fierce, protective Mother Goddess; represents courage and the triumph of good over difficulty.",
+      "associatedFestivals": [
+        "Navaratri",
+        "Durga Puja"
+      ],
+      "associatedMantraSlugs": [
+        "durga-saptashloki",
+        "navarna-mantra"
+      ]
+    },
+    {
+      "id": "lakshmi",
+      "name": "Lakshmi",
+      "sanskritName": "लक्ष्मी",
+      "description": "The Goddess of abundance and grace; represents prosperity in its fullest sense.",
+      "associatedFestivals": [
+        "Diwali",
+        "Varalakshmi Vratam"
+      ],
+      "associatedMantraSlugs": [
+        "mahalakshmi-mantra"
+      ]
+    },
+    {
+      "id": "ganesha",
+      "name": "Ganesha",
+      "sanskritName": "गणेश",
+      "description": "The remover of obstacles; represents wisdom, new beginnings, and steady focus.",
+      "associatedFestivals": [
+        "Ganesh Chaturthi"
+      ],
+      "associatedMantraSlugs": [
+        "ganesh-gayatri",
+        "vakratunda-mahakaya"
+      ]
+    },
+    {
+      "id": "saraswati",
+      "name": "Saraswati",
+      "sanskritName": "सरस्वती",
+      "description": "The Goddess of knowledge and the arts; represents learning, music, and creative expression.",
+      "associatedFestivals": [
+        "Vasant Panchami"
+      ],
+      "associatedMantraSlugs": [
+        "saraswati-gayatri"
+      ]
+    }
+  ]
+}
