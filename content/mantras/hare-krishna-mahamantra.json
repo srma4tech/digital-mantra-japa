@@ -1,5 +1,5 @@
 {
-  "contentVersion": "1.0.0",
+  "contentVersion": "1.1.0",
   "id": "hare-krishna-mahamantra",
   "slug": "hare-krishna-mahamantra",
   "title": "Hare Krishna Mahamantra",
@@ -45,7 +45,7 @@
     "Evening",
     "During communal gatherings"
   ],
-  "durationSeconds": 20,
+  "durationSeconds": 30,
   "practiceModes": [
     "guided",
     "self-paced",
@@ -54,10 +54,11 @@
   "supportsKaraoke": true,
   "audio": {
     "file": "hare-krishna-mahamantra.mp3",
-    "language": "sanskrit"
+    "language": "sanskrit",
+    "durationSeconds": 30
   },
   "image": {
-    "file": "hare-krishna-mahamantra.jpg",
+    "file": "krishna.png",
     "alt": "Meditative depiction associated with Hare Krishna Mahamantra"
   },
   "transcript": [
@@ -125,5 +126,6 @@
       "bhakti mantra",
       "kirtan"
     ]
-  }
+  },
+  "lastContentUpdate": "2026-07-11"
 }

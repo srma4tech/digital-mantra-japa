@@ -1,65 +1,66 @@
-﻿# Digital Mantra Japa and Naam Simran
+# Digital Mantra Japa
 
-A minimalist digital japa mala for focused mantra chanting and naam simran.
+Closed-beta PWA for mantra japa, learning, sankalp tracking, journaling, progress visibility, and optional Firebase cloud backup.
 
 Live app:
 https://srma4tech.github.io/digital-mantra-japa/
 
+## Current Status
+
+- Current sprint: Sprint 10 - Production Readiness
+- App version: 1.0.0-beta.10
+- Completion: about 82% closed-beta ready
+- Runtime source of truth: LocalStorage
+- Cloud role: optional backup/sync/restore
+- Real mantra audio: pending future content integration
+
 ## Features
 
-- Bead counter increments on each tap (or Enter/Space)
-- Configurable mala size: 11 / 21 / 54 / 108
-- Automatic mala completion tracking
-- Session timer starts on first tap
-- Stop After Mala button (enabled only on completed mala boundary)
-- Lock mode prevents accidental tap counting
-- Light and dark theme
-- Per-mantra local stats (malas and time, including `0 sec` when no time is recorded)
-- PWA support with offline cache
-- Optional Google Analytics insights (opt-in)
+- Mobile-first PWA with offline app shell
+- Metadata-driven mantra library
+- Dynamic Learn pages from JSON content
+- Japa counter with keyboard, tap, long press, auto mode, focus mode, captions, haptics, and progress
+- Daily sankalp, streaks, achievements, calendar, heatmap, dashboard, journal
+- Export/restore JSON and CSV reports
+- Optional anonymous Firebase sync
+- Accessibility modes: high contrast, reduced motion, large text, dyslexia-friendly reading, screen reader mode, voice announcements
 
-## Analytics setup
+## Content
 
-1. Open `index.html`.
-2. Set `window.APP_CONFIG.gaMeasurementId` to your GA4 Measurement ID (example: `G-ABC123XYZ9`).
-3. Open the app and enable `Allow anonymous usage analytics` in the guide.
+Content is loaded from `content/index.json` and detailed mantra JSON files under `content/mantras/`.
 
-## Notes
+Images are organized as:
 
-- Core user data is stored locally in browser localStorage.
-- `Reset` and `Stop After Mala` clear current session beads/malas from localStorage, while lifetime count and mantra stats remain.
-- Analytics is disabled by default and sent only if user opts in.
-- Tailwind CSS is loaded from CDN and also cached by service worker after first load.
+- `assets/images/deities/`
+- `assets/images/festivals/`
+- `assets/images/views/`
+- `assets/images/general/`
 
-## Tech stack
+Future audio should be placed under:
 
-- HTML, CSS, vanilla JavaScript
-- Tailwind CSS (CDN)
-- Service Worker + Web App Manifest
-- localStorage persistence
-- Google Analytics 4 (optional)
+- `assets/audio/mantras/`
 
-## Project structure
+## Development
 
-```text
-digital-mantra-japa/
-|-- index.html
-|-- README.md
-|-- manifest.json
-|-- service-worker.js
-|-- css/
-|   `-- styles.css
-|-- js/
-|   |-- app.js
-|   |-- ui.js
-|   |-- state.js
-|   |-- counter.js
-|   |-- timer.js
-|   |-- stats.js
-|   |-- mantra.js
-|   |-- analytics.js
-|   `-- utils.js
-`-- assets/
-    |-- icons/
-    `-- audio/
+Run the static server:
+
+```bash
+node dev-server.js
 ```
+
+Run automated checks:
+
+```bash
+npm test
+```
+
+## Release Notes
+
+See:
+
+- `PROJECT_STATUS.md`
+- `RELEASE_CHECKLIST.md`
+- `docs/SPRINT_10_REPORT.md`
+- `docs/content-guide.md`
+- `docs/deployment-guide.md`
+- `docs/firebase-guide.md`

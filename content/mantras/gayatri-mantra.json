@@ -1,5 +1,5 @@
 {
-  "contentVersion": "1.0.0",
+  "contentVersion": "1.1.0",
   "id": "gayatri-mantra",
   "slug": "gayatri-mantra",
   "title": "Gayatri Mantra",
@@ -45,7 +45,7 @@
     "Sunset",
     "Brahma Muhurta (pre-dawn)"
   ],
-  "durationSeconds": 28,
+  "durationSeconds": 14,
   "practiceModes": [
     "guided",
     "self-paced",
@@ -54,10 +54,11 @@
   "supportsKaraoke": true,
   "audio": {
     "file": "gayatri-mantra.mp3",
-    "language": "sanskrit"
+    "language": "sanskrit",
+    "durationSeconds": 14
   },
   "image": {
-    "file": "gayatri-mantra.jpg",
+    "file": "universal-om.png",
     "alt": "Meditative depiction associated with Gayatri Mantra"
   },
   "transcript": [
@@ -117,5 +118,6 @@
       "wisdom mantra",
       "sunrise mantra"
     ]
-  }
+  },
+  "lastContentUpdate": "2026-07-11"
 }

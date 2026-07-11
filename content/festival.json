@@ -1,0 +1,97 @@
+{
+  "contentVersion": "1.0.0",
+  "updatedAt": "2026-07-05",
+  "festivals": [
+    {
+      "id": "guru-purnima-2026",
+      "title": "Guru Purnima",
+      "date": "2026-07-29",
+      "description": "A day for honoring teachers, lineage, and the grace of guidance.",
+      "relatedDeity": "Guru",
+      "relatedMantraId": "gayatri-mantra",
+      "tags": ["guru", "gratitude", "learning"],
+      "image": {
+        "file": "guru-purnima.png",
+        "alt": "Guru Purnima devotional artwork"
+      }
+    },
+    {
+      "id": "janmashtami-2026",
+      "title": "Janmashtami",
+      "date": "2026-09-04",
+      "description": "A devotional celebration of the birth of Lord Krishna.",
+      "relatedDeity": "Krishna",
+      "relatedMantraId": "hare-krishna-mahamantra",
+      "tags": ["krishna", "bhakti", "joy"],
+      "image": {
+        "file": "janmashtami.png",
+        "alt": "Janmashtami devotional artwork"
+      }
+    },
+    {
+      "id": "ganesh-chaturthi-2026",
+      "title": "Ganesh Chaturthi",
+      "date": "2026-09-14",
+      "description": "A festival dedicated to Lord Ganesha, remover of obstacles and patron of beginnings.",
+      "relatedDeity": "Ganesha",
+      "relatedMantraId": "ganesh-gayatri",
+      "tags": ["ganesha", "new beginnings", "wisdom"],
+      "image": {
+        "file": "ganesh-chaturthi.png",
+        "alt": "Ganesh Chaturthi devotional artwork"
+      }
+    },
+    {
+      "id": "navratri-2026",
+      "title": "Navratri",
+      "date": "2026-10-11",
+      "description": "Nine nights of devotion to the Divine Mother in her forms of strength, wisdom, and grace.",
+      "relatedDeity": "Durga",
+      "relatedMantraId": "navarna-mantra",
+      "tags": ["durga", "devi", "strength"],
+      "image": {
+        "file": "navratri.png",
+        "alt": "Navratri devotional artwork"
+      }
+    },
+    {
+      "id": "diwali-2026",
+      "title": "Diwali",
+      "date": "2026-11-08",
+      "description": "The festival of lights, associated with inner clarity, auspiciousness, and renewal.",
+      "relatedDeity": "Lakshmi",
+      "relatedMantraId": "mahalakshmi-mantra",
+      "tags": ["lakshmi", "light", "prosperity"],
+      "image": {
+        "file": "diwali.png",
+        "alt": "Diwali devotional artwork"
+      }
+    },
+    {
+      "id": "mahashivratri-2027",
+      "title": "Mahashivratri",
+      "date": "2027-03-06",
+      "description": "A night of Shiva worship, silence, mantra, and inner steadiness.",
+      "relatedDeity": "Shiva",
+      "relatedMantraId": "om-namah-shivaya",
+      "tags": ["shiva", "night vigil", "meditation"],
+      "image": {
+        "file": "mahashivratri.png",
+        "alt": "Mahashivratri devotional artwork"
+      }
+    },
+    {
+      "id": "makar-sankranti",
+      "title": "Makar Sankranti",
+      "monthDay": "01-14",
+      "description": "A solar observance connected with gratitude, transition, and auspicious beginnings.",
+      "relatedDeity": "Surya",
+      "relatedMantraId": "gayatri-mantra",
+      "tags": ["surya", "gratitude", "transition"],
+      "image": {
+        "file": "makar-sankranti.png",
+        "alt": "Makar Sankranti devotional artwork"
+      }
+    }
+  ]
+}

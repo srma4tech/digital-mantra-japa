@@ -1,5 +1,5 @@
 {
-  "contentVersion": "1.0.0",
+  "contentVersion": "1.1.0",
   "id": "hanuman-chalisa",
   "slug": "hanuman-chalisa",
   "title": "Hanuman Chalisa",
@@ -44,7 +44,7 @@
     "Morning",
     "Tuesday and Saturday evenings"
   ],
-  "durationSeconds": 420,
+  "durationSeconds": 582,
   "practiceModes": [
     "guided",
     "self-paced",
@@ -53,10 +53,11 @@
   "supportsKaraoke": true,
   "audio": {
     "file": "hanuman-chalisa.mp3",
-    "language": "hindi"
+    "language": "hindi",
+    "durationSeconds": 582
   },
   "image": {
-    "file": "hanuman-chalisa.jpg",
+    "file": "hanuman.png",
     "alt": "Meditative depiction associated with Hanuman Chalisa"
   },
   "transcript": [
@@ -138,5 +139,6 @@
       "hanuman chalisa meaning",
       "tulsidas hanuman chalisa"
     ]
-  }
+  },
+  "lastContentUpdate": "2026-07-11"
 }

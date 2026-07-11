@@ -1,5 +1,5 @@
 {
-  "contentVersion": "1.0.0",
+  "contentVersion": "1.1.0",
   "totalMantras": 20,
   "mantras": [
     {
@@ -78,7 +78,7 @@
         "level": 1,
         "label": "Beginner"
       },
-      "durationSeconds": 28,
+      "durationSeconds": 14,
       "tags": [
         "universal",
         "vedic",
@@ -121,7 +121,7 @@
         "level": 2,
         "label": "Intermediate"
       },
-      "durationSeconds": 420,
+      "durationSeconds": 582,
       "tags": [
         "hanuman",
         "devotion",
@@ -143,7 +143,7 @@
         "level": 1,
         "label": "Beginner"
       },
-      "durationSeconds": 20,
+      "durationSeconds": 30,
       "tags": [
         "krishna",
         "rama",
@@ -186,7 +186,7 @@
         "level": 1,
         "label": "Beginner"
       },
-      "durationSeconds": 10,
+      "durationSeconds": 1982,
       "tags": [
         "lakshmi",
         "abundance",
@@ -207,7 +207,7 @@
         "level": 2,
         "label": "Intermediate"
       },
-      "durationSeconds": 22,
+      "durationSeconds": 20,
       "tags": [
         "shiva",
         "protection",
@@ -229,7 +229,7 @@
         "level": 2,
         "label": "Intermediate"
       },
-      "durationSeconds": 12,
+      "durationSeconds": 341,
       "tags": [
         "durga",
         "chamunda",
@@ -250,7 +250,7 @@
         "level": 1,
         "label": "Beginner"
       },
-      "durationSeconds": 8,
+      "durationSeconds": 10,
       "tags": [
         "shiva",
         "panchakshari",
@@ -272,7 +272,7 @@
         "level": 1,
         "label": "Beginner"
       },
-      "durationSeconds": 8,
+      "durationSeconds": 217,
       "tags": [
         "vishnu",
         "krishna",
@@ -315,7 +315,7 @@
         "level": 1,
         "label": "Beginner"
       },
-      "durationSeconds": 18,
+      "durationSeconds": 1183,
       "tags": [
         "saraswati",
         "gayatri",
@@ -378,7 +378,7 @@
         "level": 1,
         "label": "Beginner"
       },
-      "durationSeconds": 14,
+      "durationSeconds": 113,
       "tags": [
         "ganesha",
         "obstacle-removal",
@@ -428,5 +428,15 @@
       ],
       "file": "mantras/vishnu-sahasranama-selected.json"
     }
-  ]
+  ],
+  "lastContentUpdate": "2026-07-11",
+  "assetCounts": {
+    "mantras": 20,
+    "importedAudio": 10,
+    "images": 17,
+    "audio": 10,
+    "festivals": 7,
+    "quotes": 365,
+    "reflections": 365
+  }
 }

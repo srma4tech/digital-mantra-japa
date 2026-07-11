@@ -31,6 +31,8 @@ loadDisplayPreferences();
 const tapArea = document.getElementById('tapArea');
 const bellSound = document.getElementById('bellSound');
 const timerEl = document.getElementById('sessionTimer');
+let longPressTimer = null;
+let longPressHandled = false;
 
 // Initial render (timer intentionally NOT started)
 initializeMantraLibrary().finally(() => {
@@ -45,9 +47,27 @@ function maybeInitAnalytics() {
   initAnalytics();
 }
 
-function handleJapaTap() {
+function showTapFeedback(target, event) {
+  const tapButton = target?.closest?.('#tapButton') || document.getElementById('tapButton');
+  if (tapButton) {
+    tapButton.classList.remove('is-pulsing');
+    void tapButton.offsetWidth;
+    tapButton.classList.add('is-pulsing');
+  }
+
+  const marker = document.createElement('span');
+  marker.className = 'floating-plus-one';
+  marker.textContent = '+1';
+  marker.style.left = `${event?.clientX || window.innerWidth / 2}px`;
+  marker.style.top = `${event?.clientY || window.innerHeight / 2}px`;
+  document.body.appendChild(marker);
+  window.setTimeout(() => marker.remove(), 760);
+}
+
+function handleJapaTap(event = null) {
   if (state.guideOpen) return;
   if (state.locked) return;
+  showTapFeedback(event?.target, event);
 
   if (!state.sessionActive) {
     maybeInitAnalytics();
@@ -61,6 +81,8 @@ function handleJapaTap() {
 
   const result = incrementJapa(bellSound);
   if (result.malaCompleted) {
+    document.body.classList.add('mala-completed');
+    window.setTimeout(() => document.body.classList.remove('mala-completed'), 900);
     markCloudDataDirty('mala_completed');
     announceMalaCompleted();
   }
@@ -77,15 +99,41 @@ function handleJapaTap() {
 ---------------------------- */
 tapArea.addEventListener('click', (event) => {
   if (!event.target.closest('#tapButton')) return;
-  handleJapaTap();
+  if (longPressHandled) {
+    longPressHandled = false;
+    return;
+  }
+  handleJapaTap(event);
+});
+
+tapArea.addEventListener('pointerdown', (event) => {
+  if (!event.target.closest('#tapButton')) return;
+  longPressHandled = false;
+  window.clearTimeout(longPressTimer);
+  longPressTimer = window.setTimeout(() => {
+    longPressHandled = true;
+    handleJapaTap(event);
+  }, 560);
+});
+
+tapArea.addEventListener('pointerup', () => {
+  window.clearTimeout(longPressTimer);
+});
+
+tapArea.addEventListener('pointercancel', () => {
+  window.clearTimeout(longPressTimer);
 });
 
 tapArea.addEventListener('keydown', (event) => {
   if (!event.target.closest('#tapButton')) return;
   if (event.key === 'Enter' || event.key === ' ') {
     event.preventDefault();
-    handleJapaTap();
+    handleJapaTap(event);
   }
+});
+
+document.addEventListener('japa:auto-tick', () => {
+  handleJapaTap();
 });
 
 /* ---------------------------

@@ -1,5 +1,5 @@
 {
-  "contentVersion": "1.0.0",
+  "contentVersion": "1.1.0",
   "id": "mahamrityunjaya-mantra",
   "slug": "mahamrityunjaya-mantra",
   "title": "Mahamrityunjaya Mantra",
@@ -44,7 +44,7 @@
     "Early morning",
     "Anytime during periods of worry"
   ],
-  "durationSeconds": 22,
+  "durationSeconds": 20,
   "practiceModes": [
     "guided",
     "self-paced",
@@ -53,10 +53,11 @@
   "supportsKaraoke": true,
   "audio": {
     "file": "mahamrityunjaya-mantra.mp3",
-    "language": "sanskrit"
+    "language": "sanskrit",
+    "durationSeconds": 20
   },
   "image": {
-    "file": "mahamrityunjaya-mantra.jpg",
+    "file": "shiva.png",
     "alt": "Meditative depiction associated with Mahamrityunjaya Mantra"
   },
   "transcript": [
@@ -122,5 +123,6 @@
       "shiva protection mantra",
       "death conquering mantra"
     ]
-  }
+  },
+  "lastContentUpdate": "2026-07-11"
 }

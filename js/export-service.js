@@ -17,10 +17,34 @@ const EXPORT_KEYS = [
   'practiceSessions',
   'spiritualJournal',
   'dailyReminder',
+  'favoriteMantras',
+  'recentMantras',
   'cloudSyncMeta',
   'cloudSyncStatus',
   'errorLog'
 ];
+
+const ARRAY_KEYS = new Set([
+  'practiceEvents',
+  'practiceSessions',
+  'spiritualJournal',
+  'favoriteMantras',
+  'recentMantras'
+]);
+
+const OBJECT_KEYS = new Set([
+  'mantraStats',
+  'practiceLog',
+  'practiceStreak',
+  'sankalpGoals',
+  'achievements',
+  'dailyReminder',
+  'cloudSyncMeta',
+  'cloudSyncStatus',
+  'errorLog'
+]);
+
+const NUMBER_KEYS = new Set(['beads', 'malas', 'lifetime', 'malaGoal']);
 
 function readRawData() {
   return EXPORT_KEYS.reduce((data, key) => {
@@ -34,6 +58,29 @@ function readRawData() {
     }
     return data;
   }, {});
+}
+
+function normalizeRestoreValue(key, value) {
+  if (NUMBER_KEYS.has(key)) {
+    const number = Number(value);
+    return Number.isFinite(number) && number >= 0 ? String(number) : null;
+  }
+
+  if (ARRAY_KEYS.has(key)) {
+    return Array.isArray(value) ? JSON.stringify(value) : null;
+  }
+
+  if (OBJECT_KEYS.has(key)) {
+    return value && typeof value === 'object' && !Array.isArray(value)
+      ? JSON.stringify(value)
+      : null;
+  }
+
+  if (key === 'mantras') {
+    return Array.isArray(value) ? JSON.stringify(value) : null;
+  }
+
+  return typeof value === 'string' ? value : JSON.stringify(value);
 }
 
 function downloadFile(filename, type, content) {
@@ -90,12 +137,27 @@ export function exportCSV() {
 
 export function restoreBackupFile(file) {
   return file.text().then((text) => {
-    const parsed = JSON.parse(text);
+    let parsed;
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      throw new Error('Backup file is not valid JSON.');
+    }
+
     const data = parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      throw new Error('Backup file does not contain restorable app data.');
+    }
 
     Object.entries(data).forEach(([key, value]) => {
       if (!EXPORT_KEYS.includes(key)) return;
-      localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
+      const normalized = normalizeRestoreValue(key, value);
+      if (normalized === null) return;
+      localStorage.setItem(key, normalized);
     });
   });
+}
+
+export function getExportKeys() {
+  return [...EXPORT_KEYS];
 }

@@ -1,5 +1,5 @@
 {
-  "contentVersion": "1.0.0",
+  "contentVersion": "1.1.0",
   "id": "saraswati-gayatri",
   "slug": "saraswati-gayatri",
   "title": "Saraswati Gayatri Mantra",
@@ -41,7 +41,7 @@
     "Morning",
     "Before study"
   ],
-  "durationSeconds": 18,
+  "durationSeconds": 1183,
   "practiceModes": [
     "guided",
     "self-paced",
@@ -50,10 +50,11 @@
   "supportsKaraoke": true,
   "audio": {
     "file": "saraswati-gayatri.mp3",
-    "language": "sanskrit"
+    "language": "sanskrit",
+    "durationSeconds": 1183
   },
   "image": {
-    "file": "saraswati-gayatri.jpg",
+    "file": "saraswati.png",
     "alt": "Meditative depiction associated with Saraswati Gayatri Mantra"
   },
   "transcript": [
@@ -108,5 +109,6 @@
       "saraswati mantra for study",
       "goddess of knowledge mantra"
     ]
-  }
+  },
+  "lastContentUpdate": "2026-07-11"
 }

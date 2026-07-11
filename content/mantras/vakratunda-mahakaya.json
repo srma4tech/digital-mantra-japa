@@ -1,5 +1,5 @@
 {
-  "contentVersion": "1.0.0",
+  "contentVersion": "1.1.0",
   "id": "vakratunda-mahakaya",
   "slug": "vakratunda-mahakaya",
   "title": "Vakratunda Mahakaya",
@@ -41,7 +41,7 @@
   "bestTime": [
     "Before beginning any task"
   ],
-  "durationSeconds": 14,
+  "durationSeconds": 113,
   "practiceModes": [
     "guided",
     "self-paced",
@@ -50,10 +50,11 @@
   "supportsKaraoke": true,
   "audio": {
     "file": "vakratunda-mahakaya.mp3",
-    "language": "sanskrit"
+    "language": "sanskrit",
+    "durationSeconds": 113
   },
   "image": {
-    "file": "vakratunda-mahakaya.jpg",
+    "file": "ganesha.png",
     "alt": "Meditative depiction associated with Vakratunda Mahakaya"
   },
   "transcript": [
@@ -100,5 +101,6 @@
       "ganesha mantra before starting work",
       "obstacle removal mantra"
     ]
-  }
+  },
+  "lastContentUpdate": "2026-07-11"
 }

@@ -25,7 +25,7 @@ import {
   setDyslexiaMode
 } from './state.js';
 import { getMantras, addMantra } from './mantra.js';
-import { getMantraById, getMantraByTitle, getMantraLibrary } from './mantra-library.js';
+import { enrichMantraById, getMediaFallbackImage, getMantraById, getMantraByTitle, getMantraLibrary, reloadMantraLibrary } from './mantra-library.js';
 import { getAllStats } from './stats.js';
 import {
   getAchievementStatus,
@@ -81,6 +81,24 @@ import {
   getTranscriptSegments
 } from './transcript-engine.js';
 import { announceMessage } from './accessibility-service.js';
+import {
+  getContentStatus,
+  getContentValidationStatus,
+  getFavoriteMantraIds,
+  getBrokenContentAssets,
+  getFestivalImage,
+  getFestivalStatus,
+  getRecentMantraIds,
+  getTodaysQuote,
+  getTodaysReflection,
+  isFavoriteMantra,
+  recordBrokenContentAsset,
+  recordRecentMantra,
+  checkContentUpdates,
+  refreshContent,
+  toggleFavoriteMantra
+} from './content-service.js';
+import { APP_VERSION, BUILD_VERSION, CURRENT_SPRINT } from './app-version.js';
 
 const VIEWBOX = 240;
 const RADIUS = 104;
@@ -90,6 +108,9 @@ const VIEWS = ['home', 'japa', 'learn', 'progress', 'settings'];
 
 let lastGuideTrigger = null;
 let lastAnnouncedTranscriptKey = '';
+let autoModeEnabled = false;
+let autoModeTimer = null;
+let focusModeEnabled = false;
 
 function escapeHTML(value) {
   return String(value)
@@ -100,12 +121,53 @@ function escapeHTML(value) {
     .replaceAll("'", '&#39;');
 }
 
+function imageFallbackAttr(mantra) {
+  const src = mantra?.image || '';
+  const webp = src.replace(/\.(png|jpe?g|jfif)$/i, '.webp');
+  const webpAttr = webp !== src ? ` data-webp-src="${escapeHTML(webp)}"` : '';
+  return `data-fallback-src="${escapeHTML(mantra?.fallbackImage || getMediaFallbackImage())}"${webpAttr} sizes="(min-width: 768px) 360px, 82vw"`;
+}
+
+function imageAttrs(src, fallback, alt, className = '', sizes = '(min-width: 768px) 360px, 92vw') {
+  const webp = String(src || '').replace(/\.(png|jpe?g|jfif)$/i, '.webp');
+  const webpAttr = webp !== src ? ` data-webp-src="${escapeHTML(webp)}"` : '';
+  return `
+    class="${escapeHTML(className)}"
+    src="${escapeHTML(src)}"
+    data-fallback-src="${escapeHTML(fallback || getMediaFallbackImage())}"${webpAttr}
+    alt="${escapeHTML(alt)}"
+    loading="lazy"
+    decoding="async"
+    sizes="${escapeHTML(sizes)}"
+  `;
+}
+
+function getStorageSummary() {
+  try {
+    let bytes = 0;
+    for (let index = 0; index < localStorage.length; index++) {
+      const key = localStorage.key(index);
+      bytes += key.length + String(localStorage.getItem(key) || '').length;
+    }
+    return `${Math.round((bytes * 2) / 1024)} KB local data`;
+  } catch {
+    return 'Storage estimate unavailable';
+  }
+}
+
 export function renderUI() {
   document.body.classList.toggle('is-guide-open', state.guideOpen);
+  document.body.classList.toggle('is-focus-mode', focusModeEnabled);
   renderMainView();
   renderBottomNav();
   renderGuideModal();
   renderJournalModal();
+  updatePriorityPreloads();
+}
+
+async function initializeAndRenderContent() {
+  await reloadMantraLibrary();
+  renderUI();
 }
 
 function renderMainView() {
@@ -121,7 +183,52 @@ function renderMainView() {
   `;
 
   wireViewEvents();
+  wireMediaFallbacks();
   syncTranscriptViewport();
+}
+
+function wireMediaFallbacks() {
+  document.querySelectorAll('img[data-fallback-src]').forEach((image) => {
+    if (image.dataset.webpSrc && image.dataset.webpChecked !== 'true') {
+      image.dataset.webpChecked = 'true';
+      const probe = new Image();
+      probe.onload = () => {
+        image.src = image.dataset.webpSrc;
+      };
+      probe.src = image.dataset.webpSrc;
+    }
+
+    image.addEventListener('error', () => {
+      if (image.dataset.fallbackApplied === 'true') return;
+      image.dataset.fallbackApplied = 'true';
+      recordBrokenContentAsset(image.currentSrc || image.src, image.alt || 'image');
+      image.src = image.dataset.fallbackSrc || getMediaFallbackImage();
+      image.classList.add('uses-placeholder-media');
+    }, { once: true });
+  });
+}
+
+function upsertPreload(id, href) {
+  let link = document.getElementById(id);
+  if (!href) {
+    link?.remove();
+    return;
+  }
+  if (!link) {
+    link = document.createElement('link');
+    link.id = id;
+    link.rel = 'preload';
+    link.as = 'image';
+    document.head.appendChild(link);
+  }
+  link.href = href;
+}
+
+function updatePriorityPreloads() {
+  const mantra = getMantraByTitle(state.mantra) || getMantraById(state.selectedMantraId);
+  const festival = getFestivalStatus().upcoming || mantra?.contentMeta?.raw?.relatedContent?.festivals?.[0] || '';
+  upsertPreload('preload-current-deity', mantra?.image || '');
+  upsertPreload('preload-current-festival', getFestivalImage(festival));
 }
 
 function renderView(view) {
@@ -134,6 +241,14 @@ function renderView(view) {
 
 function renderHomeView() {
   const progress = getProgressSnapshot();
+  const quote = getTodaysQuote();
+  const reflection = getTodaysReflection();
+  const currentMantra = getMantraByTitle(state.mantra) || getMantraById(state.selectedMantraId);
+  const favoriteMantras = getFavoriteMantraIds().map(getMantraById).filter(Boolean).slice(0, 3);
+  const recentMantras = getRecentMantraIds().map(getMantraById).filter(Boolean).slice(0, 2);
+  const festivalStatus = getFestivalStatus();
+  const festival = festivalStatus.today || festivalStatus.upcoming;
+  const festivalImage = festival?.imageUrl || getFestivalImage(festival);
 
   return `
     <section class="home-hero" aria-labelledby="homeTitle">
@@ -168,6 +283,66 @@ function renderHomeView() {
         <strong>${state.lifetime}</strong>
       </div>
     </section>
+
+    <section class="home-widgets" aria-label="Daily practice context">
+      ${quote ? `
+        <article class="content-widget">
+          <span>Today's quote</span>
+          <p>${escapeHTML(quote.quote)}</p>
+          <small>${escapeHTML(quote.theme || 'Daily wisdom')}</small>
+        </article>
+      ` : ''}
+      ${reflection ? `
+        <article class="content-widget">
+          <span>Today's reflection</span>
+          <p>${escapeHTML(reflection.prompt)}</p>
+          <small>${escapeHTML(reflection.theme || 'Reflection')}</small>
+        </article>
+      ` : ''}
+      ${currentMantra ? `
+        <article class="content-widget continue-widget">
+          <span>Continue last practice</span>
+          <p>${escapeHTML(currentMantra.title)}</p>
+          <button type="button" class="secondary-action start-mantra-btn" data-mantra-id="${currentMantra.id}">Resume</button>
+        </article>
+      ` : ''}
+      ${favoriteMantras.length ? `
+        <article class="content-widget">
+          <span>Favorite mantras</span>
+          <div class="mini-link-list">
+            ${favoriteMantras.map((mantra) => `<button type="button" class="learn-mantra-btn text-link" data-mantra-id="${mantra.id}">${escapeHTML(mantra.title)}</button>`).join('')}
+          </div>
+        </article>
+      ` : ''}
+      ${recentMantras.length ? `
+        <article class="content-widget">
+          <span>Continue learning</span>
+          <div class="mini-link-list">
+            ${recentMantras.map((mantra) => `<button type="button" class="learn-mantra-btn text-link" data-mantra-id="${mantra.id}">${escapeHTML(mantra.title)}</button>`).join('')}
+          </div>
+        </article>
+        <article class="content-widget">
+          <span>Recently practiced</span>
+          <div class="mini-link-list">
+            ${recentMantras.map((mantra) => `<button type="button" class="start-mantra-btn text-link" data-mantra-id="${mantra.id}">${escapeHTML(mantra.title)}</button>`).join('')}
+          </div>
+        </article>
+        <article class="content-widget">
+          <span>Recently learned</span>
+          <div class="mini-link-list">
+            ${recentMantras.map((mantra) => `<button type="button" class="learn-mantra-btn text-link" data-mantra-id="${mantra.id}">${escapeHTML(mantra.title)}</button>`).join('')}
+          </div>
+        </article>
+      ` : ''}
+      <article class="content-widget">
+        <span>${festival?.isToday ? "Today's festival" : 'Upcoming festival'}</span>
+        ${festivalImage ? `<img ${imageAttrs(festivalImage, getMediaFallbackImage(), `${festival?.title || 'Festival'} artwork`, 'widget-image', '(min-width: 768px) 320px, 92vw')} />` : ''}
+        <p>${escapeHTML(festival?.title || 'Add festival calendar JSON to show upcoming observances.')}</p>
+        ${festival ? `<small>${festival.isToday ? 'Observed today' : `${festival.daysRemaining} days remaining`} &middot; ${escapeHTML(festival.relatedDeity || 'Festival calendar')}</small>` : ''}
+        ${festival?.description ? `<small>${escapeHTML(festival.description)}</small>` : ''}
+        ${festival?.relatedMantraId ? `<button type="button" class="text-link learn-mantra-btn" data-mantra-id="${festival.relatedMantraId}">Learn related mantra</button>` : ''}
+      </article>
+    </section>
   `;
 }
 
@@ -181,13 +356,20 @@ function renderJapaView() {
     : 'Tap or press Enter or Space to count one bead.';
   const tapButtonLabel = `${state.beads} of ${state.malaGoal}. ${state.mantra}. Mala ${state.malas}. ${tapStatus}`;
   const canStopSession = state.malas > 0 && state.beads === 0;
+  const mantra = getMantraByTitle(state.mantra) || getMantraById(state.selectedMantraId);
+  const progressPercent = Math.round((state.beads / state.malaGoal) * 100);
+  const today = getProgressSnapshot().daily;
+  const activeIndex = mantra ? getActiveTranscriptIndex(mantra, getMantraAudioState().currentTime) : 0;
 
   return `
     <section class="japa-layout" aria-labelledby="japaTitle">
+      ${mantra ? `
+        <img class="japa-artwork" src="${mantra.image}" ${imageFallbackAttr(mantra)} alt="${escapeHTML(mantra.deity)} devotional artwork" loading="lazy" decoding="async" width="640" height="720" />
+      ` : ''}
       <div class="japa-copy">
         <p class="section-kicker">Japa counter</p>
         <h2 id="japaTitle" lang="sa">${escapeHTML(state.mantra)}</h2>
-        <p>${state.locked ? 'Counting is locked.' : 'Tap the mala circle for each bead.'}</p>
+        <p>${state.locked ? 'Counting is locked.' : 'Tap, press Enter, or long press the mala circle.'}</p>
       </div>
 
       <div
@@ -232,6 +414,24 @@ function renderJapaView() {
       </div>
 
       <div class="control-stack" aria-label="Japa controls">
+        <div class="soft-progress" aria-label="Current mala progress ${progressPercent}%">
+          <span style="width: ${progressPercent}%"></span>
+        </div>
+        <div class="japa-session-meta" aria-label="Session details">
+          <span>Remaining beads <strong>${Math.max(0, state.malaGoal - state.beads)}</strong></span>
+          <span>Current mala <strong>${state.malas}</strong></span>
+          <span>Today <strong>${today}</strong></span>
+        </div>
+        <div class="session-summary" aria-label="Session summary">
+          <span>Timer <strong id="japaTimerMirror">${document.getElementById('sessionTimer')?.textContent?.replace('Session:', '').trim() || '00:00:00'}</strong></span>
+          <span>Goal <strong>${state.malaGoal} beads</strong></span>
+          <span>Audio <strong>${mantra?.audio ? 'Available' : 'Pending'}</strong></span>
+        </div>
+        ${mantra ? `
+          <ol class="japa-caption" aria-label="Caption mode">
+            ${renderTranscriptSegments(mantra, activeIndex)}
+          </ol>
+        ` : ''}
         ${renderPracticeSelectors()}
         <div class="button-row">
           <button id="lockBtn" type="button" class="secondary-action" aria-pressed="${state.locked ? 'true' : 'false'}">
@@ -241,6 +441,17 @@ function renderJapaView() {
             Reset
           </button>
         </div>
+        <div class="button-row">
+          <button id="autoModeBtn" type="button" class="secondary-action" aria-pressed="${autoModeEnabled ? 'true' : 'false'}">
+            ${autoModeEnabled ? 'Stop Auto Mode' : 'Auto Mode'}
+          </button>
+          <button id="japaAudioBtn" type="button" class="secondary-action audio-play-btn" data-mantra-id="${mantra?.id || ''}" ${mantra?.audio ? '' : 'disabled'}>
+            Play Audio
+          </button>
+        </div>
+        <button id="focusModeBtn" type="button" class="secondary-action" aria-pressed="${focusModeEnabled ? 'true' : 'false'}">
+          ${focusModeEnabled ? 'Exit Focus Mode' : 'Focus Mode'}
+        </button>
         <button id="stopBtn" type="button" class="subtle-action" ${canStopSession ? '' : 'disabled'}>
           Stop After Mala
         </button>
@@ -281,6 +492,10 @@ function renderLearnView() {
   }
 
   const mantras = getMantraLibrary();
+  const query = localStorage.getItem('mantraSearch') || '';
+  const filter = localStorage.getItem('mantraFilter') || 'all';
+  const filterOptions = getFilterOptions(mantras);
+  const visibleMantras = filterMantras(mantras, query, filter);
 
   return `
     <section class="library-view" aria-labelledby="learnTitle">
@@ -289,19 +504,72 @@ function renderLearnView() {
         <h2 id="learnTitle">Choose a mantra to learn or chant.</h2>
         <p>Browse devotional context, pronunciation, meaning, and offline audio before starting japa.</p>
       </div>
+      <div class="library-tools" role="search">
+        <label class="field-group" for="mantraSearchInput">
+          <span>Search mantras</span>
+          <input id="mantraSearchInput" type="search" value="${escapeHTML(query)}" placeholder="Title, deity, benefit, tag" autocomplete="off" />
+        </label>
+        <div class="segmented-control" aria-label="Mantra filters">
+          ${filterOptions.map((item) => `
+            <button type="button" class="filter-btn" data-filter="${item}" aria-pressed="${filter === item ? 'true' : 'false'}">${filterLabel(item)}</button>
+          `).join('')}
+        </div>
+      </div>
 
       <div class="mantra-grid">
-        ${mantras.map(renderMantraCard).join('')}
+        ${visibleMantras.length ? visibleMantras.map(renderMantraCard).join('') : '<p class="empty-state">No mantras match this search.</p>'}
       </div>
     </section>
   `;
 }
 
+function filterLabel(value) {
+  return { all: 'All', recent: 'Recent', favorites: 'Favorites' }[value] || 'All';
+}
+
+function getFilterOptions(mantras) {
+  const categories = [...new Set(mantras.map((mantra) => mantra.contentMeta?.category).filter(Boolean))].sort();
+  return ['all', 'recent', 'favorites', ...categories].slice(0, 12);
+}
+
+function filterMantras(mantras, query, filter) {
+  const favorites = getFavoriteMantraIds();
+  const recent = getRecentMantraIds();
+  const normalized = String(query || '').trim().toLowerCase();
+  return mantras.filter((mantra) => {
+    if (filter === 'favorites' && !favorites.includes(mantra.id)) return false;
+    if (filter === 'recent' && !recent.includes(mantra.id)) return false;
+    if (!['all', 'recent', 'favorites'].includes(filter) && mantra.contentMeta?.category !== filter) return false;
+    if (!normalized) return true;
+    const haystack = [
+      mantra.title,
+      mantra.deity,
+      mantra.meaning,
+      mantra.contentMeta?.category,
+      mantra.contentMeta?.difficulty?.label,
+      ...(mantra.benefits || []),
+      ...(mantra.contentMeta?.tags || [])
+    ].join(' ').toLowerCase();
+    return haystack.includes(normalized);
+  });
+}
+
+function highlightMatch(value, query) {
+  const text = escapeHTML(value || '');
+  const normalized = String(query || '').trim();
+  if (!normalized) return text;
+  const escaped = normalized.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return text.replace(new RegExp(`(${escaped})`, 'ig'), '<mark>$1</mark>');
+}
+
 function renderMantraCard(mantra) {
+  const favorite = isFavoriteMantra(mantra.id);
+  const query = localStorage.getItem('mantraSearch') || '';
   return `
     <article class="mantra-card">
       <img
         src="${mantra.image}"
+        ${imageFallbackAttr(mantra)}
         alt="${escapeHTML(mantra.deity)} devotional artwork"
         loading="lazy"
         decoding="async"
@@ -310,17 +578,23 @@ function renderMantraCard(mantra) {
       />
       <div class="mantra-card-body">
         <p class="section-kicker">${escapeHTML(mantra.deity)}</p>
-        <h3>${escapeHTML(mantra.title)}</h3>
-        <p>${escapeHTML(mantra.shortDescription)}</p>
+        <h3>${highlightMatch(mantra.title, query)}</h3>
+        <p>${highlightMatch(mantra.shortDescription, query)}</p>
         <ul aria-label="${escapeHTML(mantra.title)} benefits">
           ${mantra.benefits.map((benefit) => `<li>${escapeHTML(benefit)}</li>`).join('')}
         </ul>
+        <div class="mantra-tags">
+          ${(mantra.contentMeta?.tags || []).slice(0, 3).map((tag) => `<span>${escapeHTML(tag)}</span>`).join('')}
+        </div>
         <div class="card-actions">
           <button type="button" class="primary-action start-mantra-btn" data-mantra-id="${mantra.id}">
             Start Japa
           </button>
           <button type="button" class="secondary-action learn-mantra-btn" data-mantra-id="${mantra.id}">
             Learn
+          </button>
+          <button type="button" class="icon-action favorite-mantra-btn" data-mantra-id="${mantra.id}" aria-pressed="${favorite ? 'true' : 'false'}" aria-label="${favorite ? 'Remove from favorites' : 'Add to favorites'}">
+            ${favorite ? 'Saved' : 'Favorite'}
           </button>
         </div>
       </div>
@@ -354,6 +628,14 @@ function renderMantraDetailView(mantra) {
   const isPlaying = isCurrent && audioState.status === 'playing';
   const isPaused = isCurrent && audioState.status === 'paused';
   const activeIndex = isCurrent ? getActiveTranscriptIndex(mantra, audioState.currentTime) : 0;
+  const hasAudio = Boolean(mantra.audio);
+  const meta = mantra.contentMeta || {};
+  const raw = meta.raw || {};
+  const learn = meta.learn || {};
+  const related = getMantraLibrary()
+    .filter((item) => item.id !== mantra.id && (item.deity === mantra.deity || item.contentMeta?.category === meta.category))
+    .slice(0, 3);
+  const favorite = isFavoriteMantra(mantra.id);
 
   return `
     <article class="mantra-detail" aria-labelledby="detailTitle">
@@ -364,6 +646,7 @@ function renderMantraDetailView(mantra) {
       <div class="detail-hero">
         <img
           src="${mantra.image}"
+          ${imageFallbackAttr(mantra)}
           alt="${escapeHTML(mantra.deity)} devotional artwork"
           loading="lazy"
           decoding="async"
@@ -374,9 +657,19 @@ function renderMantraDetailView(mantra) {
           <p class="section-kicker">${escapeHTML(mantra.deity)}</p>
           <h2 id="detailTitle">${escapeHTML(mantra.title)}</h2>
           <p>${escapeHTML(mantra.shortDescription)}</p>
+          <div class="metadata-strip" aria-label="Mantra metadata">
+            <span>Category: ${escapeHTML(meta.category || 'General')}</span>
+            <span>Deity: ${escapeHTML(mantra.deity)}</span>
+            <span>Difficulty: ${escapeHTML(meta.difficulty?.label || 'Open')}</span>
+            <span>Content: ${escapeHTML(meta.contentVersion || getContentStatus().version)}</span>
+          </div>
           <button type="button" class="primary-action start-mantra-btn" data-mantra-id="${mantra.id}">
             Start Japa
           </button>
+          <div class="detail-actions">
+            <button type="button" class="secondary-action favorite-mantra-btn" data-mantra-id="${mantra.id}" aria-pressed="${favorite ? 'true' : 'false'}">${favorite ? 'Saved Favorite' : 'Favorite'}</button>
+            <button type="button" class="secondary-action share-mantra-btn" data-mantra-id="${mantra.id}">Share</button>
+          </div>
         </div>
       </div>
 
@@ -426,25 +719,49 @@ function renderMantraDetailView(mantra) {
         </div>
       </section>
 
+      <section class="learning-sections" aria-label="Learning sections">
+        ${renderLearningBlock('Benefits', mantra.benefits)}
+        ${renderLearningBlock('Best time', meta.bestTime)}
+        ${renderLearningBlock('Recommended counts', (meta.recommendedCounts || []).map(String))}
+        ${renderLearningText('Origin', learn.origin)}
+        ${renderLearningText('Scriptural reference', learn.scripturalReference)}
+        ${renderLearningText('Pronunciation', learn.pronunciationTips)}
+        ${renderLearningText('How to practice', learn.howToPractice)}
+        ${renderLearningText('Accessibility summary', meta.accessibility?.screenReaderSummary || meta.accessibility?.simpleMeaning)}
+        ${renderLearningText('SEO description', raw.seo?.description)}
+        ${related.length ? `
+          <article>
+            <h3>Related mantras</h3>
+            <div class="mini-link-list">
+              ${related.map((item) => `<button type="button" class="learn-mantra-btn text-link" data-mantra-id="${item.id}">${escapeHTML(item.title)}</button>`).join('')}
+            </div>
+          </article>
+        ` : ''}
+        <article>
+          <h3>Offline status</h3>
+          <p>${mantra.audio ? 'Audio fallback is available offline after cache install.' : 'Transcript and metadata are available; real audio is pending.'}</p>
+        </article>
+      </section>
+
       <section class="audio-panel" aria-labelledby="audioTitle">
         <div>
           <p class="section-kicker">Audio</p>
           <h3 id="audioTitle">Chanting playback</h3>
           <p id="audioStatus" aria-live="polite">
-            ${isPlaying ? 'Playing' : isPaused ? 'Paused' : 'Ready'}
+            ${!hasAudio ? 'Audio asset pending' : isPlaying ? 'Playing' : isPaused ? 'Paused' : 'Ready'}
           </p>
         </div>
         <div class="audio-actions">
-          <button type="button" class="secondary-action audio-play-btn" data-mantra-id="${mantra.id}">
+          <button type="button" class="secondary-action audio-play-btn" data-mantra-id="${mantra.id}" ${hasAudio ? '' : 'disabled'}>
             Play
           </button>
           <button type="button" class="secondary-action audio-pause-btn" data-mantra-id="${mantra.id}" ${isPlaying ? '' : 'disabled'}>
             Pause
           </button>
-          <button type="button" class="secondary-action audio-resume-btn" data-mantra-id="${mantra.id}" ${isPaused ? '' : 'disabled'}>
+          <button type="button" class="secondary-action audio-resume-btn" data-mantra-id="${mantra.id}" ${isPaused && hasAudio ? '' : 'disabled'}>
             Resume
           </button>
-          <button type="button" class="secondary-action audio-replay-btn" data-mantra-id="${mantra.id}">
+          <button type="button" class="secondary-action audio-replay-btn" data-mantra-id="${mantra.id}" ${hasAudio ? '' : 'disabled'}>
             Replay
           </button>
         </div>
@@ -470,6 +787,21 @@ function renderMantraDetailView(mantra) {
   `;
 }
 
+function renderLearningText(title, value) {
+  if (!value) return '';
+  return `<article><h3>${escapeHTML(title)}</h3><p>${escapeHTML(value)}</p></article>`;
+}
+
+function renderLearningBlock(title, items = []) {
+  if (!items.length) return '';
+  return `
+    <article>
+      <h3>${escapeHTML(title)}</h3>
+      <ul>${items.map((item) => `<li>${escapeHTML(item)}</li>`).join('')}</ul>
+    </article>
+  `;
+}
+
 function renderProgressView() {
   const stats = getAllStats();
   const progress = getProgressSnapshot();
@@ -481,113 +813,134 @@ function renderProgressView() {
       <p class="section-kicker">Progress</p>
       <h2 id="progressTitle">Practice dashboard</h2>
 
-      <section class="dashboard-grid" aria-label="Long-term practice totals">
-        ${renderDashboardMetric('Total chants', dashboard.totalChants)}
-        ${renderDashboardMetric('Total malas', dashboard.totalMalas)}
-        ${renderDashboardMetric('Total sessions', dashboard.totalSessions)}
-        ${renderDashboardMetric('Practice hours', formatHours(dashboard.totalPracticeMs))}
-        ${renderDashboardMetric('Current streak', `${dashboard.currentStreak} days`)}
-        ${renderDashboardMetric('Longest streak', `${dashboard.longestStreak} days`)}
-      </section>
+      <details class="progress-card" open>
+        <summary>Overview</summary>
+        <section class="dashboard-grid" aria-label="Long-term practice totals">
+          ${renderDashboardMetric('Total chants', dashboard.totalChants)}
+          ${renderDashboardMetric('Total malas', dashboard.totalMalas)}
+          ${renderDashboardMetric('Total sessions', dashboard.totalSessions)}
+          ${renderDashboardMetric('Practice hours', formatHours(dashboard.totalPracticeMs))}
+          ${renderDashboardMetric('Current streak', `${dashboard.currentStreak} days`)}
+          ${renderDashboardMetric('Longest streak', `${dashboard.longestStreak} days`)}
+        </section>
+      </details>
 
-      <section class="chart-panel" aria-labelledby="chartTitle">
-        <h3 id="chartTitle">Daily malas</h3>
-        ${renderBarChart()}
-      </section>
+      <details class="progress-card" open>
+        <summary>Practice</summary>
+        <section class="chart-panel" aria-labelledby="chartTitle">
+          <h3 id="chartTitle">Daily malas</h3>
+          ${renderBarChart()}
+        </section>
 
-      <section class="calendar-panel" aria-labelledby="heatmapTitle">
-        <h3 id="heatmapTitle">Practice heatmap</h3>
-        <div class="heatmap-grid" aria-label="Last 84 days">
-          ${renderPracticeHeatmap()}
-        </div>
-      </section>
+        <section class="calendar-panel" aria-labelledby="heatmapTitle">
+          <h3 id="heatmapTitle">Practice heatmap</h3>
+          <div class="heatmap-grid" aria-label="Last 84 days">
+            ${renderPracticeHeatmap()}
+          </div>
+        </section>
 
-      <section class="monthly-panel" aria-labelledby="monthlyTitle">
-        <h3 id="monthlyTitle">Monthly reports</h3>
-        <div class="monthly-list">
-          ${renderMonthlyReports()}
-        </div>
-      </section>
+        <section class="monthly-panel" aria-labelledby="monthlyTitle">
+          <h3 id="monthlyTitle">Monthly reports</h3>
+          <div class="monthly-list">
+            ${renderMonthlyReports()}
+          </div>
+        </section>
+      </details>
 
-      <section class="export-panel" aria-labelledby="exportTitle">
-        <div>
-          <h3 id="exportTitle">Export and backup</h3>
-          <p>Download your local practice data or restore a previous JSON backup.</p>
-        </div>
-        <div class="export-actions">
-          <button id="exportJsonBtn" type="button" class="secondary-action">Export JSON</button>
-          <button id="exportCsvBtn" type="button" class="secondary-action">Export CSV</button>
-          <label class="secondary-action file-action" for="backupRestoreInput">Restore Backup</label>
-          <input id="backupRestoreInput" class="sr-only" type="file" accept="application/json,.json" />
-        </div>
-      </section>
+      <details class="progress-card">
+        <summary>Backup</summary>
+        <section class="export-panel" aria-labelledby="exportTitle">
+          <div>
+            <h3 id="exportTitle">Export and backup</h3>
+            <p>Download your local practice data or restore a previous JSON backup.</p>
+          </div>
+          <div class="export-actions">
+            <button id="exportJsonBtn" type="button" class="secondary-action">Export JSON</button>
+            <button id="exportCsvBtn" type="button" class="secondary-action">Export CSV</button>
+            <label class="secondary-action file-action" for="backupRestoreInput">Restore Backup</label>
+            <input id="backupRestoreInput" class="sr-only" type="file" accept="application/json,.json" />
+          </div>
+        </section>
+      </details>
 
-      <section class="journal-panel" aria-labelledby="journalTitle">
-        <div>
-          <h3 id="journalTitle">Spiritual journal</h3>
-          <p>Reflect on mood, notes, and insights after practice.</p>
-        </div>
-        <div class="journal-list">
-          ${renderJournalEntries()}
-        </div>
-      </section>
+      <details class="progress-card">
+        <summary>Journal</summary>
+        <section class="journal-panel" aria-labelledby="journalTitle">
+          <div>
+            <h3 id="journalTitle">Spiritual journal</h3>
+            <p>Reflect on mood, notes, and insights after practice.</p>
+          </div>
+          <div class="journal-list">
+            ${renderJournalEntries()}
+          </div>
+        </section>
+      </details>
 
-      <h3 class="section-heading">Sankalp goals</h3>
+      <details class="progress-card">
+        <summary>Goals</summary>
+        <h3 class="section-heading">Sankalp goals</h3>
 
-      <form id="sankalpGoalsForm" class="sankalp-form" aria-label="Sankalp goals">
-        <div class="field-group">
-          <label for="dailyGoalInput">Daily malas</label>
-          <input id="dailyGoalInput" name="daily" type="number" min="1" step="1" value="${goals.daily}" />
-        </div>
-        <div class="field-group">
-          <label for="weeklyGoalInput">Weekly malas</label>
-          <input id="weeklyGoalInput" name="weekly" type="number" min="1" step="1" value="${goals.weekly}" />
-        </div>
-        <div class="field-group">
-          <label for="monthlyGoalInput">Monthly malas</label>
-          <input id="monthlyGoalInput" name="monthly" type="number" min="1" step="1" value="${goals.monthly}" />
-        </div>
-        <button type="submit" class="primary-action">Save Sankalp</button>
-      </form>
+        <form id="sankalpGoalsForm" class="sankalp-form" aria-label="Sankalp goals">
+          <div class="field-group">
+            <label for="dailyGoalInput">Daily malas</label>
+            <input id="dailyGoalInput" name="daily" type="number" min="1" step="1" value="${goals.daily}" />
+          </div>
+          <div class="field-group">
+            <label for="weeklyGoalInput">Weekly malas</label>
+            <input id="weeklyGoalInput" name="weekly" type="number" min="1" step="1" value="${goals.weekly}" />
+          </div>
+          <div class="field-group">
+            <label for="monthlyGoalInput">Monthly malas</label>
+            <input id="monthlyGoalInput" name="monthly" type="number" min="1" step="1" value="${goals.monthly}" />
+          </div>
+          <button type="submit" class="primary-action">Save Sankalp</button>
+        </form>
 
-      <div class="goal-list" aria-label="Goal progress">
-        ${renderGoalProgress('Daily', progress.daily, progress.goals.daily, progress.dailyPercent)}
-        ${renderGoalProgress('Weekly', progress.weekly, progress.goals.weekly, progress.weeklyPercent)}
-        ${renderGoalProgress('Monthly', progress.monthly, progress.goals.monthly, progress.monthlyPercent)}
-      </div>
+        <div class="goal-list" aria-label="Goal progress">
+          ${renderGoalProgress('Daily', progress.daily, progress.goals.daily, progress.dailyPercent)}
+          ${renderGoalProgress('Weekly', progress.weekly, progress.goals.weekly, progress.weeklyPercent)}
+          ${renderGoalProgress('Monthly', progress.monthly, progress.goals.monthly, progress.monthlyPercent)}
+        </div>
+      </details>
 
-      <div class="summary-strip progress-summary" aria-label="Lifetime progress">
-        <div>
-          <span>Lifetime beads</span>
-          <strong>${state.lifetime}</strong>
+      <details class="progress-card">
+        <summary>Analytics</summary>
+        <div class="summary-strip progress-summary" aria-label="Lifetime progress">
+          <div>
+            <span>Lifetime beads</span>
+            <strong>${state.lifetime}</strong>
+          </div>
+          <div>
+            <span>Total malas</span>
+            <strong>${progress.totalMalas}</strong>
+          </div>
+          <div>
+            <span>Current streak</span>
+            <strong>${progress.streak.current}</strong>
+          </div>
+          <div>
+            <span>Longest streak</span>
+            <strong>${progress.streak.longest}</strong>
+          </div>
         </div>
-        <div>
-          <span>Total malas</span>
-          <strong>${progress.totalMalas}</strong>
-        </div>
-        <div>
-          <span>Current streak</span>
-          <strong>${progress.streak.current}</strong>
-        </div>
-        <div>
-          <span>Longest streak</span>
-          <strong>${progress.streak.longest}</strong>
-        </div>
-      </div>
+      </details>
 
-      <section class="calendar-panel" aria-labelledby="calendarTitle">
-        <h3 id="calendarTitle">Daily practice calendar</h3>
-        <div class="calendar-grid" aria-label="Last 35 days">
-          ${renderPracticeCalendar()}
-        </div>
-      </section>
+      <details class="progress-card">
+        <summary>Achievements</summary>
+        <section class="calendar-panel" aria-labelledby="calendarTitle">
+          <h3 id="calendarTitle">Daily practice calendar</h3>
+          <div class="calendar-grid" aria-label="Last 35 days">
+            ${renderPracticeCalendar()}
+          </div>
+        </section>
 
-      <section class="achievement-panel" aria-labelledby="achievementTitle">
-        <h3 id="achievementTitle">Achievements</h3>
-        <div class="achievement-list">
-          ${renderAchievements()}
-        </div>
-      </section>
+        <section class="achievement-panel" aria-labelledby="achievementTitle">
+          <h3 id="achievementTitle">Achievements</h3>
+          <div class="achievement-list">
+            ${renderAchievements()}
+          </div>
+        </section>
+      </details>
 
       <div class="stats-list" id="statsPanel">
         ${renderStats(stats)}
@@ -723,6 +1076,9 @@ function renderSettingsView() {
   const reminder = getDailyReminder();
   const syncStatus = getCloudSyncStatus();
   const syncMeta = getCloudSyncMeta();
+  const contentStatus = getContentStatus();
+  const validation = getContentValidationStatus();
+  const brokenAssets = getBrokenContentAssets();
 
   return `
     <section class="text-panel" aria-labelledby="settingsTitle">
@@ -732,7 +1088,7 @@ function renderSettingsView() {
         <section class="sync-panel" aria-labelledby="syncTitle">
           <div>
             <h3 id="syncTitle">Account and cloud sync</h3>
-            <p><strong>${escapeHTML(syncStatusLabel(syncStatus.state))}</strong> · ${escapeHTML(syncStatus.message || 'Cloud sync status unavailable.')}</p>
+            <p><strong>${escapeHTML(syncStatusLabel(syncStatus.state))}</strong> &middot; ${escapeHTML(syncStatus.message || 'Cloud sync status unavailable.')}</p>
             <small>${syncMeta.uid ? `Anonymous account: ${syncMeta.uid}` : 'No cloud account connected'}</small>
             <small>Last sync: ${escapeHTML(formatSyncTime(syncStatus.lastSyncedAt || syncMeta.lastSyncedAt))}</small>
           </div>
@@ -746,6 +1102,36 @@ function renderSettingsView() {
             <button id="restoreCloudBtn" type="button" class="secondary-action" ${syncMeta.enabled ? '' : 'disabled'}>
               Restore From Cloud
             </button>
+          </div>
+        </section>
+        <section class="sync-panel" aria-labelledby="contentStatusTitle">
+          <div>
+            <h3 id="contentStatusTitle">Content and offline assets</h3>
+            <p><strong>${escapeHTML(contentStatus.status)}</strong> &middot; Version ${escapeHTML(contentStatus.version)}</p>
+            <small>Last content update: ${escapeHTML(formatSyncTime(contentStatus.lastUpdated || contentStatus.cachedAt))}</small>
+            <small>Mantra JSON: ${contentStatus.mantraCount} files cached</small>
+            <small>Quotes: ${contentStatus.quoteCount} &middot; Reflections: ${contentStatus.reflectionCount}</small>
+            <small>Festivals: ${contentStatus.festivalCount} calendar entries</small>
+            <small>Downloaded audio: ${getMantraLibrary().filter((mantra) => mantra.audio).length} fallback files</small>
+            <small>Downloaded images: ${new Set(getMantraLibrary().map((mantra) => mantra.image)).size} local assets</small>
+            <small>Storage summary: ${escapeHTML(getStorageSummary())}</small>
+            <small>Validation: ${validation.errors.length} errors &middot; ${validation.warnings.length} warnings</small>
+            <small>Broken assets detected: ${brokenAssets.length}</small>
+            ${brokenAssets[0] ? `<small>Latest asset fallback: ${escapeHTML(brokenAssets[0].context || brokenAssets[0].src)}</small>` : ''}
+          </div>
+          <div class="sync-actions">
+            <button id="checkContentUpdatesBtn" type="button" class="secondary-action">Check Updates</button>
+            <button id="refreshContentBtn" type="button" class="secondary-action">Refresh Content</button>
+          </div>
+        </section>
+        <section class="sync-panel" aria-labelledby="appStatusTitle">
+          <div>
+            <h3 id="appStatusTitle">Application status</h3>
+            <p><strong>${escapeHTML(APP_VERSION)}</strong> &middot; ${escapeHTML(CURRENT_SPRINT)}</p>
+            <small>Build: ${escapeHTML(BUILD_VERSION)}</small>
+            <small>Firebase: ${syncMeta.enabled ? 'Connected' : 'Available when enabled'}</small>
+            <small>Offline: ${navigator.onLine ? 'Online now' : 'Offline now'}</small>
+            <small>Last sync: ${escapeHTML(formatSyncTime(syncStatus.lastSyncedAt || syncMeta.lastSyncedAt))}</small>
           </div>
         </section>
         <button id="themeBtn" type="button" class="settings-row" aria-pressed="${isDark ? 'true' : 'false'}">
@@ -902,18 +1288,61 @@ function wireViewEvents() {
   });
 
   document.querySelectorAll('.start-mantra-btn').forEach((button) => {
-    button.addEventListener('click', () => {
-      startLibraryMantra(button.dataset.mantraId);
+    button.addEventListener('click', async () => {
+      await startLibraryMantra(button.dataset.mantraId);
     });
   });
 
   document.querySelectorAll('.learn-mantra-btn').forEach((button) => {
-    button.addEventListener('click', () => {
-      const mantra = getMantraById(button.dataset.mantraId);
+    button.addEventListener('click', async () => {
+      let mantra = getMantraById(button.dataset.mantraId);
       if (!mantra) return;
+      mantra = await enrichMantraById(mantra.id) || mantra;
       setSelectedMantraId(mantra.id);
+      setActiveView('learn');
+      recordRecentMantra(mantra.id);
       trackEvent('mantra_detail_opened', { mantra: mantra.title });
       renderUI();
+    });
+  });
+
+  document.getElementById('mantraSearchInput')?.addEventListener('input', (event) => {
+    localStorage.setItem('mantraSearch', event.target.value || '');
+    renderUI();
+  });
+
+  document.querySelectorAll('.filter-btn').forEach((button) => {
+    button.addEventListener('click', () => {
+      localStorage.setItem('mantraFilter', button.dataset.filter || 'all');
+      renderUI();
+    });
+  });
+
+  document.querySelectorAll('.favorite-mantra-btn').forEach((button) => {
+    button.addEventListener('click', () => {
+      toggleFavoriteMantra(button.dataset.mantraId);
+      trackEvent('favorite_mantra_toggled');
+      markCloudDataDirty('favorite_mantra_toggled');
+      renderUI();
+    });
+  });
+
+  document.querySelectorAll('.share-mantra-btn').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const mantra = getMantraById(button.dataset.mantraId);
+      if (!mantra) return;
+      const shareData = {
+        title: mantra.title,
+        text: `${mantra.title}: ${mantra.meaning}`,
+        url: location.href
+      };
+      if (navigator.share) {
+        await navigator.share(shareData).catch(() => {});
+      } else {
+        await navigator.clipboard?.writeText(`${shareData.text} ${shareData.url}`).catch(() => {});
+        announceMessage('Mantra link copied');
+      }
+      trackEvent('mantra_shared', { mantra: mantra.title });
     });
   });
 
@@ -993,6 +1422,16 @@ function wireViewEvents() {
     renderUI();
   });
 
+  document.getElementById('autoModeBtn')?.addEventListener('click', () => {
+    toggleAutoMode();
+  });
+
+  document.getElementById('focusModeBtn')?.addEventListener('click', () => {
+    focusModeEnabled = !focusModeEnabled;
+    trackEvent('focus_mode_changed', { enabled: focusModeEnabled });
+    renderUI();
+  });
+
   document.getElementById('sankalpGoalsForm')?.addEventListener('submit', (event) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
@@ -1065,6 +1504,20 @@ function wireViewEvents() {
     if (!confirmed) return;
     await restoreFromCloud();
     renderUI();
+  });
+
+  document.getElementById('checkContentUpdatesBtn')?.addEventListener('click', async () => {
+    const result = await checkContentUpdates();
+    announceMessage(result.updateAvailable
+      ? `Content update available: ${result.latestVersion}`
+      : `Content is current: ${result.currentVersion}`);
+    trackEvent('content_update_checked', result);
+  });
+
+  document.getElementById('refreshContentBtn')?.addEventListener('click', async () => {
+    await refreshContent().catch(() => null);
+    await initializeAndRenderContent();
+    trackEvent('content_refreshed');
   });
 
   document.getElementById('mantraSelect')?.addEventListener('change', e => {
@@ -1187,9 +1640,10 @@ function wireViewEvents() {
   });
 }
 
-function startLibraryMantra(id) {
-  const mantra = getMantraById(id);
+async function startLibraryMantra(id) {
+  let mantra = getMantraById(id);
   if (!mantra) return;
+  mantra = await enrichMantraById(mantra.id) || mantra;
 
   const existingMantras = getMantras();
   const alreadyAvailable = existingMantras.some(
@@ -1202,12 +1656,28 @@ function startLibraryMantra(id) {
 
   stopAndRecordSession();
   state.mantra = mantra.title;
+  recordRecentMantra(mantra.id);
   setSelectedMantraId(mantra.id);
   setActiveView('japa');
   persistState();
   trackEvent('library_mantra_started', { mantra: mantra.title });
   renderUI();
   requestAnimationFrame(() => document.getElementById('tapButton')?.focus());
+}
+
+function toggleAutoMode() {
+  autoModeEnabled = !autoModeEnabled;
+  if (autoModeTimer) {
+    window.clearInterval(autoModeTimer);
+    autoModeTimer = null;
+  }
+  if (autoModeEnabled) {
+    autoModeTimer = window.setInterval(() => {
+      document.dispatchEvent(new CustomEvent('japa:auto-tick'));
+    }, 1400);
+  }
+  trackEvent('japa_auto_mode_changed', { enabled: autoModeEnabled });
+  renderUI();
 }
 
 function syncTranscriptViewport() {

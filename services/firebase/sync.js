@@ -51,10 +51,14 @@ const PREFERENCE_KEYS = [
   'reducedMotion',
   'dyslexiaMode',
   'loopAudio',
-  'playbackSpeed'
+  'playbackSpeed',
+  'favoriteMantras',
+  'recentMantras'
 ];
 
 let syncInFlight = null;
+const NETWORK_TIMEOUT_MS = 12000;
+const RETRY_DELAYS_MS = [0, 700, 1800];
 
 function readJSON(key, fallback) {
   const raw = localStorage.getItem(key);
@@ -89,6 +93,41 @@ function writeValue(key, value) {
 
 function nowISO() {
   return new Date().toISOString();
+}
+
+function userSafeErrorMessage(error, fallback = 'Cloud sync is temporarily unavailable.') {
+  if (!navigator.onLine) return 'Offline. LocalStorage remains active.';
+  const message = String(error?.message || '');
+  if (message.includes('permission-denied')) return 'Cloud sync permission was denied. Check Firestore rules.';
+  if (message.includes('unavailable') || message.includes('deadline')) return 'Cloud sync service is temporarily unavailable.';
+  if (message.includes('timeout')) return 'Cloud sync timed out. Please try again.';
+  return fallback;
+}
+
+function delay(ms) {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
+
+function withTimeout(promise, label, timeoutMs = NETWORK_TIMEOUT_MS) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = window.setTimeout(() => reject(new Error(`${label} timeout`)), timeoutMs);
+  });
+  return Promise.race([promise, timeout]).finally(() => window.clearTimeout(timer));
+}
+
+async function retryOperation(label, operation) {
+  let lastError;
+  for (const wait of RETRY_DELAYS_MS) {
+    if (wait) await delay(wait);
+    try {
+      return await withTimeout(operation(), label);
+    } catch (error) {
+      lastError = error;
+      if (!navigator.onLine) break;
+    }
+  }
+  throw lastError;
 }
 
 function getDeviceId() {
@@ -389,7 +428,7 @@ export async function enableCloudSync() {
   try {
     setSyncStatus('syncing', 'Signing in anonymously...');
     await getFirebaseAnalytics();
-    const user = await signInAnonymousUser();
+    const user = await retryOperation('Anonymous sign-in', () => signInAnonymousUser());
     const meta = getSyncMeta();
     meta.enabled = true;
     meta.uid = user.uid;
@@ -404,7 +443,7 @@ export async function enableCloudSync() {
     return syncNow({ force: true });
   } catch (error) {
     logAppError(error, { area: 'auth', feature: 'enableCloudSync' });
-    setSyncStatus('sync_error', error.message);
+    setSyncStatus('sync_error', userSafeErrorMessage(error, 'Unable to enable cloud sync.'));
     return getCloudSyncStatus();
   }
 }
@@ -426,8 +465,8 @@ export async function syncNow(options = {}) {
 
     try {
       setSyncStatus('syncing', 'Syncing with Firestore...');
-      const user = await signInAnonymousUser();
-      const remoteSnapshot = await getUserDocument(user.uid);
+      const user = await retryOperation('Anonymous sign-in', () => signInAnonymousUser());
+      const remoteSnapshot = await retryOperation('Firestore read', () => getUserDocument(user.uid));
       const remoteDoc = remoteSnapshot.exists() ? remoteSnapshot.data() : null;
       const localDoc = getLocalDocument(remoteDoc?.profile);
       const remoteUpdatedAt = timestampValue(remoteDoc?.syncMeta?.clientUpdatedAt || remoteDoc?.syncMeta?.updatedAt);
@@ -441,7 +480,7 @@ export async function syncNow(options = {}) {
       const shouldPush = meta.dirty || !remoteDoc || localUpdatedAt > remoteUpdatedAt;
 
       if (shouldPush) {
-        await pushDocument(user.uid, refreshedLocalDoc);
+        await retryOperation('Firestore write', () => pushDocument(user.uid, refreshedLocalDoc));
       } else if (remoteDoc) {
         applyRemoteDocument(remoteDoc);
       }
@@ -462,7 +501,7 @@ export async function syncNow(options = {}) {
       return getCloudSyncStatus();
     } catch (error) {
       logAppError(error, { area: 'sync', feature: 'syncNow' });
-      setSyncStatus('sync_error', error.message);
+      setSyncStatus('sync_error', userSafeErrorMessage(error));
       return getCloudSyncStatus();
     } finally {
       syncInFlight = null;
@@ -480,8 +519,8 @@ export async function restoreFromCloud() {
 
   try {
     setSyncStatus('syncing', 'Restoring from Firestore...');
-    const user = await signInAnonymousUser();
-    const remoteSnapshot = await getUserDocument(user.uid);
+    const user = await retryOperation('Anonymous sign-in', () => signInAnonymousUser());
+    const remoteSnapshot = await retryOperation('Firestore read', () => getUserDocument(user.uid));
     if (!remoteSnapshot.exists()) {
       setSyncStatus('sync_error', 'No cloud backup found.');
       return getCloudSyncStatus();
@@ -507,7 +546,7 @@ export async function restoreFromCloud() {
     return getCloudSyncStatus();
   } catch (error) {
     logAppError(error, { area: 'sync', feature: 'restoreFromCloud' });
-    setSyncStatus('sync_error', error.message);
+    setSyncStatus('sync_error', userSafeErrorMessage(error, 'Unable to restore from cloud.'));
     return getCloudSyncStatus();
   }
 }

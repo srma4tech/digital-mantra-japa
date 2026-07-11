@@ -1,5 +1,5 @@
 {
-  "contentVersion": "1.0.0",
+  "contentVersion": "1.1.0",
   "id": "om-namo-bhagavate-vasudevaya",
   "slug": "om-namo-bhagavate-vasudevaya",
   "title": "Om Namo Bhagavate Vasudevaya",
@@ -42,7 +42,7 @@
     "Morning",
     "Evening"
   ],
-  "durationSeconds": 8,
+  "durationSeconds": 217,
   "practiceModes": [
     "guided",
     "self-paced",
@@ -51,10 +51,11 @@
   "supportsKaraoke": true,
   "audio": {
     "file": "om-namo-bhagavate-vasudevaya.mp3",
-    "language": "sanskrit"
+    "language": "sanskrit",
+    "durationSeconds": 217
   },
   "image": {
-    "file": "om-namo-bhagavate-vasudevaya.jpg",
+    "file": "vishnu.png",
     "alt": "Meditative depiction associated with Om Namo Bhagavate Vasudevaya"
   },
   "transcript": [
@@ -105,5 +106,6 @@
       "dwadashakshari mantra",
       "vishnu mantra"
     ]
-  }
+  },
+  "lastContentUpdate": "2026-07-11"
 }

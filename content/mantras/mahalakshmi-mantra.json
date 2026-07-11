@@ -1,5 +1,5 @@
 {
-  "contentVersion": "1.0.0",
+  "contentVersion": "1.1.0",
   "id": "mahalakshmi-mantra",
   "slug": "mahalakshmi-mantra",
   "title": "Mahalakshmi Mantra",
@@ -42,7 +42,7 @@
     "Diwali",
     "Morning"
   ],
-  "durationSeconds": 10,
+  "durationSeconds": 1982,
   "practiceModes": [
     "guided",
     "self-paced",
@@ -51,10 +51,11 @@
   "supportsKaraoke": true,
   "audio": {
     "file": "mahalakshmi-mantra.mp3",
-    "language": "sanskrit"
+    "language": "sanskrit",
+    "durationSeconds": 1982
   },
   "image": {
-    "file": "mahalakshmi-mantra.jpg",
+    "file": "lakshmi.png",
     "alt": "Meditative depiction associated with Mahalakshmi Mantra"
   },
   "transcript": [
@@ -103,5 +104,6 @@
       "shreem mantra",
       "abundance mantra"
     ]
-  }
+  },
+  "lastContentUpdate": "2026-07-11"
 }

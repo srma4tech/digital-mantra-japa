@@ -1,3 +1,10 @@
+import {
+  getAllMantraContent,
+  getContentIndexEntries,
+  loadContent,
+  loadMantraContent
+} from './content-service.js';
+
 export const MANTRA_LIBRARY = [
   {
     id: 'om-namah-shivaya',
@@ -160,21 +167,11 @@ export const MANTRA_LIBRARY = [
   }
 ];
 
-const CONTENT_INDEX_URL = './content/index.json';
-const CONTENT_MANTRA_BASE_URL = './content/';
 const DEFAULT_IMAGE = './assets/icons/icon-512.png';
-const DEITY_IMAGES = {
-  shiva: './assets/deities/shiva.svg',
-  krishna: './assets/deities/krishna.svg',
-  vishnu: './assets/deities/krishna.svg',
-  waheguru: './assets/deities/waheguru.svg'
-};
-const EXISTING_AUDIO = {
-  'om-namah-shivaya': './assets/audio/om-namah-shivaya.wav',
-  'hare-krishna': './assets/audio/hare-krishna.wav',
-  'hare-krishna-mahamantra': './assets/audio/hare-krishna.wav',
-  waheguru: './assets/audio/waheguru.wav'
-};
+const IMAGE_BASE_URL = './assets/images/deities/';
+const AUDIO_BASE_URL = './assets/audio/mantras/';
+const LEGACY_IMAGE_BASE_URL = './assets/deities/';
+const LEGACY_AUDIO_BASE_URL = './assets/audio/';
 
 let activeLibrary = [...MANTRA_LIBRARY];
 let libraryLoadPromise = null;
@@ -191,25 +188,56 @@ function normalizeTranscript(transcript = []) {
   }));
 }
 
-function normalizeContentMantra(mantra) {
+function mediaUrl(base, file) {
+  if (!file) return '';
+  if (/^(https?:|\.\/|\/)/.test(file)) return file;
+  return `${base}${file}`;
+}
+
+function slugFrom(value = '') {
+  return String(value)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+function resolveImage(mantra, fallback = {}) {
+  const file = mantra.image?.file || mantra.image || '';
+  if (file) return mediaUrl(IMAGE_BASE_URL, file);
+  if (fallback.image) return fallback.image;
+  const deitySlug = slugFrom(mantra.deity?.id || mantra.category || fallback.deity);
+  return deitySlug ? `${IMAGE_BASE_URL}${deitySlug}.png` : DEFAULT_IMAGE;
+}
+
+function resolveAudio(mantra, fallback = {}) {
+  const file = mantra.audio?.file || mantra.audio || '';
+  if (file) return mediaUrl(AUDIO_BASE_URL, file);
+  if (fallback.audio) return fallback.audio;
+  return '';
+}
+
+function normalizeContentMantra(mantra, fallback = {}) {
   const deityId = mantra.deity?.id || mantra.category || '';
-  const deityName = mantra.deity?.name || mantra.category || 'Divine';
+  const deityName = mantra.deity?.name || fallback.deity || mantra.category || 'Divine';
   const transcript = {
-    sanskrit: mantra.sanskrit || mantra.hindiTransliteration || mantra.englishTransliteration || mantra.title,
-    hindi: mantra.hindiTransliteration || mantra.sanskrit || mantra.englishTransliteration || mantra.title,
-    english: mantra.englishTransliteration || mantra.title
+    sanskrit: mantra.sanskrit || fallback.transcript?.sanskrit || mantra.hindiTransliteration || mantra.englishTransliteration || mantra.title,
+    hindi: mantra.hindiTransliteration || fallback.transcript?.hindi || mantra.sanskrit || mantra.englishTransliteration || mantra.title,
+    english: mantra.englishTransliteration || fallback.transcript?.english || mantra.title
   };
 
   return {
-    id: mantra.id,
-    title: mantra.title,
+    ...fallback,
+    id: fallback.id || mantra.id,
+    title: fallback.title || mantra.title,
     deity: deityName,
-    image: DEITY_IMAGES[deityId] || DEFAULT_IMAGE,
-    audio: EXISTING_AUDIO[mantra.id] || '',
+    image: resolveImage(mantra, fallback),
+    fallbackImage: fallback.image || (deityId ? `${IMAGE_BASE_URL}${deityId}.png` : DEFAULT_IMAGE),
+    audio: resolveAudio(mantra, fallback),
+    fallbackAudio: fallback.audio || '',
     shortDescription: mantra.learn?.overview || mantra.shortMeaning || mantra.detailedMeaning || '',
-    benefits: Array.isArray(mantra.benefits) ? mantra.benefits.slice(0, 4) : [],
+    benefits: Array.isArray(mantra.benefits) ? mantra.benefits.slice(0, 5) : (fallback.benefits || []),
     transcript,
-    timedTranscript: normalizeTranscript(mantra.transcript),
+    timedTranscript: normalizeTranscript(mantra.transcript?.length ? mantra.transcript : fallback.timedTranscript),
     meaning: mantra.detailedMeaning || mantra.shortMeaning || mantra.accessibility?.simpleMeaning || '',
     variants: {
       sanskrit: transcript.sanskrit,
@@ -224,42 +252,100 @@ function normalizeContentMantra(mantra) {
       bestTime: mantra.bestTime || [],
       whenToChant: mantra.whenToChant || [],
       learn: mantra.learn || {},
-      accessibility: mantra.accessibility || {}
+      accessibility: mantra.accessibility || {},
+      seo: mantra.seo || {},
+      contentVersion: mantra.contentVersion || '',
+      raw: mantra
     }
   };
 }
 
-async function fetchJSON(url) {
-  const response = await fetch(url, { cache: 'force-cache' });
-  if (!response.ok) {
-    throw new Error(`Unable to load ${url}`);
-  }
-  return response.json();
+function normalizeIndexEntry(entry, fallback = {}) {
+  return {
+    ...fallback,
+    id: fallback.id || entry.id,
+    title: fallback.title || entry.title,
+    deity: entry.deity?.name || fallback.deity || entry.category || 'Divine',
+    image: fallback.image || DEFAULT_IMAGE,
+    fallbackImage: fallback.image || DEFAULT_IMAGE,
+    audio: fallback.audio || '',
+    fallbackAudio: fallback.audio || '',
+    shortDescription: fallback.shortDescription || `${entry.deity?.name || entry.category || 'Mantra'} practice guide`,
+    benefits: fallback.benefits || [],
+    transcript: fallback.transcript || {
+      sanskrit: entry.title,
+      hindi: entry.title,
+      english: entry.title
+    },
+    timedTranscript: fallback.timedTranscript || [],
+    meaning: fallback.meaning || '',
+    variants: fallback.variants || {
+      sanskrit: entry.title,
+      hindiTransliteration: entry.title,
+      englishTransliteration: entry.title
+    },
+    contentMeta: {
+      category: entry.category,
+      tags: entry.tags || [],
+      difficulty: entry.difficulty,
+      durationSeconds: entry.durationSeconds,
+      indexEntry: entry
+    }
+  };
 }
 
 export function initializeMantraLibrary() {
   if (libraryLoadPromise) return libraryLoadPromise;
 
-  libraryLoadPromise = fetchJSON(CONTENT_INDEX_URL)
-    .then((index) => Promise.all(
-      (index.mantras || []).map((entry) =>
-        fetchJSON(`${CONTENT_MANTRA_BASE_URL}${entry.file}`)
-      )
-    ))
-    .then((mantras) => {
-      const normalized = mantras
-        .map(normalizeContentMantra)
-        .filter((mantra) => mantra.id && mantra.title);
-
-      if (normalized.length) {
-        activeLibrary = normalized;
-      }
-
+  libraryLoadPromise = loadContent()
+    .then(() => {
+      const contentById = getAllMantraContent();
+      const indexEntries = getContentIndexEntries();
+      const fallbackById = new Map(MANTRA_LIBRARY.map((mantra) => [mantra.id, mantra]));
+      const indexById = new Map(indexEntries.map((entry) => [entry.id, entry]));
+      const enriched = MANTRA_LIBRARY.map((mantra) => {
+        const content = contentById[mantra.id];
+        const indexEntry = indexById.get(mantra.id);
+        return content ? normalizeContentMantra(content, mantra) : mantra;
+      });
+      indexEntries.forEach((entry) => {
+        if (!fallbackById.has(entry.id) && !contentById[entry.id]) {
+          enriched.push(normalizeIndexEntry(entry));
+        }
+      });
+      Object.values(contentById).forEach((content) => {
+        if (!fallbackById.has(content.id)) {
+          enriched.push(normalizeContentMantra(content));
+        }
+      });
+      activeLibrary = enriched.filter((mantra) => mantra.id && mantra.title);
       return activeLibrary;
     })
     .catch(() => activeLibrary);
 
   return libraryLoadPromise;
+}
+
+export function reloadMantraLibrary() {
+  libraryLoadPromise = null;
+  activeLibrary = [...MANTRA_LIBRARY];
+  return initializeMantraLibrary();
+}
+
+export async function enrichMantraById(id) {
+  const existing = getMantraById(id);
+  const content = await loadMantraContent(id);
+  if (!content) return existing;
+  const enriched = normalizeContentMantra(content, existing || {});
+  activeLibrary = activeLibrary.map((mantra) => mantra.id === id ? enriched : mantra);
+  if (!activeLibrary.some((mantra) => mantra.id === id)) {
+    activeLibrary.push(enriched);
+  }
+  return enriched;
+}
+
+export function getMediaFallbackImage() {
+  return DEFAULT_IMAGE;
 }
 
 export function getMantraLibrary() {
